@@ -1,0 +1,36 @@
+# Your own code in a Shannon pipeline: a C++ program compiled from source inside a pinned
+# image, and a check of its result by a second method. See README.md, section 6.
+#   docker build -t shannon-cxx-example:local docker      # then put its ID below
+#   python3 -m shannon render spec.yaml --out study && cd study && snakemake --cores 2
+study: born_mumu
+question: >
+  What is the Born e+e- -> mu+mu- cross section at sqrt(s) = 10 GeV, and does a numerical
+  integration of dsigma/dcos(theta) reproduce the analytic result?
+purpose: exploratory
+author: agent
+seed: 1
+parameters:
+  sqrt_s: 10.0               # GeV
+  alpha: 0.0072973525643     # fine-structure constant (CODATA 2018, alpha(0))
+  gev2_to_pb: 3.8937937e+8   # (hbar c)^2 in GeV^2 pb
+  intervals: 64              # Simpson intervals
+  check_tolerance: 1.0e-9    # relative; fixed before the integration runs
+environments:
+  cxx: shannon-cxx-example@sha256:7fb15657f983c182ea846453a52f0ca892dece72c89449192c18cce9cc887d36   # setup: docker build (this machine only; see README)
+inputs: []
+steps:
+  - name: xsec
+    kind: calculate
+    environment: cxx
+    run: scripts/xsec.sh
+    code: [src/xsec.cc]      # every file the step runs is declared, hashed and deposited
+    args: ["{sqrt_s}", "{alpha}", "{gev2_to_pb}", "{intervals}"]
+    outputs: [results/steps/xsec/xsec.json]
+  - name: analytic
+    kind: check
+    environment: cxx
+    expect: the numerical cross section equals 4 pi alpha^2 / (3 s) to within check_tolerance
+    run: scripts/check_analytic.py
+    uses: [sqrt_s, alpha, gev2_to_pb, check_tolerance]
+    inputs: [results/steps/xsec/xsec.json]
+    outputs: [results/steps/analytic/check.json]

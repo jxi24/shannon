@@ -1,0 +1,17 @@
+# A Shannon generator plugin, packaged the way a tool's own repository would ship it.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shannon-mytool"
+version = "0.1.0"
+dependencies = ["shannon-hep>=1.0.0.dev0,<2", "numpy"]
+
+# This line is what makes `generator: {plugin: mytool}` work, in the CLI and in every
+# MCP tool, once the package is installed in the server's environment.
+[project.entry-points."shannon.generators"]
+mytool = "shannon_mytool:Plugin"
+
+[tool.setuptools]
+packages = ["shannon_mytool"]

@@ -1,0 +1,12 @@
+# A first study with the example plugin: no images, so it runs anywhere in seconds.
+study: mytool_width
+question: Does widening the toy distribution change the toy measurements?
+generator: {plugin: mytool}
+analysis: {plugin: synthetic_analysis}
+seed: 7
+events: 5000
+reference: nominal
+setups: [toy_a]
+variants:
+  - name: nominal
+  - {name: wide, width: 0.25}

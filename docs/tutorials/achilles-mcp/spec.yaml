@@ -1,0 +1,27 @@
+# The spec the tutorial's session ends with (README.md, step 2). From the Achilles team's
+# example (python/achilles_shannon/examples/fsi_ma.yaml in the integration patch), with
+# the images setup.sh builds. Image IDs are machine-specific: workflow.sh substitutes
+# yours, and a citable study pins registry digests instead (README.md, "Pinning images").
+study: achilles_fsi_ma
+question: >
+  Do MINERvA transverse-kinematic-imbalance and inclusive electron-carbon data prefer the
+  cascade on or off, and does a dipole axial form factor with M_A = 1.2 GeV change that?
+generator:
+  plugin: achilles                                  # python/achilles_shannon
+  image: shannon-achilles@sha256:98a90941a1266790ff6e14c0aef15506c98e2f547f62fa6963d3d9c618b152c5
+  sources:
+    achilles: {repo: https://github.com/AchillesGen/Achilles.git, commit: 565d6ae48a06bd70d82924c83a506532adf15ce6}
+analysis:
+  plugin: nuisance                                  # shannon-incubator: shannon_nuisance
+  image: shannon-nuisance@sha256:9b70d2e65be29e3d9b9641f8be73b659f5386f6527f7b2ace2aee958cb9540e7
+seed: 42
+events: 100000
+reference: nominal
+setups:
+  - e12C_560
+  - {name: MINERvA_numu_CH, measurements: [MINERvA_CC0pinp_STV_XSec_1Ddpt_nu]}
+variants:
+  - name: nominal
+  - {name: no_fsi, card: {Cascade/Run: false}}
+  - name: dipole_ma_1p2
+    files: {FormFactors.yml: {axial: AxialDipole, AxialDipole/MA: 1.2}}

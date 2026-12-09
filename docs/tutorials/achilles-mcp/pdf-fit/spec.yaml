@@ -1,0 +1,58 @@
+# A toy PDF fit as a Shannon pipeline: pseudo-data from a known "truth" PDF, a fit, a
+# Hessian error set and a closure test. Runs on the host in seconds:
+#   python3 -m shannon render spec.yaml --out study && cd study && snakemake --cores 2
+# Through MCP: study_plan / study_render with spec_dir = this folder.
+study: toy_pdf_closure
+question: >
+  Does a fit of x u_v(x) = A x^a (1-x)^b, with A fixed by the valence sum rule, recover the
+  truth parameters from 3%-uncertainty pseudo-data, within its Hessian uncertainties at
+  tolerance T^2 = 1?
+purpose: exploratory
+author: agent
+seed: 2027
+parameters:          # every number the steps use, declared once, before anything runs
+  truth_a: 0.7       # truth PDF the pseudo-data are drawn from
+  truth_b: 3.0
+  valence_number: 2  # the sum rule: integral of u_v over x
+  n_points: 25
+  x_min: 0.001
+  x_max: 0.8
+  rel_err: 0.03      # pseudo-data uncertainty, uncorrelated
+  start_a: 0.5       # where the minimiser starts
+  start_b: 2.0
+  tolerance: 1.0     # Delta chi^2 defining the uncertainty (T^2); fixed before the fit
+  max_pull: 2.0      # closure passes if every fitted parameter is within this many sigma
+environments:
+  py: none           # host Python with numpy and scipy: level 1 at most. Pin an image
+                     # (name@sha256:...) for a citable study.
+steps:
+  - name: pseudodata
+    kind: calculate
+    run: scripts/pseudodata.py
+    code: [scripts/toypdf.py]
+    uses: [truth_a, truth_b, valence_number, n_points, x_min, x_max, rel_err]
+    outputs: [results/steps/pseudodata/data.json]
+  - name: fit
+    kind: fit
+    run: scripts/fit.py
+    code: [scripts/toypdf.py]
+    uses: [valence_number, start_a, start_b, tolerance]
+    inputs: [results/steps/pseudodata/data.json]
+    outputs: [results/steps/fit/fit.json]
+  - name: closure
+    kind: check
+    expect: >
+      every fitted parameter lies within max_pull Hessian sigma of its truth value, and the
+      fitted PDF integrates to valence_number to within 1e-6
+    run: scripts/closure.py
+    code: [scripts/toypdf.py]
+    uses: [truth_a, truth_b, valence_number, max_pull]
+    inputs: [results/steps/fit/fit.json]
+    outputs: [results/steps/closure/check.json]
+  - name: plot
+    kind: plot
+    run: scripts/plot.py
+    code: [scripts/toypdf.py]
+    uses: [truth_a, truth_b, valence_number]
+    inputs: [results/steps/pseudodata/data.json, results/steps/fit/fit.json]
+    outputs: [results/steps/plot/pdf.png]
