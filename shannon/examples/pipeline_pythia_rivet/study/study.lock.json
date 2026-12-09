@@ -1,0 +1,31 @@
+{
+  "environments": {
+    "pythia": "shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050",
+    "rivet": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492"
+  },
+  "files": {
+    "cards/lep_z.cmnd": "13b1fc3d251b1df961fdd87707780480362aa469bf77373975ff02524e74e5cd",
+    "config/config.yaml": "75633e9e85c72538234d10cb16022eca3e2f2c1785a8011c400c3b1aa080107c",
+    "config/steps/analyse.json": "4894b2a7608a1de6017681b5909ed6ce314b17f5c988e72874dde07ce52f81c9",
+    "config/steps/compare.json": "9c0b825b4ab681133120e6c6efb94de65f002b49ea14750e0a5d23e012cae702",
+    "config/steps/generate.json": "4dc89e7584f05c486d05c4a9bdf37a568247bf1d7ab24f9117d5072365d9bfef",
+    "manifest.json": "0824b048f39f8a86e2d5b72b46e5e97aa147d0dd107f80e35fa807991ffc8bd3",
+    "scripts/analyse.sh": "e7ebad15f5d0b1975820ea78ad66d430a66d5452c662f06f27fb0ae2af0dd44c",
+    "scripts/compare.py": "138f57632cdb7df3b801baf8231b5cb3a470bca2f0f68447b27853c617adbd34",
+    "scripts/generate.sh": "60ee9d178aabcbeaf6f136ccb9efda59f963910aad3e45fda779717b268b0a9c",
+    "workflow/Snakefile": "7f07e731e2909584bbccf326ef416f0b112ad85ebb86b328e281c53b76244c45",
+    "workflow/shannon/__init__.py": "020fab26138941b9aae730a42bcf4e6e2493f3da2a853e6dde560df2ed39f212",
+    "workflow/shannon/history.py": "d857173879b24897844fa9e30ac4023e99cd40391653b4f57c11de8046ca78b8",
+    "workflow/shannon/pipeline_step.py": "6aa32ef4efbd48c009c5e381810d17981736c5e321508c7a25ef9dd2ab623ef8"
+  },
+  "framework": {
+    "dirty": null,
+    "remote": null,
+    "repo_sha": "unknown"
+  },
+  "hvr": "0.1",
+  "mode": "pipeline",
+  "schema": 3,
+  "sources": {},
+  "spec_sha256": "cff0fc6a75900829d7cb99fe5068c73c102b082c05e1ab2b2d772b62d19aff56"
+}

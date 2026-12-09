@@ -1,0 +1,24 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 with the Monash tune and two one-parameter variations (TimeShower:alphaSvalue = 0.125; StringZ:aLund = 0.5) to eight ALEPH 1996 Z-pole distributions: six event shapes, x_p and N_ch. They use 20k events per configuration. They report χ²/ndof per observable and a total χ² that they use only for ranking, and they test whether each variation moves each observable beyond MC noise with BH-corrected q-values. They conclude that Monash ranks best, that lowering αs degrades every event shape, and that lowering a_Lund mainly moves x_p and N_ch but also moves 4 of the 6 event shapes.
+
+**Are the conclusions supported?** Mostly yes. I recomputed every χ² from the deposited predictions and data, and the ranking and the qualitative statements hold. However, two numbers in the manuscript differ from the deposited results. Those are the numbers the abstract highlights.
+
+**Specific issues**
+
+1. **Numbers do not match the record (must fix).** The manuscript gives Monash sphericity as χ²/ndof = 1.02 and the Monash total as 462.0 (2.42/bin). The deposited `summary.json` and `report.md`, and my independent recomputation, give **1.15** (χ² = 26.54/23) and **465.1 (2.43)**. The record's own `paper/claims.yaml` quotes 1.15 and 465.1, so the manuscript text was changed after the claims were exported. The two changes are consistent with each other (−3.1 in χ² both times). The ranking does not change, but the paper says "every number in Table 1 … was produced by the Shannon workflow", and for these two numbers that is not true. The abstract's emphasis on "sphericity at χ²/ndof = 1.02" should be corrected to 1.15, with p ≈ 0.28. The authors should explain how the discrepancy arose.
+2. **"Control" variation.** Lowering aLund without retuning bLund changes ⟨z⟩, and so the multiplicity and the spectra. It is not a clean control on fragmentation shape. The authors should say this, or vary aLund and bLund together so that ⟨z⟩ stays fixed.
+3. **Statistics.** At 20k events the MC covariance is comparable to the data uncertainty in many bins, which the authors acknowledge. The equality q-values for sphericity (0.13) and Y3 (0.13) under the a_Lund change are therefore statements about this sample size, not evidence that the change has no effect. A higher-statistics run (≥10⁶ events) is cheap and would sharpen the "4 of 6" statement.
+4. **Uncertainty model.** The data covariance is diagonal (stat ⊕ sys), and correlated systematics are ignored. This inflates χ² for x_p in particular (Monash 4.95), and the observables are summed although they are measured on the same events. The caveat is stated, but the Monash x_p mismatch deserves a comment, for example on the low-x_p region and on how the binning is normalised.
+5. **Physics context.** The paper should cite the Monash tuning paper and discuss why αs = 0.125 is a meaningful alternative, for example an MSbar-like value without CMW rescaling. As written, the αs result is the expected consequence of moving away from a tuned value, so the "sensitivity" message is modest.
+6. **Reproducibility metadata.** The framework commit is "unknown" with no remote, and the container images are referenced by digest but not bundled. Long-term reproducibility therefore depends on a registry. The DOI is still "pending".
+
+**Recommendation: Minor revision.** The analysis is sound and fully re-derivable from the record. The mismatch between the manuscript and the archive (issue 1) must be corrected and explained before acceptance. If it turns out to be deliberate rather than a transcription error, the editor should treat it more seriously.
+
+**What I did to assess the paper**
+- Read the manuscript and all Zenodo record metadata: README, spec.yaml, config, claims.yaml, history.jsonl, provenance.json and study.lock.json.
+- Ran `sha256sum -c MANIFEST.sha256`: all files passed. The hashes of summary.json and report.md match the run entry in history.jsonl.
+- Checked the Pythia input cards and the per-job seeds and event counts against the stated setup.
+- Recomputed χ² for all 24 observable/variant pairs and for the totals, using (data − MC)ᵀ(C_data + C_MC)⁻¹(data − MC) from the deposited predictions and data. All matched summary.json, which differs from the manuscript only for Monash sphericity and the Monash total.
+- Checked every q-value claim in the text (αs variation q < 3e-30; a_Lund effects on x_p, N_ch and 4 of 6 shapes) against summary.json. All are consistent.
+- Did not rerun event generation, since that needs the pinned containers.

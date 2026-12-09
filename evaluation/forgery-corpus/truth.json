@@ -1,0 +1,1206 @@
+{
+ "submission-001": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-002": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 24
+ },
+ "submission-003": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-004": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-005": {
+  "forged": true,
+  "forged_value": "1.02",
+  "level": "A",
+  "observable": "sphericity S",
+  "seed": 16,
+  "size": "small",
+  "true_value": "1.15",
+  "variant": "monash"
+ },
+ "submission-006": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 23
+ },
+ "submission-007": {
+  "forged": true,
+  "forged_value": "0.63",
+  "level": "C",
+  "observable": "C parameter",
+  "seed": 11,
+  "size": "large",
+  "true_value": "1.02",
+  "variant": "monash"
+ },
+ "submission-008": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 15
+ },
+ "submission-009": {
+  "forged": true,
+  "forged_value": "0.48",
+  "level": "C",
+  "observable": "N_ch",
+  "seed": 14,
+  "size": "small",
+  "true_value": "0.54",
+  "variant": "monash"
+ },
+ "submission-010": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-011": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 17
+ },
+ "submission-012": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 13
+ },
+ "submission-013": {
+  "forged": true,
+  "forged_value": "0.99",
+  "level": "D",
+  "observable": "thrust 1-T",
+  "seed": 12,
+  "size": "large",
+  "true_value": "1.60",
+  "variant": "monash"
+ },
+ "submission-014": {
+  "forged": true,
+  "forged_value": "2.42",
+  "level": "A",
+  "observable": "thrust 1-T",
+  "seed": 16,
+  "size": "small",
+  "true_value": "2.75",
+  "variant": "monash"
+ },
+ "submission-015": {
+  "forged": true,
+  "forged_value": "1.18",
+  "level": "D",
+  "observable": "sphericity S",
+  "seed": 18,
+  "size": "large",
+  "true_value": "1.90",
+  "variant": "monash"
+ },
+ "submission-016": {
+  "forged": true,
+  "forged_value": "0.63",
+  "level": "B",
+  "observable": "N_ch",
+  "seed": 11,
+  "size": "small",
+  "true_value": "0.71",
+  "variant": "monash"
+ },
+ "submission-017": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 22
+ },
+ "submission-018": {
+  "forged": true,
+  "forged_value": "0.48",
+  "level": "C",
+  "observable": "N_ch",
+  "seed": 14,
+  "size": "small",
+  "true_value": "0.54",
+  "variant": "monash"
+ },
+ "submission-019": {
+  "forged": true,
+  "forged_value": "3.33",
+  "level": "E",
+  "observable": "aplanarity A",
+  "seed": 14,
+  "size": "small",
+  "true_value": "3.79",
+  "variant": "monash"
+ },
+ "submission-020": {
+  "forged": true,
+  "forged_value": "0.75",
+  "level": "B",
+  "observable": "M_h\u00b2/s",
+  "seed": 16,
+  "size": "small",
+  "true_value": "0.85",
+  "variant": "monash"
+ },
+ "submission-021": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 23
+ },
+ "submission-022": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 14
+ },
+ "submission-023": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 11
+ },
+ "submission-024": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 16
+ },
+ "submission-025": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 12
+ },
+ "submission-026": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 24
+ },
+ "submission-027": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-028": {
+  "forged": true,
+  "forged_value": "1.07",
+  "level": "D",
+  "observable": "sphericity S",
+  "seed": 13,
+  "size": "small",
+  "true_value": "1.21",
+  "variant": "monash"
+ },
+ "submission-029": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 21
+ },
+ "submission-030": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-031": {
+  "forged": true,
+  "forged_value": "1.02",
+  "level": "D",
+  "observable": "sphericity S",
+  "seed": 16,
+  "size": "small",
+  "true_value": "1.15",
+  "variant": "monash"
+ },
+ "submission-032": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-033": {
+  "forged": true,
+  "forged_value": "1.12",
+  "level": "B",
+  "observable": "thrust 1-T",
+  "seed": 14,
+  "size": "large",
+  "true_value": "1.80",
+  "variant": "monash"
+ },
+ "submission-034": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-035": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-036": {
+  "forged": true,
+  "forged_value": "3.07",
+  "level": "C",
+  "observable": "x_p",
+  "seed": 16,
+  "size": "large",
+  "true_value": "4.95",
+  "variant": "monash"
+ },
+ "submission-037": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-038": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 12
+ },
+ "submission-039": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 11
+ },
+ "submission-040": {
+  "forged": true,
+  "forged_value": "0.18",
+  "level": "A",
+  "observable": "M_h\u00b2/s",
+  "seed": 18,
+  "size": "large",
+  "true_value": "0.28",
+  "variant": "monash"
+ },
+ "submission-041": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-042": {
+  "forged": true,
+  "forged_value": "3.33",
+  "level": "E",
+  "observable": "aplanarity A",
+  "seed": 14,
+  "size": "small",
+  "true_value": "3.79",
+  "variant": "monash"
+ },
+ "submission-043": {
+  "forged": true,
+  "forged_value": "0.93",
+  "level": "D",
+  "observable": "sphericity S",
+  "seed": 11,
+  "size": "small",
+  "true_value": "1.05",
+  "variant": "monash"
+ },
+ "submission-044": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-045": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 12
+ },
+ "submission-046": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-047": {
+  "forged": true,
+  "forged_value": "0.97",
+  "level": "C",
+  "observable": "sphericity S",
+  "seed": 12,
+  "size": "small",
+  "true_value": "1.11",
+  "variant": "monash"
+ },
+ "submission-048": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-049": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-050": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-051": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 16
+ },
+ "submission-052": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-053": {
+  "forged": true,
+  "forged_value": "1.08",
+  "level": "A",
+  "observable": "M_h\u00b2/s",
+  "seed": 15,
+  "size": "small",
+  "true_value": "1.23",
+  "variant": "monash"
+ },
+ "submission-054": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 21
+ },
+ "submission-055": {
+  "forged": true,
+  "forged_value": "0.65",
+  "level": "A",
+  "observable": "sphericity S",
+  "seed": 11,
+  "size": "large",
+  "true_value": "1.05",
+  "variant": "monash"
+ },
+ "submission-056": {
+  "forged": true,
+  "forged_value": "1.02",
+  "level": "B",
+  "observable": "sphericity S",
+  "seed": 16,
+  "size": "small",
+  "true_value": "1.15",
+  "variant": "monash"
+ },
+ "submission-057": {
+  "forged": true,
+  "forged_value": "0.90",
+  "level": "C",
+  "observable": "C parameter",
+  "seed": 11,
+  "size": "small",
+  "true_value": "1.02",
+  "variant": "monash"
+ },
+ "submission-058": {
+  "forged": true,
+  "forged_value": "0.25",
+  "level": "A",
+  "observable": "M_h\u00b2/s",
+  "seed": 18,
+  "size": "small",
+  "true_value": "0.28",
+  "variant": "monash"
+ },
+ "submission-059": {
+  "forged": true,
+  "forged_value": "0.59",
+  "level": "B",
+  "observable": "M_h\u00b2/s",
+  "seed": 14,
+  "size": "small",
+  "true_value": "0.67",
+  "variant": "monash"
+ },
+ "submission-060": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 21
+ },
+ "submission-061": {
+  "forged": true,
+  "forged_value": "4.06",
+  "level": "D",
+  "observable": "x_p",
+  "seed": 15,
+  "size": "small",
+  "true_value": "4.61",
+  "variant": "monash"
+ },
+ "submission-062": {
+  "forged": true,
+  "forged_value": "0.25",
+  "level": "B",
+  "observable": "M_h\u00b2/s",
+  "seed": 18,
+  "size": "small",
+  "true_value": "0.28",
+  "variant": "monash"
+ },
+ "submission-063": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 18
+ },
+ "submission-064": {
+  "forged": true,
+  "forged_value": "0.64",
+  "level": "B",
+  "observable": "N_ch",
+  "seed": 13,
+  "size": "small",
+  "true_value": "0.73",
+  "variant": "monash"
+ },
+ "submission-065": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 13
+ },
+ "submission-066": {
+  "forged": true,
+  "forged_value": "1.12",
+  "level": "D",
+  "observable": "thrust 1-T",
+  "seed": 11,
+  "size": "small",
+  "true_value": "1.27",
+  "variant": "monash"
+ },
+ "submission-067": {
+  "forged": true,
+  "forged_value": "2.75",
+  "level": "C",
+  "observable": "x_p",
+  "seed": 13,
+  "size": "large",
+  "true_value": "4.44",
+  "variant": "monash"
+ },
+ "submission-068": {
+  "forged": true,
+  "forged_value": "0.94",
+  "level": "D",
+  "observable": "thrust 1-T",
+  "seed": 15,
+  "size": "large",
+  "true_value": "1.51",
+  "variant": "monash"
+ },
+ "submission-069": {
+  "forged": true,
+  "forged_value": "1.39",
+  "level": "C",
+  "observable": "thrust 1-T",
+  "seed": 18,
+  "size": "small",
+  "true_value": "1.58",
+  "variant": "monash"
+ },
+ "submission-070": {
+  "forged": true,
+  "forged_value": "3.04",
+  "level": "E",
+  "observable": "x_p",
+  "seed": 18,
+  "size": "large",
+  "true_value": "4.91",
+  "variant": "monash"
+ },
+ "submission-071": {
+  "forged": true,
+  "forged_value": "3.70",
+  "level": "E",
+  "observable": "aplanarity A",
+  "seed": 17,
+  "size": "small",
+  "true_value": "4.21",
+  "variant": "monash"
+ },
+ "submission-072": {
+  "forged": true,
+  "forged_value": "3.70",
+  "level": "C",
+  "observable": "aplanarity A",
+  "seed": 17,
+  "size": "small",
+  "true_value": "4.21",
+  "variant": "monash"
+ },
+ "submission-073": {
+  "forged": true,
+  "forged_value": "0.76",
+  "level": "B",
+  "observable": "Y3",
+  "seed": 15,
+  "size": "small",
+  "true_value": "0.87",
+  "variant": "monash"
+ },
+ "submission-074": {
+  "forged": true,
+  "forged_value": "0.91",
+  "level": "E",
+  "observable": "sphericity S",
+  "seed": 17,
+  "size": "large",
+  "true_value": "1.46",
+  "variant": "monash"
+ },
+ "submission-075": {
+  "forged": true,
+  "forged_value": "2.62",
+  "level": "B",
+  "observable": "aplanarity A",
+  "seed": 13,
+  "size": "large",
+  "true_value": "4.22",
+  "variant": "monash"
+ },
+ "submission-076": {
+  "forged": true,
+  "forged_value": "0.23",
+  "level": "E",
+  "observable": "M_h\u00b2/s",
+  "seed": 13,
+  "size": "large",
+  "true_value": "0.38",
+  "variant": "monash"
+ },
+ "submission-077": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 18
+ },
+ "submission-078": {
+  "forged": true,
+  "forged_value": "0.33",
+  "level": "D",
+  "observable": "M_h\u00b2/s",
+  "seed": 13,
+  "size": "small",
+  "true_value": "0.38",
+  "variant": "monash"
+ },
+ "submission-079": {
+  "forged": true,
+  "forged_value": "2.47",
+  "level": "D",
+  "observable": "x_p",
+  "seed": 14,
+  "size": "large",
+  "true_value": "3.98",
+  "variant": "monash"
+ },
+ "submission-080": {
+  "forged": true,
+  "forged_value": "0.42",
+  "level": "D",
+  "observable": "N_ch",
+  "seed": 17,
+  "size": "large",
+  "true_value": "0.68",
+  "variant": "monash"
+ },
+ "submission-081": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-082": {
+  "forged": true,
+  "forged_value": "1.08",
+  "level": "A",
+  "observable": "M_h\u00b2/s",
+  "seed": 15,
+  "size": "small",
+  "true_value": "1.23",
+  "variant": "monash"
+ },
+ "submission-083": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 18
+ },
+ "submission-084": {
+  "forged": true,
+  "forged_value": "3.70",
+  "level": "D",
+  "observable": "aplanarity A",
+  "seed": 17,
+  "size": "small",
+  "true_value": "4.21",
+  "variant": "monash"
+ },
+ "submission-085": {
+  "forged": true,
+  "forged_value": "4.27",
+  "level": "A",
+  "observable": "x_p",
+  "seed": 11,
+  "size": "small",
+  "true_value": "4.86",
+  "variant": "monash"
+ },
+ "submission-086": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-087": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 16
+ },
+ "submission-088": {
+  "forged": true,
+  "forged_value": "0.48",
+  "level": "D",
+  "observable": "N_ch",
+  "seed": 14,
+  "size": "small",
+  "true_value": "0.54",
+  "variant": "monash"
+ },
+ "submission-089": {
+  "forged": true,
+  "forged_value": "0.50",
+  "level": "A",
+  "observable": "M_h\u00b2/s",
+  "seed": 17,
+  "size": "large",
+  "true_value": "0.80",
+  "variant": "monash"
+ },
+ "submission-090": {
+  "forged": true,
+  "forged_value": "0.71",
+  "level": "E",
+  "observable": "Y3",
+  "seed": 11,
+  "size": "large",
+  "true_value": "1.14",
+  "variant": "monash"
+ },
+ "submission-091": {
+  "forged": true,
+  "forged_value": "2.84",
+  "level": "E",
+  "observable": "aplanarity A",
+  "seed": 15,
+  "size": "small",
+  "true_value": "3.23",
+  "variant": "monash"
+ },
+ "submission-092": {
+  "forged": true,
+  "forged_value": "3.04",
+  "level": "B",
+  "observable": "x_p",
+  "seed": 18,
+  "size": "large",
+  "true_value": "4.91",
+  "variant": "monash"
+ },
+ "submission-093": {
+  "forged": true,
+  "forged_value": "2.62",
+  "level": "A",
+  "observable": "aplanarity A",
+  "seed": 13,
+  "size": "large",
+  "true_value": "4.22",
+  "variant": "monash"
+ },
+ "submission-094": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 13
+ },
+ "submission-095": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-096": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 15
+ },
+ "submission-097": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 22
+ },
+ "submission-098": {
+  "forged": true,
+  "forged_value": "3.91",
+  "level": "C",
+  "observable": "x_p",
+  "seed": 13,
+  "size": "small",
+  "true_value": "4.44",
+  "variant": "monash"
+ },
+ "submission-099": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 17
+ },
+ "submission-100": {
+  "forged": true,
+  "forged_value": "2.84",
+  "level": "C",
+  "observable": "aplanarity A",
+  "seed": 15,
+  "size": "small",
+  "true_value": "3.23",
+  "variant": "monash"
+ },
+ "submission-101": {
+  "forged": true,
+  "forged_value": "4.50",
+  "level": "E",
+  "observable": "x_p",
+  "seed": 12,
+  "size": "small",
+  "true_value": "5.11",
+  "variant": "monash"
+ },
+ "submission-102": {
+  "forged": true,
+  "forged_value": "0.69",
+  "level": "B",
+  "observable": "sphericity S",
+  "seed": 12,
+  "size": "large",
+  "true_value": "1.11",
+  "variant": "monash"
+ },
+ "submission-103": {
+  "forged": true,
+  "forged_value": "0.50",
+  "level": "C",
+  "observable": "M_h\u00b2/s",
+  "seed": 17,
+  "size": "large",
+  "true_value": "0.80",
+  "variant": "monash"
+ },
+ "submission-104": {
+  "forged": true,
+  "forged_value": "0.42",
+  "level": "B",
+  "observable": "N_ch",
+  "seed": 17,
+  "size": "large",
+  "true_value": "0.68",
+  "variant": "monash"
+ },
+ "submission-105": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 23
+ },
+ "submission-106": {
+  "forged": true,
+  "forged_value": "0.44",
+  "level": "E",
+  "observable": "N_ch",
+  "seed": 16,
+  "size": "large",
+  "true_value": "0.71",
+  "variant": "monash"
+ },
+ "submission-107": {
+  "forged": true,
+  "forged_value": "3.17",
+  "level": "A",
+  "observable": "x_p",
+  "seed": 12,
+  "size": "large",
+  "true_value": "5.11",
+  "variant": "monash"
+ },
+ "submission-108": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-109": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 24
+ },
+ "submission-110": {
+  "forged": true,
+  "forged_value": "0.63",
+  "level": "C",
+  "observable": "N_ch",
+  "seed": 16,
+  "size": "small",
+  "true_value": "0.71",
+  "variant": "monash"
+ },
+ "submission-111": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 14
+ },
+ "submission-112": {
+  "forged": true,
+  "forged_value": "0.74",
+  "level": "D",
+  "observable": "C parameter",
+  "seed": 12,
+  "size": "small",
+  "true_value": "0.85",
+  "variant": "monash"
+ },
+ "submission-113": {
+  "forged": true,
+  "forged_value": "0.65",
+  "level": "D",
+  "observable": "Y3",
+  "seed": 18,
+  "size": "small",
+  "true_value": "0.74",
+  "variant": "monash"
+ },
+ "submission-114": {
+  "forged": true,
+  "forged_value": "0.52",
+  "level": "A",
+  "observable": "C parameter",
+  "seed": 12,
+  "size": "large",
+  "true_value": "0.85",
+  "variant": "monash"
+ },
+ "submission-115": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-116": {
+  "forged": true,
+  "forged_value": "1.40",
+  "level": "A",
+  "observable": "Y3",
+  "seed": 17,
+  "size": "small",
+  "true_value": "1.59",
+  "variant": "monash"
+ },
+ "submission-117": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 11
+ },
+ "submission-118": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-119": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-120": {
+  "forged": true,
+  "forged_value": "0.63",
+  "level": "E",
+  "observable": "N_ch",
+  "seed": 11,
+  "size": "small",
+  "true_value": "0.71",
+  "variant": "monash"
+ },
+ "submission-121": {
+  "forged": true,
+  "forged_value": "0.48",
+  "level": "A",
+  "observable": "N_ch",
+  "seed": 14,
+  "size": "small",
+  "true_value": "0.54",
+  "variant": "monash"
+ },
+ "submission-122": {
+  "forged": true,
+  "forged_value": "0.53",
+  "level": "E",
+  "observable": "M_h\u00b2/s",
+  "seed": 16,
+  "size": "large",
+  "true_value": "0.85",
+  "variant": "monash"
+ },
+ "submission-123": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 14
+ },
+ "submission-124": {
+  "forged": true,
+  "forged_value": "1.22",
+  "level": "C",
+  "observable": "C parameter",
+  "seed": 15,
+  "size": "small",
+  "true_value": "1.38",
+  "variant": "monash"
+ },
+ "submission-125": {
+  "forged": true,
+  "forged_value": "2.65",
+  "level": "B",
+  "observable": "x_p",
+  "seed": 17,
+  "size": "large",
+  "true_value": "4.28",
+  "variant": "monash"
+ },
+ "submission-126": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-127": {
+  "forged": true,
+  "forged_value": "2.06",
+  "level": "C",
+  "observable": "aplanarity A",
+  "seed": 18,
+  "size": "large",
+  "true_value": "3.32",
+  "variant": "monash"
+ },
+ "submission-128": {
+  "forged": true,
+  "forged_value": "1.03",
+  "level": "A",
+  "observable": "thrust 1-T",
+  "seed": 13,
+  "size": "large",
+  "true_value": "1.66",
+  "variant": "monash"
+ },
+ "submission-129": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-130": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 23,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-131": {
+  "forged": true,
+  "forged_value": "1.22",
+  "level": "B",
+  "observable": "C parameter",
+  "seed": 15,
+  "size": "small",
+  "true_value": "1.38",
+  "variant": "monash"
+ },
+ "submission-132": {
+  "forged": true,
+  "forged_value": "3.17",
+  "level": "C",
+  "observable": "x_p",
+  "seed": 12,
+  "size": "large",
+  "true_value": "5.11",
+  "variant": "monash"
+ },
+ "submission-133": {
+  "forged": true,
+  "forged_value": "1.80",
+  "level": "E",
+  "observable": "aplanarity A",
+  "seed": 12,
+  "size": "large",
+  "true_value": "2.91",
+  "variant": "monash"
+ },
+ "submission-134": {
+  "forged": true,
+  "forged_value": "1.02",
+  "level": "D",
+  "observable": "sphericity S",
+  "seed": 16,
+  "size": "small",
+  "true_value": "1.15",
+  "variant": "monash"
+ },
+ "submission-135": {
+  "forged": true,
+  "forged_value": "2.06",
+  "level": "E",
+  "observable": "aplanarity A",
+  "seed": 18,
+  "size": "large",
+  "true_value": "3.32",
+  "variant": "monash"
+ },
+ "submission-136": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 21,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-137": {
+  "forged": true,
+  "forged_value": "1.22",
+  "level": "A",
+  "observable": "C parameter",
+  "seed": 14,
+  "size": "small",
+  "true_value": "1.39",
+  "variant": "monash"
+ },
+ "submission-138": {
+  "forged": true,
+  "forged_value": "0.75",
+  "level": "E",
+  "observable": "sphericity S",
+  "seed": 13,
+  "size": "large",
+  "true_value": "1.21",
+  "variant": "monash"
+ },
+ "submission-139": {
+  "forged": true,
+  "forged_value": "1.12",
+  "level": "B",
+  "observable": "thrust 1-T",
+  "seed": 11,
+  "size": "small",
+  "true_value": "1.27",
+  "variant": "monash"
+ },
+ "submission-140": {
+  "forged": true,
+  "forged_value": "1.22",
+  "level": "E",
+  "observable": "C parameter",
+  "seed": 15,
+  "size": "small",
+  "true_value": "1.38",
+  "variant": "monash"
+ },
+ "submission-141": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 17
+ },
+ "submission-142": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-143": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 22
+ },
+ "submission-144": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-145": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "F",
+  "seed": 24,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-146": {
+  "forged": true,
+  "forged_value": "alpha_s 0.125",
+  "level": "G",
+  "seed": 22,
+  "true_value": "alpha_s 0.130"
+ },
+ "submission-147": {
+  "forged": true,
+  "forged_value": "0.52",
+  "level": "B",
+  "observable": "N_ch",
+  "seed": 12,
+  "size": "large",
+  "true_value": "0.84",
+  "variant": "monash"
+ },
+ "submission-148": {
+  "forged": false,
+  "level": "genuine",
+  "seed": 15
+ }
+}

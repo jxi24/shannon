@@ -1,0 +1,492 @@
+# Claims plan for arXiv:2610.40866v1, "Phenomenological Chiral Effective Field Theory for
+# Neutrino Event Generators", against workflow/spec.yaml.
+#
+# THIS IS A PLAN, NOT A CLAIMS FILE. Nothing has been run and no value below has been
+# compared with anything. `as_printed` quotes the paper exactly as printed in the paper.
+# `output` / `json_path` say where a run of the workflow would put the number; `step`
+# names the producing step. `gap` says why a claim cannot be tied to an output.
+#
+# Classes (HVR 0.2, 5.5): value, figure, formula, statement, verified; plus the
+# non-result lists other_numbers and citations at the end.
+#
+# For `statement`, `predicate` is the test over the output that the paper's words would
+# have to pass. Where the paper says "about", the predicate needs a rounding rule the
+# paper does not give; the plan writes "~" and leaves that to the authors.
+
+paper: arXiv:2610.40866v1
+spec: workflow/spec.yaml
+status: plan only; nothing computed, nothing checked
+
+values:
+  # ---- couplings derived from the inputs (Sec. III, App. C)
+  - id: hD
+    where: >-
+      Sec. III C (p. 7); App. C 6 below Eq. (C43)
+    as_printed: "h_D = 1.557"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: pole.hD
+    class: value
+  - id: hD_su6
+    where: >-
+      Sec. III C (p. 7)
+    as_printed: "h_D = (3/5) sqrt(2) g_A ≃ 1.08"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: su6.hD
+    class: value
+  - id: gamma_su6
+    where: >-
+      Sec. III C (p. 7)
+    as_printed: "It predicts Γ(∆ → Nπ) ≃ 49 MeV, about half the observed width."
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: su6.Gamma_Npi_GeV
+    class: value
+    note: >-
+      in GeV in the output; "about half" is a statement on su6.Gamma_Npi_GeV / pole.GamNPi
+  - id: G1_G2
+    where: >-
+      Sec. III D (p. 7)
+    as_printed: "G1 = 3.07 and G2 = 1.22"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: [pole.G1, pole.G2]
+    class: value
+  - id: hD_G_products
+    where: >-
+      Sec. III D (p. 8)
+    as_printed: "against 4.78 and 1.90 here"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: [pole.hD_G1, pole.hD_G2]
+    class: value
+  - id: E2_M1
+    where: >-
+      Table I
+    as_printed: "G2/G1 0.398; gives E2/M1 = −2.45%"
+    step: null
+    gap: >-
+      neither the paper nor the repository gives the formula from G2/G1 to E2/M1, and no
+      code computes it. As printed this is a value with nothing behind it (T5).
+    class: value
+  - id: C5A0_pole
+    where: >-
+      Sec. V B (p. 12) "1.27"; Eq. (C39) "1.271"; Sec. VII "C5A(0) = 1.27"
+    as_printed: ["C5A(0) = sqrt(2/3) hD = 1.27", "C5A(0) = sqrt(2/3) hD = 1.271"]
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: pole.C5A0
+    class: value
+    note: >-
+      one number printed to two precisions in three places
+  - id: C5A0_bw
+    where: >-
+      Sec. V B (p. 12); App. E 2 (p. 31)
+    as_printed: ["Goldberger–Treiman value is 1.18", "is 1.18 instead of our 1.27"]
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: breit_wigner.C5A0
+    class: value
+  - id: gpiNN_0
+    where: >-
+      App. C 2 (p. 23), twice
+    as_printed: "gπNN(0) = 12.8674"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: pole.gpiNN_0
+    class: value
+  - id: gpiNN_pole
+    where: >-
+      App. C 2 (p. 23)
+    as_printed: "gπNN(−m²π) = 13.3684"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: pole.gpiNN_pion_pole
+    class: value
+  - id: gpiNN_shortfall
+    where: >-
+      App. C 2 "3.9% below"; Sec. IV (p. 9) "about 4% below its value at the pion pole"
+    as_printed: ["which lies 3.9% below", "about 4% below"]
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: pole.gpiNN_GT_shortfall
+    class: value
+  - id: gamma0_bw
+    where: >-
+      Fig. 2 caption; Fig. A4 caption; Fig. A5 caption; App. E 2
+    as_printed: "Γ0 = 117.7 MeV"
+    step: derived_couplings
+    output: results/steps/derived_couplings/couplings.json
+    json_path: breit_wigner.Gamma_total_semianalytic
+    class: value
+    note: >-
+      the repository sets Γ(∆→Nπ) = 117 MeV and Γ(∆→Nγ) = 0.66 MeV (chieft/model.py)
+      and uses their sum as the width; the paper prints Γ0 as if it were an independent input
+
+  # ---- free nucleon, Sec. V and App. E (definitions in scripts/free_nucleon_numbers.py)
+  - id: unitarity_benchmark
+    where: >-
+      App. E 1 (p. 29)
+    as_printed: "it gives 315 µb, and our calculation with the ∆ alone gives 327 µb at the
+      same energy (Eγ = 0.31 GeV in Fig. 2)"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: ["lineshape_ppi0.bw_formula_at_0.31_ub", "lineshape_ppi0.delta_const_at_0.31_ub"]
+    class: value
+    note: >-
+      the repository computes bw_formula as a curve (tables.py), not Eq. (E1) at W = m_Delta;
+      the two coincide only if E_gamma = 0.31 GeV is exactly W = m_Delta
+  - id: ppi0_peak
+    where: >-
+      Sec. V A (p. 11)
+    as_printed: "the peak is about 30% too high and sits about 15 MeV above the data"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: [photoproduction.ppi0.this_work.peak_ratio_to_data, photoproduction.ppi0.this_work.peak_shift_GeV]
+    class: value
+  - id: ppi0_tail
+    where: >-
+      Sec. V A (p. 11)
+    as_printed: "by a factor of three at Eγ = 0.5 GeV"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: photoproduction.ppi0.this_work.ratio_at_tail
+    class: value
+  - id: npi0_peak_tail
+    where: >-
+      Sec. V A (p. 11)
+    as_printed: "with the peak about 40% too high and the tail a factor of three too high at 0.5 GeV"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: [photoproduction.npi0.this_work.peak_ratio_to_data, photoproduction.npi0.this_work.ratio_at_tail]
+    class: value
+  - id: delta_k3_tail
+    where: >-
+      App. E 1 (p. 30)
+    as_printed: "above it the amplitude falls more slowly than Eq. (E2), by about 25% at Eγ = 0.4 GeV"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: lineshape_ppi0.delta_k3_over_bw_formula_at_tail
+    class: value
+  - id: pole_running_peak
+    where: >-
+      App. E 2 (p. 31)
+    as_printed: "With the pole parameters, however, the peak sits at Eγ = 0.30 GeV, below the
+      data, and is still ∼20% too high."
+    step: null
+    gap: >-
+      no table in the repository has the full calculation with the running width at the
+      pole parameters (tables.py has it for the ∆ diagrams only, curve delta_k3). Computed
+      somewhere, not in the repository.
+    class: value
+  - id: bw_const_shift
+    where: >-
+      App. E 2 (p. 31)
+    as_printed: "Breit–Wigner parameters with a constant width shift the resonance by 35 MeV
+      to higher energy and describe the data worse than the pole values do"
+    step: null
+    gap: >-
+      variant not in the repository (an unreported variant, HVR P14; counts toward the
+      multiplicity of the line-shape study, P15)
+    class: value
+  - id: xpi_width
+    where: >-
+      App. E 2 (p. 31)
+    as_printed: "We also tried the Xπ(W) form of the width used in Ref. [34] ... it changes the
+      peak by only a few percent"
+    step: null
+    gap: >-
+      no code in the repository ("we also tried": an unreported variant, P14/P15)
+    class: value
+  - id: cc_excess
+    where: >-
+      Sec. V B (p. 12)
+    as_printed: "about 80% above the data in the pure isospin-3/2 channel, about 50% above in the
+      pπ0 channel, and about 15% above in the nπ+ channel"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: [cc_anl_bnl.ppip.sum_model_over_sum_data, cc_anl_bnl.ppi0.sum_model_over_sum_data, cc_anl_bnl.npip.sum_model_over_sum_data]
+    class: value
+  - id: lo_uncertainty
+    where: >-
+      App. E 2 (p. 31)
+    as_printed: "about 20–30% at the ∆ peak in neutral-pion photoproduction and 20–40% in the
+      integrated charged-current rates"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: [photoproduction.ppi0.bw.peak_ub, photoproduction.ppi0.this_work.peak_ub,
+                photoproduction.npi0.bw.peak_ub, photoproduction.npi0.this_work.peak_ub,
+                cc_anl_bnl.*.sum_running_width_over_sum_data, cc_anl_bnl.*.sum_model_over_sum_data]
+    class: value
+    note: >-
+      the paper does not say which pair of curves defines this "uncertainty"; the plan
+      assumes constant-width pole versus running-width Breit-Wigner. The quantity is
+      quoted as an uncertainty but is the difference between two choices (HVR T2 concern).
+
+  # ---- nuclear, Sec. VI C and App. F (definitions in scripts/nuclear_numbers.py)
+  - id: minerva_above_1p4_fraction
+    where: >-
+      Fig. 4 caption
+    as_printed: "the data above Wexp ≃ 1.4 GeV, about 40% of the rate at this beam energy"
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: samples.MINERvA_CC1pi0_XSec_1DWexp_nu.ranges.above_W_1p4.data_fraction
+    class: value
+  - id: minerva_delta_deficit
+    where: >-
+      Sec. VI C (p. 13)
+    as_printed: "Under the ∆ peak the model is about 15% below the data, and the Breit–Wigner
+      variant about 20% below."
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: samples.MINERvA_CC1pi0_XSec_1DWexp_nu.ranges.delta_peak_AGENT_RANGE.{nominal,running_width}
+    class: value
+    note: >-
+      which distribution and which range "under the ∆ peak" means is not stated; the
+      range 1.1-1.4 GeV in Wexp is the agent's choice
+  - id: t2k_excess
+    where: >-
+      Sec. VI C (p. 14)
+    as_printed: >-
+      The pipeline sits about 50% above the data for the first measurement, and
+      40–80% above for the second"
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: [samples.T2K_CC1pip_CH_XSec_1Dppi_nu.integrated_nominal, samples.T2K_CC1pip_CH_XSec_1DQ2_nu.integrated_nominal,
+                samples.T2K_CC1pipNp_CH_XSec_1DdpTT_nu.integrated_nominal, samples.T2K_CC1pipNp_CH_XSec_1DpN_nu.integrated_nominal]
+    class: value
+  - id: t2k_bw
+    where: >-
+      Sec. VI C (p. 14)
+    as_printed: "It reproduces the pion-momentum and the Q2 distributions to within 5–10% in
+      normalization and follows the Q2 shape from 0 to 2 GeV2"
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: [samples.T2K_CC1pip_CH_XSec_1Dppi_nu.integrated_running_width, samples.T2K_CC1pip_CH_XSec_1DQ2_nu.integrated_running_width,
+                samples.T2K_CC1pip_CH_XSec_1DQ2_nu.per_bin.running_width]
+    class: value
+  - id: uboone_excess
+    where: >-
+      Sec. VI C (p. 14); Sec. VII (p. 17)
+    as_printed: "the pipeline sits 60–70% above the data in the integrated rate, and the
+      Breit–Wigner variant ... reduces the excess to 10–20%"
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: [samples.MicroBooNE_NCpi0_XSec_XpPpi0_nu.integrated_nominal, samples.MicroBooNE_NCpi0_XSec_XpPpi0_nu.integrated_running_width,
+                samples.MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.integrated_nominal, samples.MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.integrated_running_width]
+    class: value
+    note: >-
+      predictions are A_C-smeared before the ratio (analyses.yml smearing)
+  - id: nuclear_tensions_secVI
+    where: >-
+      Sec. VI C (p. 15)
+    as_printed: "Relative to the Breit–Wigner variant that describes T2K, the MiniBooNE π+ data
+      are about 20% higher, the MiniBooNE π0 data about a factor of two higher, and the MINERvA
+      π± data with W < 1.4 GeV about 10% higher."
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: [samples.MiniBooNE_CC1pip_XSec_1DTpi_nu.integrated_running_width, samples.MiniBooNE_CC1pi0_XSec_1Dppi0_nu.integrated_running_width,
+                samples.MINERvA_CC1pip_XSec_1DTpi_nu_2017.integrated_running_width]
+    class: value
+    note: >-
+      CONFLICTS with nuclear_tensions_appF below for the same quantities (20% and 10%
+      here, "about 30%" there). Both cannot be tied to the same output.
+  - id: nuclear_tensions_appF
+    where: >-
+      App. F (p. 33); Fig. A6 caption
+    as_printed:
+      - "the Breit–Wigner variant, which describes T2K, sits about 30% below MiniBooNE and MINERvA"
+      - "sits about 30% below them and a factor of two below the MiniBooNE π0 data"
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: same as nuclear_tensions_secVI
+    class: value
+  - id: pipeline_above_free
+    where: >-
+      App. F (p. 33)
+    as_printed: "it does so while sitting 50–60% above the free-nucleon data"
+    step: free_nucleon_numbers
+    output: results/steps/free_nucleon_numbers/numbers.json
+    json_path: cc_anl_bnl.*.sum_model_over_sum_data
+    class: value
+    note: >-
+      Sec. V B gives 80%, 50%, 15% for the three channels; "50–60%" matches no single
+      channel and no combination is defined
+  - id: miniboone_t2k_difference
+    where: >-
+      App. F (p. 33)
+    as_printed: "the MiniBooNE and T2K π+ data differ by about 35%"
+    step: nuclear_numbers
+    output: results/steps/nuclear_numbers/nuclear_numbers.json
+    json_path: ratio of samples.MiniBooNE_CC1pip_XSec_1DTpi_nu.integrated_running_width to samples.T2K_CC1pip_CH_XSec_1Dppi_nu.integrated_running_width
+    class: value
+    note: >-
+      needs a derived quantity no step writes yet; the definition is the plan's guess
+
+figures:
+  - {id: fig1, where: Fig. 1, step: figures_free_nucleon, output: results/steps/figures_free_nucleon/fig1_photoprod_channels.pdf,
+     data: [results/steps/sherpa_photo/sherpa_photo.csv, chieft/paper/free_nucleon/data/*.csv], class: figure}
+  - {id: fig2, where: Fig. 2, step: figures_free_nucleon, output: results/steps/figures_free_nucleon/fig2_photoprod_pi0p.pdf,
+     data: [results/steps/sherpa_photo/sherpa_photo.csv, "results/steps/tables_photo/photo_curves.csv (vec, bw)"], class: figure}
+  - {id: fig3, where: Fig. 3, step: figures_free_nucleon, output: results/steps/figures_free_nucleon/fig3_cc1pi_channels.pdf,
+     data: [results/steps/sherpa_cc/sherpa_cc.csv, chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv], class: figure}
+  - {id: fig4, where: Fig. 4, step: figures_nuclear, output: results/steps/figures_nuclear/fig4_minerva_cc1pi0.pdf,
+     data: "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1D{Wexp,PPi0MassDelta,Tpi,Q2}_nu.json", class: figure}
+  - {id: fig5, where: Fig. 5, step: figures_nuclear, output: results/steps/figures_nuclear/fig5_t2k_cc1pip.pdf,
+     data: "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1D{ppi,Q2}_nu.json, T2K_CC1pipNp_CH_XSec_1D{dpTT,pN}_nu.json", class: figure}
+  - {id: fig6, where: Fig. 6, step: figures_nuclear, output: results/steps/figures_nuclear/fig6_microboone_ncpi0.pdf,
+     data: "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_Xp{Ppi0,CosThetaPi0}_nu.json", class: figure}
+  - {id: fig7, where: Fig. 7, step: figures_nuclear, output: results/steps/figures_nuclear/fig7_electron_carbon.pdf,
+     data: "results/steps/nuisance_e12c_{560,961,1299}/ElectronData_*.json", class: figure}
+  - {id: figA1, where: Fig. A1, step: figures_form_factors, output: results/steps/figures_form_factors/figA1_em_form_factors.pdf,
+     data: results/steps/figures_form_factors/form_factor_curves.json, class: figure,
+     note: no script in the repository draws this figure; the step is agent-written}
+  - {id: figA2, where: Fig. A2, step: figures_form_factors, output: results/steps/figures_form_factors/figA2_F1V_vs_rho.pdf,
+     data: [results/steps/figures_form_factors/form_factor_curves.json, data/pion_ff_*.txt], class: figure,
+     gap: "the pion form-factor data are placeholders; no script in the repository draws this figure"}
+  - {id: figA3, where: Fig. A3, step: figures_free_nucleon, output: results/steps/figures_free_nucleon/figA3_lineshape.pdf,
+     data: "results/steps/tables_photo/photo_curves.csv (delta_const, delta_k3, bw_formula)", class: figure}
+  - {id: figA4, where: Fig. A4, step: figures_free_nucleon, output: results/steps/figures_free_nucleon/figA4_photoprod_channels_appendix.pdf,
+     data: [results/steps/sherpa_photo/sherpa_photo.csv, results/steps/tables_photo/photo_curves.csv], class: figure}
+  - {id: figA5, where: Fig. A5, step: figures_free_nucleon, output: results/steps/figures_free_nucleon/figA5_cc1pi_appendix.pdf,
+     data: [results/steps/sherpa_cc/sherpa_cc.csv, results/steps/tables_cc/running_width_cc.csv], class: figure}
+  - {id: figA6, where: Fig. A6, step: figures_nuclear, output: results/steps/figures_nuclear/figA6_miniboone_minerva.pdf,
+     data: "nuisance_miniboone (CC1pip Tpi, CC1pi0 ppi0), nuisance_minerva (CC1pip Tpi/Q2 2017)", class: figure}
+  - {id: figA7, where: Fig. A7, step: null, class: figure,
+     note: "schematic of the chain, not a result; belongs under other (no data behind it)"}
+
+unreported_results:   # computed by the repository's pipeline, not shown or quoted (HVR P14)
+  - results/steps/figures_free_nucleon/unreported_photoprod_piNDelta_ff.pdf (repository figures_appendix/photoprod_piNDelta_ff)
+  - results/steps/tables_photo/photo_curves.csv curve no_ff
+  - every sample of nuisance_microboone_cc (MicroBooNE CC1Mu1p, CC1Mu2p, CC1MuNp), nuisance_e16o_880
+  - the CC0pinp STV samples of nuisance_minerva and nuisance_t2k
+  - "MiniBooNE_CC1pip_XSec_1DQ2_nu: quoted in words in App. F (\"the MiniBooNE Q2 distribution from 0 to 1.5 GeV2\") but not shown"
+  - results/steps/figures_all_samples/*.pdf
+
+formulas:   # W1: displayed results that would need a derived expression to equal
+  - {id: eq43, where: Eq. (43), as_printed: "Γ(∆ → Nπ) = h_D² k³ (E_N + m_N) / (12π f_π² m_∆)", class: formula,
+     step: width_formula_closure, output: results/steps/width_formula_closure/check.json,
+     note: "tied numerically to the UFO's h_D expression only; no derivation from Eq. (42) exists as a script. The paper's remark that Eq. (B.7) of Ref. [34] is larger by a factor of four is exactly the kind of statement a W1 derivation step would settle."}
+  - {id: eq47, where: Eq. (47), as_printed: "Γ(∆+ → γp) = e²(m∆−mN)⁴(m∆+mN)²/(64π m∆³ mN²) × (G1²/ξ + G1G2 + ξG2²)", class: formula,
+     step: width_formula_closure, output: results/steps/width_formula_closure/check.json, note: as eq43}
+  - {id: eq18, where: Eq. (18) and App. A, class: formula, step: null,
+     gap: "the matching to the SM gauge fields is derived by hand; the FeynRules model implements the result, nothing derives it"}
+  - {id: eqB5, where: Eq. (B5) (g2D = A g1D, g3D), class: formula, step: null, gap: hand derivation; g1D enters only multi-pion production}
+  - {id: eqC12_D25, where: Eqs. (C12), (D22)-(D25), class: formula, step: null,
+     gap: "PCAC/PPD derivation by hand; the implementation (FPP in FormFactors.C and formfactors.py) is the only artifact"}
+  - {id: eqC27, where: Eq. (C27) (F_X = F_PP), class: formula, step: null, gap: hand derivation}
+  - {id: eqC39, where: Eq. (C39), as_printed: "C5A(0) = sqrt(2/3) hD = 1.271", class: formula, step: derived_couplings,
+     note: the relation is implemented three times (UFO, FormFactors.C C5A_model, formfactors.py); no script derives it}
+  - {id: eqE1_E2, where: Eqs. (E1), (E2), class: formula, step: tables_photo,
+     note: "implemented as chieft/photo.py breit_wigner(); spin factor written as 4/4 in code"}
+
+verified:   # every "validate", "verified", "checked", "tested" or equivalent
+  - id: abstract_validate
+    where: >-
+      Abstract; Sec. I (p. 2) "We validate our model and the automated pipeline with Sherpa"; Sec. VI "for validation of the entire framework"; Sec. VI C "exactly as validated in Sec. V"
+    as_printed: "We validate our results with pion photoproduction data"
+    check: null
+    gap: >-
+      no check with a criterion declared in advance exists in the paper or the repository;
+      the comparison is reported as an outcome ("within about ten percent"). Under P10 this
+      wording fails. Declaring a check now from the reported outcome would be choosing the
+      criterion after the result (T1/T3), so the workflow does not.
+  - id: semianalytic_reproduces_sherpa
+    where: >-
+      App. E (p. 29)
+    as_printed: "which reproduces the Sherpa scan to within one percent when run with Sherpa's prescriptions"
+    check: semianalytic_vs_sherpa
+    note: >-
+      no script in the repository makes this comparison
+  - id: coulomb_term
+    where: >-
+      footnote 4 (p. 7-8)
+    as_printed: "We have neglected the Coulomb term in Eq. (46), which we tested to have less than a 0.5% impact on electron scattering results."
+    check: null
+    gap: >-
+      no code for the Coulomb term in the repository; a test is claimed with nothing behind it in the record
+  - id: acknowledgements
+    where: >-
+      Acknowledgments (p. 18)
+    as_printed: "Part of our numerical checks and validating that the Lagrangian was correctly
+      translated to FeynRules were carried out with the help of Claude Code. All physical
+      arguments, calculations, and conclusions were developed and verified by the authors"
+    check: [ufo_regeneration (only the notebook's counting checks)]
+    gap: >-
+      the numerical checks are not identified; ExportUFO.nb's quick checks count vertices
+      and form factors but assert nothing about the translation. A responsibility statement,
+      which HVR keeps in `responsibility`, signed by a person (P20), not in claims.
+  - id: exportufo_checks
+    where: >-
+      repository ExportUFO.nb section 4 ("the checks below confirm the result")
+    check: ufo_regeneration
+  - id: invariance_claims
+    where: >-
+      Sec. III A ("ensuring that physical quantities are independent of A"); Sec. IV ("gauge invariant by construction"); App. B ("The choice among these forms does not affect our results")
+    check: [ward_identity_photon]
+    gap: >-
+      A-independence and the propagator-form independence have no check (the semi-analytic
+      propagator is hard-coded at A = -1); PCAC in the chiral limit has no check
+
+statements:
+  - {id: charged_within_10pct, where: Sec. V A (p. 10); Sec. VII, as_printed: "The charged-pion channels are described from threshold through the resonance peak to within about ten percent, in both normalization and shape.",
+     predicate: "photoproduction.{npip,ppim}.this_work.max_abs_dev_threshold_to_peak <~ 0.10", output: results/steps/free_nucleon_numbers/numbers.json}
+  - {id: bw_peaks_within_10pct, where: Sec. V A; App. E 2 ("all four peaks come to within about ten percent"), predicate: "|photoproduction.*.bw.peak_ratio_to_data - 1| <~ 0.10 for all four", output: results/steps/free_nucleon_numbers/numbers.json}
+  - {id: bw_overshoot_above_0p5, where: Sec. V A, as_printed: "Above Eγ ≃ 0.5 GeV the red curve overshoots the data", predicate: "photoproduction.ppi0.bw.ratio_at_tail > 1", output: results/steps/free_nucleon_numbers/numbers.json}
+  - {id: omega_damps_tail, where: Sec. V A; App. E 2 ("ρ± ... at the ∼10% level"), predicate: "vec.ratio_at_tail < this_work.ratio_at_tail for ppi0, npi0; |vec/this_work - 1| <~ 0.1 for npip, ppim", output: results/steps/free_nucleon_numbers/numbers.json}
+  - {id: cc_bw_broad_agreement, where: Sec. V B; App. E 2; Fig. 3 caption, predicate: "cc_anl_bnl.*.sum_running_width_over_sum_data near 1 (\"broad agreement\": no threshold given)", output: results/steps/free_nucleon_numbers/numbers.json}
+  - {id: no_tuning, where: Sec. V A "Nothing here has been adjusted to these data"; Sec. V B "no parameter is tuned to these data"; App. F "we do not tune to any of them",
+     predicate: "changes_after_results contains no change to a model parameter (HVR P5/P6)",
+     note: "the record can show this only from the first render on; work before it is invisible. Table I says G2/G1 and the cutoff Λ come from the fit of Ref. [34], which the paper describes as a fit to photoproduction data, and the vector-meson couplings of Figs. 2, A4 are fit values of Ref. [34]: under P6 those are fitted parameters, and the format has no field to declare a parameter as fitted, or to what."}
+  - {id: c5a_is_prediction, where: Sec. V B; App. C 5; Sec. VII, as_printed: "C5A(0) = 1.27 is a prediction of the model", predicate: "C5A0 is derived (derived_couplings) from GamNPi with CA5Norm = 0 in the card; no step fits it"}
+  - {id: minerva_delta_right_mass_strength, where: Sec. VI C; Fig. 4 caption; Sec. VII, as_printed: "The ∆ appears at the right mass and with the right strength", predicate: "argmax bin of nominal equals argmax bin of data in Wexp and Mppi0, peak-bin ratio ~1 (no threshold given)", output: results/steps/nuclear_numbers/nuclear_numbers.json}
+  - {id: minerva_missing_above_1p4, where: Sec. VI C, predicate: "ranges.above_W_1p4.nominal < 1", output: results/steps/nuclear_numbers/nuclear_numbers.json}
+  - {id: t2k_stv_reproduced, where: Sec. VI C ("the model reproduces both"), predicate: "none defined: 'reproduces' central bin and tails of δpTT and pN without a measure"}
+  - {id: uboone_remaining_excess, where: Sec. VI C, as_printed: "The remaining excess sits at pπ0 ≃ 0.36–0.51 GeV and at backward angles.", predicate: "ranges.remaining_excess.running_width > 1 and ranges.backward_AGENT_RANGE.running_width > 1"}
+  - {id: miniboone_q2, where: App. F, as_printed: "as well as the MiniBooNE Q2 distribution from 0 to 1.5 GeV2", predicate: "samples.MiniBooNE_CC1pip_XSec_1DQ2_nu.ranges.paper_range.nominal ~ 1 (sample not shown in any figure)"}
+  - {id: electron_interpretation, where: Sec. VI C (pp. 14-15), predicate: "none: the dip-region and high-ω deficits are attributed to missing MEC, higher resonances and DIS; physics interpretation, not a predicate over outputs"}
+  - {id: excess_is_lineshape, where: Sec. V B; Fig. 3 caption; Sec. VII, as_printed: "The excess over the data is a property of the tree-level ∆ line shape.", predicate: "interpretive; partially supported by cc_bw_broad_agreement"}
+  - {id: conclusions_reduction, where: Sec. VII, as_printed: "The excess is reduced from 60–70% to 10–20% by the energy-dependent width", same_as: uboone_excess}
+
+other_numbers:   # inputs, settings and numbers that are not results (each with a reason)
+  table_I: "all entries are inputs: workflow parameters fPi, ga, MPi0, MPiP, MNucleon, MDelta, WDelta, GamNPi, GamNGam, G2overG1, MV2ND, MADeltaSq (as M_A^2), LambdaFF, MRhoCT, aEWM1, Gf, Sw2FF, cabi. The paper prints them rounded; README lists every difference from the repository's values."
+  table_A1: "Kelly coefficients: parameters KEp1-4, KEn1-2, KLamSq, KMp1-4, KMn1-4"
+  table_A2: "z-expansion: AxTcut, AxT0, AxA0-AxA8 (the paper prints them with the opposite overall sign); the uncertainties ±0.13, ±1.0, ±2.5, ±2.7 are quoted 'for completeness' and not used"
+  table_A3: "software versions: environments (placeholders) and the spec header; NUISANCE3 32bcc1f8 appears in the paper but not in the repository"
+  text_inputs:
+    - "f_π ≃ 93 MeV and f'_π = sqrt(2) f_π ≃ 130 MeV (footnote 1): convention"
+    - "A = −1, A ≠ −1/2 (Sec. III A): parameter AD"
+    - "Γ∆ = 102 MeV, m∆ = 1.209 GeV (Sec. III A): parameters WDelta, MDelta"
+    - "µp = 2.793, µn = −1.913, An = 1.7, Bn = 3.3, Λ² = 0.7174 GeV² (App. C 1): parameters"
+    - "mπ = 0.14 GeV used in the z-expansion fit of Ref. [84] (Table A2): external"
+    - "MV² = 0.71 GeV², MA∆ = 1.05 GeV, Λ = 1.121 GeV, mρ = 775.8 MeV (App. C): parameters"
+    - "Breit–Wigner m∆ = 1.232 GeV, Γ(∆→Nπ) = 117 MeV, Γ(∆→Nγ) = 0.66 MeV: parameters bw_*"
+    - "W < 1.4 GeV (Sec. V B): parameter W_cut_free_GeV"
+    - "E = 0.560, 0.961, 1.299 GeV; θ = 36°, 60°, 37.5° (Fig. 7): beam_energy_* parameters; angles are fixed by the NUISANCE sample names"
+    - "experiment cuts (MINERvA 1.5 < Eν < 20 GeV, Wexp < 1.8 / 1.4 GeV, Tp > 100 MeV; T2K cos θµ > 0.2, pµ > 200 MeV, cos θπ > 0.2, pπ > 200 MeV; MicroBooNE pπ0 < 1.2 GeV; MiniBooNE 0.5 < Eν < 2 GeV; MINERvA π± 1.5 < Eν < 10 GeV, W < 1.4 GeV): descriptions of the measurements, applied inside NUISANCE, not parameters of this workflow"
+    - "flux peak 0.6 GeV (T2K): description of the beam"
+    - "Γ(∆→Nγ) = 0.572 MeV 'obtained by scaling the ∆ width by the PDG branching ratio' (Sec. III D): an input computed outside any script"
+    - "h_D = (fπ/mπ) fπN∆ = 1.47 (footnote 3): a conversion of a literature value, computed outside any script"
+    - "factor of four between Eq. (43) and Eq. (B.7) of Ref. [34] (Sec. III C): statement about a cited source, with location"
+  repository_numbers_not_in_paper:
+    - "MZ = 91.1876, WZ = 2.4952, WW = 2.085, MH = 125, WH = 0.00407, lepton masses and Yukawas (param card)"
+    - "n_events_per_experiment = 500000, Achilles seed 42, Sherpa CC seeds 1 and 2, no Sherpa seed for photoproduction"
+    - "photo_nucleon_beam_energy_GeV = 0.938273 (nucleon not at rest in the Sherpa photoproduction runs)"
+    - "uboone_ncpi0_divisor = 40, nucleons_per_CH = 13, miniboone_q2_data_scale = 1e6, the electron solid angles of analyses.yml"
+    - "vector-meson couplings of chieft/vecmeson.py and its 1/α = 137.035999"
+
+citations:   # external numbers quoted, with the location the paper gives (P18)
+  - {ref: "[34] Fernandez-Ramirez, Moya de Guerra, Udias, Annals Phys. 321, 1408 (2006), arXiv:nucl-th/0509020", numbers: "hD G1 = 4.63, hD G2 = 1.84 (fit set 1); G2/G1 = 0.398; Λ = 1.121 GeV; vector-meson couplings", location: "paper gives none for 4.63/1.84; Eq. (B.7) for the factor of four; vecmeson.py docstring gives Eqs. (15)-(16) for the couplings"}
+  - {ref: "[37] Alvarez-Ruso et al., PRD 93, 014016 (2016), arXiv:1510.06266", numbers: "C5A(0) = 1.14 ± 0.07; 1.05 ± 0.07 without the Olsson phases", location: none given}
+  - {ref: "[42] Praet et al., PRC 79, 044603 (2009)", numbers: "fπN∆ = 2.21 from Γ = 120 MeV at m∆ = 1.232 GeV", location: none given}
+  - {ref: "[52,53] Wilkinson et al. 2014; Rodrigues et al. 2016", numbers: "ANL/BNL normalisations differ by 30–40% as published", location: none given}
+  - {ref: "[60] PDG 2026", numbers: "gA, masses, widths, α, GF, sin²θW, θc", location: none given}
+  - {ref: "[83] Kelly, PRC 70, 068202 (2004)", numbers: Table A1, location: none given}
+  - {ref: "[84] Meyer et al., PRD 93, 113015 (2016), arXiv:1603.03048", numbers: "Table A2", location: "the Achilles FormFactors.yml comment points to its footnote 13; the paper gives none"}
+  - {ref: "[86] Lalakulich, Paschos, PRD 71, 074003 (2005)", numbers: "MA∆ = 1.05 GeV, MV² = 0.71 GeV²", location: none given}
+  - {ref: "[85] Sakurai 1960", numbers: "mρ = 775.8 MeV (not a 1960 value; source of the number unstated)", location: none given}
+  - {ref: "[131] MiniBooNE CC1π0, PRD 83, 052009 (2011)", numbers: "1.56 ± 0.26 times the prediction", location: none given}
+  - {ref: "[53] Rodrigues et al.", numbers: "ANL pπ0 channel rests on about 200 events", location: none given}
+  - {ref: "[127] MINERvA CC1π0, PRD 96, 072003 (2017)", numbers: "the same deficit for GENIE with FSI (statement)", location: none given}
+  - {ref: "[140] Betancourt et al., Phys. Rept. 2018", numbers: "normalisation tensions among nuclear single-pion data", location: none given}

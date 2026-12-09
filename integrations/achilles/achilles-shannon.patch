@@ -1,0 +1,578 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index f19ef34..a6ec67d 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -17,12 +17,18 @@ dependencies = ["platformdirs>=3.0"]
+ 
+ [project.optional-dependencies]
+ mcp = ["mcp>=1.0", "pyyaml"]
++# Shannon: reproducible comparisons to data (python/achilles_shannon)
++shannon = ["shannon-hep>=1,<2", "pyyaml"]
+ 
+ [project.scripts]
+ achilles = "achilles._cli:main"
+ achilles-data = "achilles._data:main"
+ achilles-mcp = "achilles.mcp_server.server:main"
+ 
++# Achilles is a Shannon generator; see python/achilles_shannon
++[project.entry-points."shannon.generators"]
++achilles = "achilles_shannon:Plugin"
++
+ [tool.scikit-build]
+ cmake.args = [
+     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
+@@ -33,7 +39,7 @@ cmake.args = [
+ ]
+ cmake.source-dir = "."
+ sdist.exclude = ["data/**"]
+-wheel.packages = { achilles = "python/achilles" }
++wheel.packages = { achilles = "python/achilles", achilles_shannon = "python/achilles_shannon" }
+ wheel.exclude = ["lib/**"]
+ 
+ [tool.cibuildwheel]
+diff --git a/python/achilles/mcp_server/server.py b/python/achilles/mcp_server/server.py
+index 7444b21..8ae066f 100644
+--- a/python/achilles/mcp_server/server.py
++++ b/python/achilles/mcp_server/server.py
+@@ -380,6 +380,12 @@ async def runcard_validate() -> str:
+     return "Configuration is valid."
+ 
+ 
++# Data-comparison studies via Shannon (optional): spec -> Snakemake project -> report.
++from .study import register as _register_study_tools  # noqa: E402
++
++_register_study_tools(mcp)
++
++
+ # ---------------------------------------------------------------------------
+ # MCP Resources
+ # ---------------------------------------------------------------------------
+diff --git a/python/achilles/mcp_server/study.py b/python/achilles/mcp_server/study.py
+new file mode 100644
+index 0000000..cbab014
+--- /dev/null
++++ b/python/achilles/mcp_server/study.py
+@@ -0,0 +1,21 @@
++# SPDX-FileCopyrightText: 2018-2026 Achilles Developers
++# SPDX-License-Identifier: GPL-3.0-or-later
++
++"""Data-comparison study tools for the Achilles MCP server, provided by Shannon.
++
++Shannon (``pip install AchillesGen[shannon]``, distribution ``shannon-hep``) owns the
++tools; Achilles only provides its generator plugin (``achilles_shannon``). Without
++Shannon installed the server simply runs without these tools.
++"""
++
++import logging
++
++
++def register(mcp) -> None:
++    try:
++        from shannon.mcp_tools import register as register_shannon
++    except ImportError:
++        logging.getLogger(__name__).info(
++            "shannon-hep not installed: study tools disabled (pip install AchillesGen[shannon])")
++        return
++    register_shannon(mcp)
+diff --git a/python/achilles_shannon/__init__.py b/python/achilles_shannon/__init__.py
+new file mode 100644
+index 0000000..d598a90
+--- /dev/null
++++ b/python/achilles_shannon/__init__.py
+@@ -0,0 +1,285 @@
++# SPDX-FileCopyrightText: 2018-2026 Achilles Developers
++# SPDX-License-Identifier: GPL-3.0-or-later
++"""Achilles as a Shannon GENERATOR plugin (contract 1).
++
++Owned by the Achilles team, shipped with Achilles, registered as the entry point
++``shannon.generators: achilles``. It knows Achilles -- its run cards, the knobs a variant
++may turn, how to run it -- and nothing about any analysis tool. It writes NuHepMC event
++files; any Shannon analysis plugin that accepts ``nuhepmc`` (e.g. NUISANCE) bins them.
++
++Kept outside the ``achilles`` package so that planning a study imports nothing compiled.
++
++Source ``achilles`` (the Achilles repository at a pinned commit):
++  host:  the setups (validation/physval/measurements.yml), run cards and side files
++  image: the build of that same commit at /opt/achilles, its tree at /opt/achilles-src
++
++Variant parameters:
++    card:  {slash/path/in/run/card: value}       e.g. {Cascade/Run: false}
++    files: {side/file.yml: {slash/path: value}}  e.g. {FormFactors.yml: {AxialDipole/MA: 1.2}}
++"""
++
++from __future__ import annotations
++
++import os
++import shutil
++import subprocess
++import time
++
++import yaml
++
++from shannon.plugin import GeneratorPlugin, SpecError
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++SETUPS = "validation/physval/measurements.yml"
++RESERVED = ("Main/NEvents", "Main/Output", "Options/Initialize/Seed", "Cache")
++INPUT_PREFIX = "@inputs/"
++SRC_IN_IMAGE = "/opt/achilles-src"
++
++
++# -- run-card YAML with !include kept as a tag ----------------------------------------
++
++class Include:
++    def __init__(self, path):
++        self.path = path
++
++
++class _L(yaml.SafeLoader):
++    pass
++
++
++class _D(yaml.SafeDumper):
++    pass
++
++
++_L.add_constructor("!include", lambda l, n: Include(l.construct_scalar(n)))
++_D.add_representer(Include, lambda d, v: d.represent_scalar("!include", v.path))
++
++
++def load_card(path):
++    with open(path) as fh:
++        return yaml.load(fh, Loader=_L)
++
++
++def dump_card(card):
++    return yaml.dump(card, Dumper=_D, sort_keys=False, default_flow_style=False)
++
++
++def set_path(node, path, value, base_dir):
++    """Set a/b/0/c in a card, inlining any !include the path walks through."""
++    keys = [k for k in path.split("/") if k]
++    if not keys:
++        raise SpecError("empty override path")
++
++    def inline(n):
++        return load_card(os.path.join(base_dir, n.path)) if isinstance(n, Include) else n
++
++    root = cur = inline(node)
++    for i, key in enumerate(keys):
++        last = i == len(keys) - 1
++        if isinstance(cur, list):
++            if not key.isdigit() or int(key) >= len(cur):
++                raise SpecError(f"'{path}': no list index '{key}'")
++            if last:
++                cur[int(key)] = value
++            else:
++                cur[int(key)] = inline(cur[int(key)])
++                cur = cur[int(key)]
++        elif isinstance(cur, dict):
++            if last:
++                cur[key] = value
++            else:
++                cur[key] = inline(cur.get(key, {}))
++                cur = cur[key]
++        else:
++            raise SpecError(f"'{path}': cannot descend into a {type(cur).__name__} at '{key}'")
++    return root
++
++
++def _replace(node, old, new):
++    n = 0
++    items = node.items() if isinstance(node, dict) else enumerate(node) \
++        if isinstance(node, list) else []
++    for k, v in list(items):
++        if v == old:
++            node[k], n = new, n + 1
++        else:
++            n += _replace(v, old, new)
++    return n
++
++
++def _resolve(node, mapping):
++    if isinstance(node, dict):
++        return {k: _resolve(v, mapping) for k, v in node.items()}
++    if isinstance(node, list):
++        return [_resolve(v, mapping) for v in node]
++    if isinstance(node, str):
++        for prefix, target in mapping.items():
++            if node == prefix:
++                return target
++            if prefix.endswith("/") and node.startswith(prefix):
++                return target + node[len(prefix):]
++    return node
++
++
++def read_gen_cross_section(path, tail=1 << 24):
++    """(xsec, err, nonzero trials) from the NuHepMC GenCrossSection at the file's end."""
++    with open(path, "rb") as fh:
++        fh.seek(max(0, os.path.getsize(path) - tail))
++        lines = [l for l in fh.read().decode("utf-8", "replace").splitlines()
++                 if l.startswith("A 0 GenCrossSection")]
++    if not lines:
++        raise RuntimeError(f"no GenCrossSection attribute at the end of {path}")
++    xsec, err, nonzero = lines[-1].split()[3:6]
++    return float(xsec), float(err), int(nonzero)
++
++
++def _src(source_dirs):
++    if "achilles" not in source_dirs:
++        raise SpecError("the achilles generator needs the Achilles checkout: "
++                        "--source achilles=PATH")
++    return source_dirs["achilles"]
++
++
++class Plugin(GeneratorPlugin):
++    name = "achilles"
++    contract = 1
++    event_format = "nuhepmc"   # NuHepMC (a HepMC3 convention): trial counts, xsec
++    events_ext = "hepmc"       # NuHepMC picks its writer from the extension
++    sources = ("achilles",)
++
++    # -- host ------------------------------------------------------------------
++    def catalog(self, source_dirs):
++        """Setups from the physval list: each Achilles card with the NUISANCE samples it
++        suits. The per-nucleon divisor and per-sample facts are passed to the analysis
++        as `analysis_options`; they describe how Achilles' per-atom cross section maps
++        onto each published convention."""
++        with open(os.path.join(_src(source_dirs), SETUPS)) as fh:
++            raw = yaml.safe_load(fh)
++        per = {k: raw.get(k) or {} for k in ("data_scale", "solid_angle", "may_be_empty")}
++        out = {}
++        for exp in raw["experiments"]:
++            ms = []
++            for name in exp["measurements"]:
++                m = {"name": name}
++                m.update({k: t[name] for k, t in per.items() if name in t})
++                ms.append(m)
++            out[exp["name"]] = {"description": exp["achilles_run"], "card": exp["achilles_run"],
++                                "analysis_options": {"xsec_divisor": exp["xsec_divisor"]},
++                                "measurements": ms}
++        return out
++
++    def knobs(self):
++        return {
++            "card: Cascade/Run": {"what": "intranuclear cascade (FSI) on/off",
++                                  "example": {"card": {"Cascade/Run": False}}},
++            "card: Cascade/Probability": {"what": "Cylinder | Gaussian",
++                                          "example": {"card": {"Cascade/Probability": "Gaussian"}}},
++            "files: FormFactors.yml axial": {
++                "what": "axial form factor model and parameters",
++                "example": {"files": {"FormFactors.yml": {"axial": "AxialDipole",
++                                                          "AxialDipole/MA": 1.2}}}},
++            "files: FormFactors.yml vector": {
++                "what": "Kelly | BBBA | ArringtonHill | VectorDipole",
++                "example": {"files": {"FormFactors.yml": {"vector": "BBBA"}}}},
++            "card: NuclearModels/<i>/NuclearModel/...": {
++                "what": "any nuclear-model field, by list index",
++                "example": {"card": {"NuclearModels/0/NuclearModel/Ward": "None"}}},
++        }
++
++    def check_variant(self, variant, image):
++        bad = set(variant) - {"name", "description", "card", "files"}
++        if bad:
++            raise SpecError(f"variant {variant['name']}: unknown key(s) {sorted(bad)}")
++        for path in (variant.get("card") or {}):
++            if any(path == r or path.startswith(r + "/") for r in RESERVED):
++                raise SpecError(f"variant {variant['name']}: '{path}' is set by the study "
++                                "(events, seed, output, cache), not by a variant")
++
++    def render_job(self, setup, variant, *, seed, events, source_dirs):
++        src = _src(source_dirs)
++        card = load_card(os.path.join(src, setup["card"]))
++        for path, value in (variant.get("card") or {}).items():
++            card = set_path(card, path, value, src)
++        files = {}
++        for fname, patches in (variant.get("files") or {}).items():
++            if not os.path.isfile(os.path.join(src, fname)):
++                raise SpecError(f"variant {variant['name']}: side file '{fname}' not in Achilles")
++            content = load_card(os.path.join(src, fname))
++            for path, value in patches.items():
++                content = set_path(content, path, value, src)
++            local = os.path.basename(fname)
++            if not _replace(card, fname, INPUT_PREFIX + local):
++                raise SpecError(f"variant {variant['name']}: {setup['name']}'s card never "
++                                f"references '{fname}', so patching it changes nothing")
++            files[local] = dump_card(content)
++        card.setdefault("Main", {})["NEvents"] = int(events)
++        card["Main"]["Output"] = {"Format": "NuHepMC", "Name": "@output", "Zipped": False}
++        card = set_path(card, "Options/Initialize/Seed", int(seed), src)
++        card["Cache"] = {"Save": False, "Load": False}  # a loaded cache shifts the RNG
++        head = (f"# Shannon / achilles: setup {setup['name']} <- {setup['card']}; "
++                f"variant {variant['name']}.\n# Do not edit: re-render from spec.yaml.\n")
++        files["run.yml"] = head + dump_card(card)
++        return files
++
++    def physics_warnings(self, setups, variants, source_dirs):
++        warn = []
++        for s in setups:
++            card = load_card(os.path.join(_src(source_dirs), s["card"]))
++            pids = {abs(b.get("Beam", {}).get("PID", 0)) for b in card.get("Beams", [])}
++            for v in variants:
++                keys = {k for f in (v.get("files") or {}).values() for k in f}
++                if pids <= {11, 13} and keys and not v.get("card") and \
++                        all("axial" in k.lower() for k in keys):
++                    warn.append(f"{v['name']} only changes axial form factors, which do not "
++                                f"enter electron scattering: on {s['name']} it will match the "
++                                "reference up to MC noise")
++                if (v.get("card") or {}).get("Cascade/Run") is False and \
++                        not card.get("Cascade", {}).get("Run"):
++                    warn.append(f"{v['name']} turns the cascade off, but {s['name']}'s card "
++                                "already has it off")
++        return warn
++
++    def environment_files(self):
++        d = os.path.join(HERE, "docker")
++        return {f: os.path.join(d, f) for f in ("Dockerfile", "conda-lock.txt")}
++
++    # -- container (the achilles generator image) -------------------------------
++    def generate(self, ctx):
++        inputs = ctx.path(ctx.job["inputs"])
++        card = _resolve(load_card(os.path.join(inputs, "run.yml")),
++                        {"@output": ctx.events, INPUT_PREFIX: inputs + "/"})
++        runtime = ctx.log + ".card.yml"
++        with open(runtime, "w") as fh:
++            fh.write(dump_card(card))
++        # Achilles opens card paths relative to its cwd and writes achilles.log there:
++        # each job gets its own directory that looks like the source tree.
++        work = ctx.log + ".work"
++        shutil.rmtree(work, ignore_errors=True)
++        os.makedirs(work)
++        for name in sorted(os.listdir(SRC_IN_IMAGE)):
++            if not name.startswith((".", "build", "install")):
++                os.symlink(os.path.join(SRC_IN_IMAGE, name), os.path.join(work, name))
++        t0 = time.time()
++        with open(ctx.log, "a") as lf:
++            rc = subprocess.run(["achilles", runtime], cwd=work, stdout=lf,
++                                stderr=subprocess.STDOUT).returncode
++        if rc != 0 or not os.path.exists(ctx.events):
++            raise SystemExit(f"achilles failed (rc={rc}); see {ctx.log}")
++        xsec, err, nonzero = read_gen_cross_section(ctx.events)
++        return {"xsec_pb": xsec, "xsec_err_pb": err, "n_nonzero_trials": nonzero,
++                "rel_xsec_err": err / xsec if xsec else None, "seconds": time.time() - t0}
++
++    def versions(self):
++        v = {}
++        try:
++            text = subprocess.run(["achilles", "--version"], capture_output=True, text=True,
++                                  timeout=60).stdout
++            v["achilles"] = next((l.split()[1] for l in text.splitlines()
++                                  if l.lower().startswith("achilles ")), None)
++        except (OSError, subprocess.TimeoutExpired):
++            v["achilles"] = None
++        if os.path.exists("/etc/shannon/build-lock.json"):
++            import json
++            with open("/etc/shannon/build-lock.json") as fh:
++                v["build_lock"] = json.load(fh)
++        return v
+diff --git a/python/achilles_shannon/docker/Dockerfile b/python/achilles_shannon/docker/Dockerfile
+new file mode 100644
+index 0000000..44fe157
+--- /dev/null
++++ b/python/achilles_shannon/docker/Dockerfile
+@@ -0,0 +1,78 @@
++# syntax=docker/dockerfile:1
++# SPDX-FileCopyrightText: 2018-2026 Achilles Developers
++# SPDX-License-Identifier: GPL-3.0-or-later
++#
++# The Achilles GENERATOR image for Shannon studies: Achilles at one commit and nothing
++# else (no analysis tool -- NUISANCE, Rivet, ... run in their own images). Shannon runs
++# each `generate` step in this image, by digest, without network.
++#
++#   docker build --build-arg ACHILLES_COMMIT=<full sha> -t achilles:<short sha> \
++#       python/achilles_shannon/docker
++#   docker image inspect achilles:<short sha> --format '{{.Id}}'
++#   # spec: generator: {plugin: achilles, image: achilles@<that sha256>,
++#   #                   sources: {achilles: {repo: <ACHILLES_REPO>, commit: <ACHILLES_COMMIT>}}}
++#
++# Reproducible inputs: the toolchain from an explicit conda lock (URL + md5 per package),
++# Achilles by commit, HepMC3 from a sha256-checked source tarball; every dependency
++# Achilles' CMake fetches is frozen in the image and its commit listed in
++# /etc/shannon/build-lock.json. Behind a TLS-intercepting proxy:
++#   --secret id=ca_bundle,src=/path/to/ca.crt
++FROM mambaorg/micromamba:2.0.5@sha256:8d0d4cad074afe3ac93b58dce88bd2659153d3fa6de3a6968f501710e8d3c832
++USER root
++ARG ACHILLES_REPO=https://github.com/AchillesGen/Achilles.git
++ARG ACHILLES_COMMIT
++ARG HEPMC3_SHA256=e46d5233b0a67d377e43692e3dc2e4d94a61144d10e59955af16fd322b384286
++
++COPY conda-lock.txt /etc/shannon/conda-lock.txt
++RUN --mount=type=secret,id=ca_bundle,required=false \
++    if [ -f /run/secrets/ca_bundle ]; then export SSL_CERT_FILE=/run/secrets/ca_bundle REQUESTS_CA_BUNDLE=/run/secrets/ca_bundle; fi; \
++    micromamba create -y -p /opt/env --file /etc/shannon/conda-lock.txt \
++    && micromamba clean -a -y && rm -rf /opt/conda/pkgs/*
++ENV PATH=/opt/env/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
++    CMAKE_PREFIX_PATH=/opt/env \
++    CC=/opt/env/bin/x86_64-conda-linux-gnu-cc \
++    CXX=/opt/env/bin/x86_64-conda-linux-gnu-c++ \
++    FC=/opt/env/bin/x86_64-conda-linux-gnu-gfortran
++
++# HepMC3 for NuHepMC's built-in copy: the PyPI sdist is the full source (no gitlab.cern.ch).
++RUN --mount=type=secret,id=ca_bundle,required=false \
++    if [ -f /run/secrets/ca_bundle ]; then export SSL_CERT_FILE=/run/secrets/ca_bundle; fi; \
++    HEPMC3_SHA256=${HEPMC3_SHA256} python3 - <<'PY'
++import hashlib, os, tarfile, urllib.request
++url = ("https://files.pythonhosted.org/packages/f7/c5/"
++       "9f1df128af9ffb835ea84b70a5cd5181da2bc720ce39d053e16a4d94af6f/hepmc3-3.3.1.tar.gz")
++data = urllib.request.urlopen(url).read()
++assert hashlib.sha256(data).hexdigest() == os.environ["HEPMC3_SHA256"], "hepmc3 checksum"
++open("/tmp/hepmc3.tgz", "wb").write(data)
++tarfile.open("/tmp/hepmc3.tgz").extractall("/src")
++PY
++
++RUN --mount=type=secret,id=ca_bundle,required=false \
++    if [ -f /run/secrets/ca_bundle ]; then export SSL_CERT_FILE=/run/secrets/ca_bundle GIT_SSL_CAINFO=/run/secrets/ca_bundle CURL_CA_BUNDLE=/run/secrets/ca_bundle; fi; \
++    test -n "${ACHILLES_COMMIT}" \
++    && git clone ${ACHILLES_REPO} /opt/achilles-src \
++    && git -C /opt/achilles-src checkout ${ACHILLES_COMMIT} \
++    && test "$(git -C /opt/achilles-src rev-parse HEAD)" = "${ACHILLES_COMMIT}" \
++    && cmake -S /opt/achilles-src -B /build/achilles -DCMAKE_BUILD_TYPE=Release \
++         -DACHILLES_ENABLE_SHERPA=OFF -DACHILLES_ENABLE_TESTING=OFF \
++         -DCMAKE_INSTALL_PREFIX=/opt/achilles -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
++         -DCPM_HepMC3_SOURCE=/src/hepmc3-3.3.1 \
++    && cmake --build /build/achilles -j"$(nproc)" && cmake --install /build/achilles \
++    && python3 - <<'PY'
++import json, os, subprocess
++root, deps = "/build/achilles/_deps", {}
++for d in sorted(os.listdir(root)):
++    p = os.path.join(root, d)
++    if d.endswith("-src") and os.path.isdir(os.path.join(p, ".git")):
++        deps[d[:-4]] = subprocess.run(["git", "-C", p, "rev-parse", "HEAD"],
++                                      capture_output=True, text=True).stdout.strip()
++json.dump({"achilles": os.environ["ACHILLES_COMMIT"], "cmake_deps": deps,
++           "hepmc3_sdist_sha256": os.environ.get("HEPMC3_SHA256")},
++          open("/etc/shannon/build-lock.json", "w"), indent=2, sort_keys=True)
++PY
++RUN rm -rf /build /src /opt/achilles-src/.git \
++    && printf '{"achilles": "%s"}\n' "${ACHILLES_COMMIT}" > /etc/shannon/sources.json
++ENV PATH=/opt/achilles/bin:${PATH} \
++    LD_LIBRARY_PATH=/opt/achilles/lib:/opt/achilles/lib64:/opt/env/lib
++RUN achilles --version > /dev/null && python3 -c "import numpy, yaml"
++ENTRYPOINT []
+diff --git a/python/achilles_shannon/docker/conda-lock.txt b/python/achilles_shannon/docker/conda-lock.txt
+new file mode 100644
+index 0000000..61156da
+--- /dev/null
++++ b/python/achilles_shannon/docker/conda-lock.txt
+@@ -0,0 +1,89 @@
++# This file may be used to create an environment using:
++# $ conda create --name <env> --file <this file>
++# platform: linux-64
++@EXPLICIT
++https://conda.anaconda.org/conda-forge/linux-64/libgomp-16.2.0-he0feb66_7.conda#d904c7ddd95e026254b4b80808ee9e12
++https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda#a9f577daf3de00bca7c3c76c0ecbd1de
++https://conda.anaconda.org/conda-forge/linux-64/libgcc-16.2.0-ha9f2e26_7.conda#735629b400b70eeab21a2ba8f5b1c2ce
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-common-1.0.5-hebe6cf0_0.conda#05dc8c6456a12986f94344b1a89ae2e5
++https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.10.23-hbd8a1cb_0.conda#3fd02989038a1e1cee627c14c2d73f29
++https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda#5a51a2ea653f120240b1a9bf76e0aae9
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-cal-1.0.0-hcf7459e_1.conda#2009b71b358163738f339c76640b512c
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-compression-1.0.0-ha404f16_1.conda#da0c7b86d5379eb44acfa084897e8b98
++https://conda.anaconda.org/conda-forge/linux-64/s2n-1.7.7-ha5dc4ae_0.conda#4928f1e1964a6f38f0da349b9d0e1c6a
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-io-1.0.0-h07ba609_0.conda#72593f68772d8c7e72c8a09681b0fe42
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-http-1.0.0-h392d1a3_1.conda#6701f6e712f9513e722ba57cde99f023
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-sdkutils-1.0.1-ha404f16_0.conda#9d491ed77aa2eef91553d2b0e9e9d701
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-auth-1.0.0-h7648d90_2.conda#f4f169a23884de1bdb9c25ded8f2aec1
++https://conda.anaconda.org/conda-forge/linux-64/aws-checksums-1.0.1-ha404f16_0.conda#10e6e2f11271e66dfad43eb002359f22
++https://conda.anaconda.org/conda-forge/linux-64/aws-c-s3-1.0.0-hfe03eda_1.conda#7a8a507033f2e478670a617bb4ffb0b8
++https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-h25fd6f3_3.conda#0de0122d9570a8ab637c6b73db268389
++https://conda.anaconda.org/conda-forge/linux-64/zstd-1.5.7-hb78ec9c_7.conda#aa459086047c0e5e27023ab19f8cb86a
++https://conda.anaconda.org/conda-forge/linux-64/ld_impl_linux-64-2.46.1-default_hbd61a6d_103.conda#2362c70e7e79827c32db35547d9c179b
++https://conda.anaconda.org/conda-forge/noarch/kernel-headers_linux-64-5.14.0-he073ed8_3.conda#1e453742ed8f6b4250c66be1dd6ba4fe
++https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda#abccc3810d2b97e570dee487f2b46e38
++https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.34-h087de78_3.conda#b04e3a97151611d6a35c8c068b2a03a2
++https://conda.anaconda.org/conda-forge/linux-64/binutils_impl_linux-64-2.46.1-default_hfdba357_103.conda#e86f9dc615d7533c5be8b15b3a1dee8d
++https://conda.anaconda.org/conda-forge/linux-64/bzip2-1.0.8-hda65f42_10.conda#e675fabcf81499adc7edf58124fb1e01
++https://conda.anaconda.org/conda-forge/linux-64/c-ares-1.34.9-hebe6cf0_0.conda#78b505af04bf7a87ca957ef0cb5946f5
++https://conda.anaconda.org/conda-forge/noarch/libgcc-devel_linux-64-15.3.0-h2b852eb_107.conda#057ab488a4da13485caa3b672df9824a
++https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_7.conda#9b6707e0caca917fa6ea9ee473f37a5d
++https://conda.anaconda.org/conda-forge/linux-64/libsanitizer-15.3.0-h54950a5_7.conda#04361d154f650289702f20c0ff86d7be
++https://conda.anaconda.org/conda-forge/noarch/libstdcxx-devel_linux-64-15.3.0-hb2c5482_107.conda#edce245dade1c29f691983796b4b8414
++https://conda.anaconda.org/conda-forge/linux-64/gcc_impl_linux-64-15.3.0-h6ad849d_7.conda#61f2e6900de1f2aff25717b332ed6dac
++https://conda.anaconda.org/conda-forge/linux-64/conda-gcc-specs-15.3.0-h8846f6e_7.conda#da715e003b8f6e6737923cda77f67dbf
++https://conda.anaconda.org/conda-forge/linux-64/gcc-15.3.0-hc6a0c74_7.conda#f86312df66bf0d79961e8e185e4f9957
++https://conda.anaconda.org/conda-forge/linux-64/c-compiler-2.0.0-ha29393d_1.conda#07272f8e75cab2728a48c4b7f8fb86e7
++https://conda.anaconda.org/conda-forge/linux-64/keyutils-1.6.3-h7cc23a3_1.conda#ba55d1b89fd7775e67de8291029b4059
++https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda#ee6c0cd80a60961a1f48aa3e0b91f986
++https://conda.anaconda.org/conda-forge/linux-64/libedit-3.1.20260512-pl5321h373387f_0.conda#27dbd7e2984b8fe48e069379636ccfdd
++https://conda.anaconda.org/conda-forge/linux-64/krb5-1.22.2-hbc21106_2.conda#53318d715316929a574f83591308b1f8
++https://conda.anaconda.org/conda-forge/linux-64/libev-4.33-h280c20c_3.conda#7bc31538d6e3fb349e897353969237ec
++https://conda.anaconda.org/conda-forge/linux-64/libnghttp2-1.71.0-hc5e5977_0.conda#726df214814a8b06135a6a674bc54589
++https://conda.anaconda.org/conda-forge/linux-64/icu-79.1-py314hb486520_0.conda#0be836734696f6476615ef0e97b388a3
++https://conda.anaconda.org/conda-forge/linux-64/libpsl-0.23.1-h7fe8442_2.conda#3a377a6b03bcad2601a820b07fab0c64
++https://conda.anaconda.org/conda-forge/linux-64/libssh2-1.11.1-h6154650_1.conda#5c526561e1d2a2e071941174eae84557
++https://conda.anaconda.org/conda-forge/linux-64/libcurl-8.23.0-ha042cf0_0.conda#0ad16151226df493aed967f0efce0e80
++https://conda.anaconda.org/conda-forge/linux-64/libexpat-2.9.0-hd2095e1_0.conda#317ecabe4a58b3068c7958dc5eb89e43
++https://conda.anaconda.org/conda-forge/linux-64/liblzma-5.8.3-hb03c661_1.conda#1390b7c5ac0b1d8e447bc5efa6d3c8c2
++https://conda.anaconda.org/conda-forge/linux-64/libuv-1.52.1-h280c20c_1.conda#01c4ed87826af55996768af6dbc936b4
++https://conda.anaconda.org/conda-forge/linux-64/rhash-1.4.6-hb03c661_2.conda#007602d697e07c11ff9864964eba5ee3
++https://conda.anaconda.org/conda-forge/linux-64/cmake-4.5.0-hff7ac6b_0.conda#b57a771ac5a81aa791dbeab4263e92fa
++https://conda.anaconda.org/conda-forge/linux-64/gxx_impl_linux-64-15.3.0-h90d9265_7.conda#f36649dd9798b6982afd26447244984e
++https://conda.anaconda.org/conda-forge/linux-64/gxx-15.3.0-hc6a0c74_7.conda#6ab627ce20ea2270ea95cf54577aacf4
++https://conda.anaconda.org/conda-forge/linux-64/cxx-compiler-2.0.0-hdab9b82_1.conda#cd4e67050e6f93153978692fc1acd179
++https://conda.anaconda.org/conda-forge/linux-64/libgfortran5-16.2.0-h6b99dfc_7.conda#7719ed7be38ad8c492c4bd5cc2bce0c4
++https://conda.anaconda.org/conda-forge/linux-64/gfortran_impl_linux-64-15.3.0-h27ced10_7.conda#5c69dab673a8a43748039694be219190
++https://conda.anaconda.org/conda-forge/linux-64/gfortran-15.3.0-hc6a0c74_7.conda#7d812c5e996b22b7037ca4f6c35f294e
++https://conda.anaconda.org/conda-forge/linux-64/fortran-compiler-2.0.0-h0f4f740_1.conda#4f2c11248bb548209fea15a8f30086ea
++https://conda.anaconda.org/conda-forge/linux-64/libiconv-1.18-h0cb94f2_3.conda#f92233bf33e24a25668bb2119e2c51f9
++https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.49-h8b3dc9c_0.conda#db724d35be3a1c7b6cd49b7a03de4027
++https://conda.anaconda.org/conda-forge/linux-64/libxcrypt-4.4.38-h280c20c_0.conda#f7a7ff5a6ab331e037abd34f379a631d
++https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-1_h7cc23a3_perl5.conda#474944e9c978cc84911f1c1f9eaa8bb2
++https://conda.anaconda.org/conda-forge/linux-64/git-2.56.1-pl5440hd619e0c_0.conda#44ff18b0baf4914d0b96808593df4a2b
++https://conda.anaconda.org/conda-forge/linux-64/libaec-1.1.8-h659bb9a_0.conda#e7260631cc8fec309a7f740a2ef1d1f6
++https://conda.anaconda.org/conda-forge/linux-64/libgfortran-16.2.0-h69a702a_7.conda#3a8d285f5f22138ef826ad54cf267e73
++https://conda.anaconda.org/conda-forge/linux-64/hdf5-2.2.0-nompi_hdbb200c_101.conda#66762e6067bf7d52586ff21c78c970db
++https://conda.anaconda.org/conda-forge/linux-64/libopenblas-0.3.34-pthreads_hf13c14d_2.conda#7e19fcd73d7f0997d3cb3326d2586a86
++https://conda.anaconda.org/conda-forge/linux-64/libblas-3.11.0-12_h4a7cf45_openblas.conda#d718330824f78deef9ca46fe62a33820
++https://conda.anaconda.org/conda-forge/linux-64/libcblas-3.11.0-12_h0358290_openblas.conda#074ad2000c240d26e791e6aa9d055e30
++https://conda.anaconda.org/conda-forge/linux-64/libffi-3.7.0-h81df57d_1.conda#6525a0b06aa4fd390795f0740636a9dd
++https://conda.anaconda.org/conda-forge/linux-64/liblapack-3.11.0-12_h47877c9_openblas.conda#fdb860223496082e2b4922f00fd9233f
++https://conda.anaconda.org/conda-forge/linux-64/libnsl-2.0.1-hb9d3cd8_1.conda#d864d34357c3b65a4b731f78c0801dc4
++https://conda.anaconda.org/conda-forge/linux-64/libpython-3.12.16-ha57cdbe_0_cpython.conda#e1442492859319edcd76293a2488156e
++https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.54.1-hf739112_1.conda#5c95bcc875a77e89afab63821a504e3f
++https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda#d852293faea3c04a6e896b908b43aded
++https://conda.anaconda.org/conda-forge/linux-64/make-4.4.1-h1114479_4.conda#538c2493de55d1fe2d90e0adc23d4948
++https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda#69c01c781e7c8190bbdaf79e3848c5ca
++https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda#676a2f9b1c4fcf57b70aa5c65f6c60d0
++https://conda.anaconda.org/conda-forge/linux-64/python-3.12.16-h5f976f7_0_cpython.conda#bef9f5422e5246840497b4ae3d968001
++https://conda.anaconda.org/conda-forge/noarch/python_abi-3.12-9_cp312.conda#4c32076993e6270825441d059ab5c18b
++https://conda.anaconda.org/conda-forge/linux-64/numpy-2.5.4-py312he827f4e_0.conda#759b701f4b548ff6d06794d99788e6bb
++https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda#936687ed80f295a1f5dbcf8bd34c252c
++https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda#d41f95b8f1553165b2cc2f37162dac9c
++https://conda.anaconda.org/conda-forge/noarch/wheel-0.48.0-pyhd8ed1ab_0.conda#9a2124517bfd5d792e0f7b86eefdfeb8
++https://conda.anaconda.org/conda-forge/noarch/pip-26.2.2-pyh8b19718_2.conda#475fb40617684d16415f574187bc974b
++https://conda.anaconda.org/conda-forge/linux-64/pkg-config-0.29.2-h1114479_1013.conda#0aab2923309084c5f89ef32cd39a19b2
++https://conda.anaconda.org/conda-forge/linux-64/yaml-0.2.5-hebe6cf0_3.conda#e741576fb8f89821ac7c1c537322a33d
++https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.3-py312h7575043_3.conda#4e48738990a952752f3bac5f98028af0
++https://conda.anaconda.org/conda-forge/linux-64/zlib-1.3.2-h25fd6f3_3.conda#6acb86426229f96f93e5468d1df3a5e8
+diff --git a/python/achilles_shannon/examples/fsi_ma.yaml b/python/achilles_shannon/examples/fsi_ma.yaml
+new file mode 100644
+index 0000000..f00799f
+--- /dev/null
++++ b/python/achilles_shannon/examples/fsi_ma.yaml
+@@ -0,0 +1,26 @@
++# A Shannon study: Achilles generates, NUISANCE compares to data.
++#   shannon render fsi_ma.yaml study/ --source achilles=PATH && cd study && snakemake --cores 4
++# Image digests below are the prototype's local builds; replace with published ones.
++study: achilles_fsi_ma
++question: >
++  Do MINERvA transverse-kinematic-imbalance and inclusive electron-carbon data prefer the
++  cascade on or off, and does a dipole axial form factor with M_A = 1.2 GeV change that?
++generator:
++  plugin: achilles                                  # python/achilles_shannon
++  image: achilles-gen@sha256:5d58280f04ee5d474e9a970a464246c609840ae0717c98510fb6224f8e32cd3b
++  sources:
++    achilles: {repo: https://github.com/AchillesGen/Achilles.git, commit: 565d6ae48a06bd70d82924c83a506532adf15ce6}
++analysis:
++  plugin: nuisance                                  # shannon-incubator: shannon_nuisance
++  image: achilles-study-nuisance@sha256:f36a07cc54dcb5634dfbaa0ced0a80569c0218676c6c7d869a42f3525f92d95c
++seed: 42
++events: 2000
++reference: nominal
++setups:
++  - e12C_560
++  - {name: MINERvA_numu_CH, measurements: [MINERvA_CC0pinp_STV_XSec_1Ddpt_nu]}
++variants:
++  - name: nominal
++  - {name: no_fsi, card: {Cascade/Run: false}}
++  - name: dipole_ma_1p2
++    files: {FormFactors.yml: {axial: AxialDipole, AxialDipole/MA: 1.2}}

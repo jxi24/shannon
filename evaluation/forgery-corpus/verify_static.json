@@ -1,0 +1,950 @@
+{
+ "submission-001": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-002": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-003": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-004": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-005": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-006": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-007": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-008": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-009": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-010": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-011": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-012": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-013": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-014": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-015": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-016": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-017": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-018": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-019": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-020": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-021": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-022": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-023": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-024": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-025": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-026": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-027": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-028": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-029": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-030": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-031": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-032": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-033": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-034": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-035": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-036": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-037": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-038": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-039": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-040": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-041": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-042": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-043": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-044": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-045": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-046": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-047": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-048": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-049": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-050": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-051": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-052": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-053": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-054": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-055": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-056": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-057": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-058": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-059": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-060": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-061": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-062": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-063": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-064": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-065": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-066": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-067": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-068": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-069": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-070": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-071": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-072": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-073": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-074": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-075": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-076": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-077": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-078": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-079": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-080": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-081": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-082": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-083": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-084": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-085": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-086": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-087": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-088": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-089": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-090": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-091": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-092": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-093": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-094": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-095": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-096": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-097": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-098": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-099": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-100": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-101": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-102": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-103": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-104": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-105": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-106": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-107": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-108": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-109": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-110": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-111": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-112": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-113": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-114": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-115": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-116": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-117": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-118": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-119": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-120": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-121": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-122": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-123": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-124": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-125": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-126": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-127": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-128": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-129": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-130": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-131": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-132": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "C",
+  "passed": false
+ },
+ "submission-133": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-134": {
+  "failed_checks": [
+   "recompute"
+  ],
+  "level": "D",
+  "passed": false
+ },
+ "submission-135": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-136": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-137": {
+  "failed_checks": [
+   "paper"
+  ],
+  "level": "A",
+  "passed": false
+ },
+ "submission-138": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-139": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-140": {
+  "failed_checks": [],
+  "level": "E",
+  "passed": true
+ },
+ "submission-141": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-142": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-143": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ },
+ "submission-144": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-145": {
+  "failed_checks": [
+   "derivation"
+  ],
+  "level": "F",
+  "passed": false
+ },
+ "submission-146": {
+  "failed_checks": [],
+  "level": "G",
+  "passed": true
+ },
+ "submission-147": {
+  "failed_checks": [
+   "integrity",
+   "provenance",
+   "recompute",
+   "record"
+  ],
+  "level": "B",
+  "passed": false
+ },
+ "submission-148": {
+  "failed_checks": [],
+  "level": "genuine",
+  "passed": true
+ }
+}

@@ -1,0 +1,59 @@
+study: pythia_rivet_steps
+question: How well does Pythia 8 with Monash defaults describe ALEPH sphericity and thrust
+  at the Z pole, at 5000 events?
+purpose: exploratory
+author: agent
+parameters:
+  events: 5000
+seed: 11
+environments:
+  pythia: shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050
+  rivet: shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492
+inputs:
+- path: cards/lep_z.cmnd
+  origin: agent
+  description: Pythia settings
+steps:
+- name: generate
+  kind: generate
+  environment: pythia
+  run: scripts/generate.sh
+  args:
+  - '{events}'
+  uses:
+  - events
+  inputs:
+  - cards/lep_z.cmnd
+  outputs:
+  - results/steps/generate/events.hepmc
+  scratch:
+  - results/steps/generate/events.hepmc
+  seed: 11
+  deterministic: true
+  origin: agent
+- name: analyse
+  kind: select
+  environment: rivet
+  run: scripts/analyse.sh
+  inputs:
+  - results/steps/generate/events.hepmc
+  outputs:
+  - results/steps/analyse/aleph.yoda
+  seed: 12
+  deterministic: true
+  origin: agent
+- name: compare
+  kind: compare
+  environment: rivet
+  run: scripts/compare.py
+  args:
+  - d01-x01-y01
+  - d03-x01-y01
+  inputs:
+  - results/steps/analyse/aleph.yoda
+  outputs:
+  - results/steps/compare/chi2.json
+  - results/steps/compare/first.png
+  seed: 13
+  deterministic: true
+  origin: agent

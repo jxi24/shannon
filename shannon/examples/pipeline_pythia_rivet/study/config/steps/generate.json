@@ -1,0 +1,30 @@
+{
+ "args": [
+  "5000"
+ ],
+ "code": {
+  "scripts/generate.sh": "60ee9d178aabcbeaf6f136ccb9efda59f963910aad3e45fda779717b268b0a9c"
+ },
+ "declared_inputs": {
+  "cards/lep_z.cmnd": "13b1fc3d251b1df961fdd87707780480362aa469bf77373975ff02524e74e5cd"
+ },
+ "deterministic": true,
+ "environment": "shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050",
+ "expect": null,
+ "inputs": [
+  "cards/lep_z.cmnd"
+ ],
+ "kind": "generate",
+ "outputs": [
+  "results/steps/generate/events.hepmc"
+ ],
+ "parameters": {
+  "events": 5000
+ },
+ "run": "scripts/generate.sh",
+ "scratch": [
+  "results/steps/generate/events.hepmc"
+ ],
+ "seed": 11,
+ "step": "generate"
+}

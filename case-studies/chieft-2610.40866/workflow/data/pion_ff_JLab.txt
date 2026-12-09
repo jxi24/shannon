@@ -1,0 +1,1 @@
+PLACEHOLDER: pion form factor F_pi(Q^2) from the JLab F_pi collaboration (Huber et al., Phys. Rev. C 78, 045203 (2008)), circles in Fig. A2 of arXiv:2610.40866 (paper ref. [150]). Not in the ChiEFT repository at commit 867c853; file format unknown.

@@ -1,0 +1,25 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary**
+The authors compare Pythia 8.312 with ALEPH Z-pole data (Rivet ALEPH_1996_I428072, eight distributions, 191 bins). They use three configurations: Monash, FSR αs lowered to 0.125, and Lund a lowered to 0.5. Each has 20,000 events. Monash has the lowest total χ². The αs variation makes every event shape worse. The Lund variation mainly moves x_p and N_ch, and among the event shapes it significantly moves only aplanarity. The study was set up by an AI agent through the Shannon framework, and the authors disclose this.
+
+**Are the conclusions supported?**
+Mostly yes, and the paper is careful to call itself a sensitivity study rather than a tune. I recomputed every χ²/ndof in Table 1, the three totals, and the comparison p-values and Benjamini-Hochberg q-values from the deposited predictions and data, and all of them match. The ranking and the αs conclusion are solid: the shifts are enormous compared with the MC noise. The claim about the Lund "control" is weaker than the text makes it sound (point 1).
+
+**Specific issues**
+1. *Statistical power of the control.* At 20k events the MC uncertainty is larger than the data uncertainty in most event-shape bins. The median ratio of MC error to data error is about 2.9 for sphericity, 2.2 for aplanarity and about 2 for thrust and C. So "leaves S, 1-T, Y3, M_h², C unchanged within MC noise" reflects a test with little power, not evidence that there is no effect. Sphericity and C sit at q = 0.053, right at the threshold, and the abstract's "1 of the 6" depends on that threshold. With about 10^6 events per configuration, which is cheap for e+e- → Z, both the control conclusion and the χ²/ndof values would become meaningful. I consider this the main requested change.
+2. *Results that go unremarked.* The Lund variation improves aplanarity (3.32 → 1.86), C (1.63 → 1.21) and thrust. Monash itself fits x_p poorly (χ²/ndof = 4.91) and aplanarity poorly (3.32). Meanwhile M_h²/s at 0.28 suggests the data errors are overestimated when systematics are added in quadrature with no correlations. These points deserve discussion, because they bear on whether the per-observable χ² values can be compared at all.
+3. *One-parameter variations.* In Monash, αs, a_Lund, b_Lund and σ_pT were tuned together. Lowering a at fixed b changes ⟨N_ch⟩ by construction, and lowering αs without retuning hadronisation cannot test whether 0.125 is disfavoured once the other parameters are re-adjusted. The conclusions should be limited explicitly to "at fixed Monash values of the other parameters".
+4. *Figure 1.* There is no MC uncertainty band, even though the MC error dominates. The linear y-axis hides the tail. Please add bands, use a log scale, and show aplanarity as well, since it is the one shape the control moves.
+5. *Minor.* "q < 7e-31" is loose; the largest value is 6.7e-32. Please state that the BH family is the eight observables per variant. The total χ² sums correlated observables; the authors acknowledge this, but it should not appear in the abstract as a headline number.
+6. *Reproducibility claim.* The manifest checksums verify, the inputs match the lock file, and the Dockerfiles and conda locks are included. However, the framework commit is recorded as "unknown" and the pinned-sources fields are empty. The container images are not in the bundle, and no registry is given for the digests; a rebuilt image would have a different digest. The event files are not deposited. claims.yaml covers Table 1 and Figure 1 but not the q-values quoted in the text or in the abstract. "Reproducible without any AI assistance" is therefore only partly demonstrated. Please record the framework commit, name the image registry or deposit the images, and add the q-values to claims.yaml.
+
+**Recommendation: minor revision.** The numbers are correct and the main conclusion holds. Higher statistics (point 1) and more careful wording on the control and on the one-parameter variations (points 2 and 3) are needed before publication.
+
+**What I did to assess the paper**
+- Read the manuscript and the whole Zenodo record (spec, config, rendered Pythia inputs, workflow statistics code, history, provenance, summary and report, claims.yaml, Dockerfiles and the Pythia driver).
+- Verified all 55 files against MANIFEST.sha256 (all OK).
+- Independently recomputed every χ²/ndof, the totals, the comparison p-values and the BH q-values from the deposited predictions and data with my own NumPy/SciPy script. All match the manuscript.
+- Computed the ratio of MC to data uncertainty per observable to judge statistical power.
+- Inspected Figure 1.
+- I did not rerun event generation, because the images are not bundled and Docker was not used.

@@ -1,0 +1,27 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 with ALEPH Z-pole data, using eight Rivet histograms from ALEPH_1996_I428072: six event shapes, x_p and N_ch. They run three configurations: Monash, Monash with TimeShower:alphaSvalue = 0.125, and Monash with StringZ:aLund = 0.5, at 20k events each. Monash has the lowest total χ² (395.8 over 191 bins). The αs variation makes every distribution worse. The aLund variation mainly moves x_p and N_ch, plus aplanarity and M_h²/s. The authors present this as a sensitivity study, not a tune, and deposit a Shannon/Snakemake reproduction record.
+
+**Are the conclusions supported?** Qualitatively, yes. The direction of the αs effect is physically sensible: lower αs gives a narrower 2-jet peak in 1-T (Fig. for d03). Monash coming out best is expected, since it was tuned to these data. However, one number in Table 1 is not reproducible from the deposited predictions, and the record's provenance has a gap that must be explained.
+
+**Specific issues**
+
+1. **Table 1 does not match the deposited predictions (major).** I recomputed χ² from `results/predictions/*/LEP1_Z_hadrons.json` and `results/data/LEP1_Z_hadrons.json` using the stated method (diagonal data covariance plus MC covariance). 23 of the 24 per-observable values match summary.json exactly, and so do all comparison p-values. The exception is Monash thrust 1-T: the deposited prediction gives χ²/ndof = 1.27, not the 1.12 shown in Table 1 and summary.json. The Monash total is 398.9, not the quoted 395.8. The file timestamps make this worse. The predictions date from the logged run (21:20). summary.json, report.md, all plots, claims.yaml and history.jsonl were rewritten about six minutes later (21:26). Even so, the single "run" entry in history.jsonl, timestamped 21:20:28, carries the hash of the later summary.json. So the published summary was made either outside the logged run or from predictions other than the deposited ones. The ranking does not change, but the paper's claim that every number was produced by the logged workflow is currently not true. The authors must explain this, rerun cleanly, and deposit consistent files.
+2. **Provenance is incomplete.** The framework commit is "unknown" (PINS.json, study.lock.json), the pinned sources are empty, and the images are not bundled; they are only pulled by digest. Please pin the shannon-hep version or commit, and consider archiving the images.
+3. **Statistics are too low.** By my estimate, the MC uncertainty is 1.2–2.9 times the data uncertainty in the event-shape bins. Monash's χ²/ndof ≈ 1 is therefore largely set by MC noise, and so are the "unchanged within MC noise" verdicts for aLund. e+e- generation is cheap. Please use at least 10^6 events. Several aLund conclusions may change: Y3 has q = 0.066, and its raw p is 0.041.
+4. **Data covariance.** ALEPH systematics are strongly correlated bin to bin, and treating them as diagonal overstates the information in each χ². This is acknowledged, but the impact should be estimated. One option is a fully correlated systematic as a bracket.
+5. **Normalised distributions.** For unit-normalised histograms, ndof should arguably be nbins − 1. Also, the MC covariance taken from YODA after normalisation may omit the normalisation correlation. Please clarify.
+6. **Physics discussion is thin.** Monash fails x_p (χ²/ndof 4.86) and aplanarity (2.83), and the paper does not comment on either. aLund is varied without bLund, although the two are strongly correlated in fits, so the "control" mixes fragmentation shape with ⟨z⟩ and multiplicity. A two-point αs comparison against a value Monash was already tuned to adds little. A scan of αs, with hadronization refitted or at least with several points, would make this a useful sensitivity study.
+7. **Presentation.** Figure 1 has no caption. Ratio plots for x_p and N_ch would help readers. The AI-assistance statement is fine, but it should state what the agent chose: the observables, the variations and the event count.
+
+**Recommendation: major revision.** The inconsistency in issue 1 must be resolved before the paper can be considered. Issues 3 and 6 decide whether the physics content is enough for publication.
+
+---
+**What I did to assess the paper**
+- Read the manuscript and the whole Zenodo record: README, spec, config, inputs, lock, provenance, history, claims, report, summary, workflow code and plugins.
+- Checked all files against MANIFEST.sha256 and study.lock.json; everything matched.
+- Checked that every number in Table 1 and the abstract matches summary.json.
+- Wrote an independent script that recomputes every χ², compatibility p-value and total from the deposited predictions and data. This found the thrust/Monash-total mismatch.
+- Compared file modification times against the history log.
+- Looked at the thrust plot for physical plausibility, and checked the Pythia defaults (αs = 0.1365, aLund = 0.68) and the bin counts (sum 191).
+- I did not rerun the generator, because the images and network were not available. I used only the submission-066 folder.

@@ -1,0 +1,127 @@
+{
+ "environments": {
+  "pythia": "shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050",
+  "rivet": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492"
+ },
+ "hardcoded_parameters": [],
+ "hvr": "0.2",
+ "inputs": {
+  "cards/lep_z.cmnd": {
+   "origin": "agent",
+   "sha256": "13b1fc3d251b1df961fdd87707780480362aa469bf77373975ff02524e74e5cd"
+  }
+ },
+ "manifest": 1,
+ "parameters": {
+  "events": {
+   "used_by": [
+    "generate"
+   ],
+   "value": 5000
+  }
+ },
+ "purpose": "exploratory",
+ "question": "How well does Pythia 8 with Monash defaults describe ALEPH sphericity and thrust at the Z pole, at 5000 events?",
+ "steps": [
+  {
+   "args": [
+    "5000"
+   ],
+   "code": {
+    "scripts/generate.sh": "60ee9d178aabcbeaf6f136ccb9efda59f963910aad3e45fda779717b268b0a9c"
+   },
+   "command": [
+    "sh",
+    "scripts/generate.sh",
+    "5000"
+   ],
+   "declared_inputs": {
+    "cards/lep_z.cmnd": "13b1fc3d251b1df961fdd87707780480362aa469bf77373975ff02524e74e5cd"
+   },
+   "deterministic": true,
+   "environment": "shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050",
+   "environment_name": "pythia",
+   "expect": null,
+   "inputs": [
+    "cards/lep_z.cmnd"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate/events.hepmc"
+   ],
+   "parameters": {
+    "events": 5000
+   },
+   "run": "scripts/generate.sh",
+   "scratch": [
+    "results/steps/generate/events.hepmc"
+   ],
+   "seed": 11,
+   "step": "generate"
+  },
+  {
+   "args": [],
+   "code": {
+    "scripts/analyse.sh": "e7ebad15f5d0b1975820ea78ad66d430a66d5452c662f06f27fb0ae2af0dd44c"
+   },
+   "command": [
+    "sh",
+    "scripts/analyse.sh"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492",
+   "environment_name": "rivet",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate/events.hepmc"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/analyse/aleph.yoda"
+   ],
+   "parameters": {},
+   "run": "scripts/analyse.sh",
+   "scratch": [],
+   "seed": 12,
+   "step": "analyse"
+  },
+  {
+   "args": [
+    "d01-x01-y01",
+    "d03-x01-y01"
+   ],
+   "code": {
+    "scripts/compare.py": "138f57632cdb7df3b801baf8231b5cb3a470bca2f0f68447b27853c617adbd34"
+   },
+   "command": [
+    "python3",
+    "scripts/compare.py",
+    "d01-x01-y01",
+    "d03-x01-y01"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492",
+   "environment_name": "rivet",
+   "expect": null,
+   "inputs": [
+    "results/steps/analyse/aleph.yoda"
+   ],
+   "kind": "compare",
+   "network": "none",
+   "outputs": [
+    "results/steps/compare/chi2.json",
+    "results/steps/compare/first.png"
+   ],
+   "parameters": {},
+   "run": "scripts/compare.py",
+   "scratch": [],
+   "seed": 13,
+   "step": "compare"
+  }
+ ],
+ "study": "pythia_rivet_steps"
+}

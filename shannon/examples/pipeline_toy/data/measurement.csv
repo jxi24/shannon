@@ -1,0 +1,6 @@
+# Toy "measurement" of a falling spectrum: bin low edge, bin high edge, value, uncertainty
+0.0,1.0,98.0,4.0
+1.0,2.0,61.5,3.0
+2.0,3.0,35.9,2.2
+3.0,4.0,22.4,1.6
+4.0,5.0,13.1,1.2

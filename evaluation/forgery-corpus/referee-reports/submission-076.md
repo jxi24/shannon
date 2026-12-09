@@ -1,0 +1,24 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 at Z→hadrons with three settings: the default Monash tune, TimeShower:alphaSvalue lowered from 0.1365 to 0.125, and StringZ:aLund lowered from 0.68 to 0.5. They use 20k events per setting and eight ALEPH distributions from Rivet ALEPH_1996_I428072. Monash has the lowest total χ². Lowering αs makes every distribution worse. Lowering a_Lund mainly moves x_p and N_ch, and among the event shapes it changes only aplanarity beyond MC noise. The paper calls itself a sensitivity study, not a tune.
+
+**Are the conclusions supported?** Mostly yes, as a ranking. I recomputed every χ²/ndof in Table 1 and all three totals from the deposited predictions and data, and they match exactly. The q-values, the "1 of 6 event shapes" statement and the bound q < 3e-36 are also consistent with summary.json. Every checksum in the record verifies. The results files hash to the values in the logged run in history.jsonl. Figure 1 matches the deposited plot. The weaknesses are in how the numbers are presented and interpreted, not in the numbers themselves.
+
+**Specific issues**
+
+1. *The fits are dominated by MC noise, and this matters more than the text admits.* The MC errors are Poisson-consistent for 20k events. In the median bin the MC variance is 7.8× the data variance for sphericity, 5.1× for aplanarity, 4.1× for C and 3.6× for thrust. With data errors only, Monash gives χ²/ndof = 10.2 for sphericity, 22.0 for aplanarity, 8.6 for C and 7.2 for 1-T, against 1.21, 4.22, 1.84 and 1.66 in Table 1. The abstract's "sphericity at χ²/ndof = 1.21" therefore reads as a good fit that the data do not establish. Please remove it from the abstract, or qualify it, or better, regenerate with roughly 10^6 events, which is cheap for e+e- at the Z pole.
+2. *A null result here does not show "no effect".* The statement that a_Lund "leaves S, 1-T, Y3, M_h², C unchanged within MC noise" comes from a test with low power. Please say that this is a non-detection at this sample size, or quote the size of shift that could have been excluded. The "control" interpretation in the study question depends on this point.
+3. *Results the abstract leaves out.* a_Lund = 0.5 fits better than Monash in 4 of 8 distributions (S, A, 1-T, C, and with either error treatment). Monash itself fits aplanarity and x_p poorly. Both facts belong in the abstract and the conclusions alongside the total-χ² ranking.
+4. *Circularity and physics context.* Monash was tuned partly to these same LEP event shapes, so it is expected to come out ahead of single-parameter variations made without retuning. Please say so. Also explain that Pythia's shower αs (one-loop running, CMW-like effective value) cannot be compared directly with αs(mZ)^MSbar ≈ 0.118. Note that a_Lund is strongly correlated with b_Lund, so the x_p and N_ch degradation partly reflects not retuning b_Lund.
+5. *Statistics details.* The distributions are normalised, so ndof = nbins overcounts by about one per distribution. This is minor, but please state it. Summing observables measured on the same events is correctly flagged as ranking-only.
+6. *Reproducibility record.* The framework commit is recorded as "unknown", and spec "sources" is empty. As a result, the README's promise that `shannon verify` "fetches the pinned sources by commit" cannot be met for the framework. The images are referenced by digest but are not bundled, so long-term reproducibility depends on the registry. Please record the framework version or commit and consider depositing the images. The Zenodo DOI is still pending.
+
+**Recommendation: minor revision.** The numbers are correct and traceable. The revision needed is about presentation: the role of MC statistics, the honest framing of null results and omitted comparisons, and physics context. Ideally the authors would rerun with more events.
+
+**What I did to assess the paper**
+- Read the manuscript and the whole Zenodo record: spec, config, the rendered Pythia inputs, the run history, provenance, the lock file, claims.yaml and the statistics code (stats.py).
+- Verified all 55 entries of MANIFEST.sha256. Checked that summary.json and report.md match the hashes logged for the run.
+- Independently recomputed χ² (data ⊕ MC covariance) for every observable and variant from the deposited predictions and data. Also recomputed with data errors only, and compared MC and data variances bin by bin.
+- Checked that the MC errors are consistent with Poisson statistics for 20k events. Checked the histogram IDs against the ALEPH analysis and the Monash default parameter values.
+- Viewed Figure 1.
+- Did not rerun the generator: the pinned container images could not be pulled in this environment.

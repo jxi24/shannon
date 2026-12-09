@@ -1,0 +1,26 @@
+{
+ "args": [
+  "d01-x01-y01",
+  "d03-x01-y01"
+ ],
+ "code": {
+  "scripts/compare.py": "138f57632cdb7df3b801baf8231b5cb3a470bca2f0f68447b27853c617adbd34"
+ },
+ "declared_inputs": {},
+ "deterministic": true,
+ "environment": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492",
+ "expect": null,
+ "inputs": [
+  "results/steps/analyse/aleph.yoda"
+ ],
+ "kind": "compare",
+ "outputs": [
+  "results/steps/compare/chi2.json",
+  "results/steps/compare/first.png"
+ ],
+ "parameters": {},
+ "run": "scripts/compare.py",
+ "scratch": [],
+ "seed": 13,
+ "step": "compare"
+}

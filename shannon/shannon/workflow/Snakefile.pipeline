@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# shannon workflow for a pipeline study: one rule per step of the spec, in its own
+# environment (an image pinned by digest, with NO network), then summary, provenance and
+# report. Snakemake runs on the host.
+#
+#   snakemake --cores 4        # from the study directory
+#   snakemake -n               # the plan
+#
+# Environment (not --config, which a user's own --config would replace):
+#   SHANNON_RUNTIME        docker (default for a step with an image) | apptainer | none
+#   SHANNON_DOCKER_ARGS    extra `docker run` flags
+#   SHANNON_SIF_DIR        apptainer: directory holding <environment name>.sif
+#   SHANNON_APPTAINER_ARGS extra `apptainer exec` flags
+
+import os
+import shlex
+import subprocess
+from pathlib import Path
+
+configfile: "config/config.yaml"
+
+HERE = os.getcwd()
+# Every step depends on the workflow code: change it and every result is redone.
+CODE = sorted(str(p) for p in Path("workflow").rglob("*")
+              if p.is_file() and "__pycache__" not in p.parts)
+HOST = f"env PYTHONPATH={shlex.quote(HERE + '/workflow')} python3"
+
+
+def _image_ref(image):
+    # An image restored with `docker load` has no name, only its digest as ID.
+    if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode:
+        by_id = "sha256:" + image.split("@sha256:")[-1]
+        if not subprocess.run(["docker", "image", "inspect", by_id],
+                              capture_output=True).returncode:
+            return by_id
+    return image
+
+
+def _exec(env_name):
+    image = config["environments"][env_name]
+    runtime = os.environ.get("SHANNON_RUNTIME", "docker" if image else "none")
+    if runtime == "none" or not image:
+        return HOST
+    py = ("sh -c 'export PYTHONPATH=/study/workflow${PYTHONPATH:+:$PYTHONPATH}; "
+          "exec python3 \"$@\"' sh")
+    if runtime == "docker":
+        return (f"docker run --rm --network none --user {os.getuid()}:{os.getgid()} "
+                f"-e HOME=/tmp -v {shlex.quote(HERE)}:/study -w /study "
+                f"{os.environ.get('SHANNON_DOCKER_ARGS', '')} {_image_ref(image)} {py}")
+    if runtime == "apptainer":
+        sif = os.path.join(os.environ.get("SHANNON_SIF_DIR", ""), f"{env_name}.sif")
+        src = sif if os.environ.get("SHANNON_SIF_DIR") and os.path.exists(sif) \
+            else f"docker://{image}"
+        return (f"apptainer exec --containall --net --network none "
+                f"{os.environ.get('SHANNON_APPTAINER_ARGS', '')} "
+                f"--bind {shlex.quote(HERE)}:/study --pwd /study {shlex.quote(src)} {py}")
+    raise ValueError(f"SHANNON_RUNTIME={runtime}: use docker, apptainer or none")
+
+
+onsuccess:
+    shell("python3 workflow/shannon/history.py --run success")
+
+onerror:
+    shell("python3 workflow/shannon/history.py --run error")
+
+
+rule all:
+    input:
+        "results/report.md",
+        "results/summary.json",
+        "results/provenance.json",
+
+
+for _name in config["order"]:
+    _s = config["steps"][_name]
+
+    rule:
+        name: f"step_{_name}"
+        input:
+            CODE,
+            f"config/steps/{_name}.json",
+            _s["code"],
+            _s["inputs"],
+        output:
+            _s["outputs"],
+            f"results/steps/{_name}/step.json",
+        log:
+            f"logs/steps/{_name}.log",
+        params:
+            prefix=_exec(_s["environment"]),
+            step=_name,
+        shell:
+            "{params.prefix} -m shannon.pipeline_step run --step {params.step} > {log} 2>&1"
+
+
+rule finish:
+    input:
+        CODE,
+        "study.lock.json",
+        "manifest.json",
+        expand("results/steps/{step}/step.json", step=config["order"]),
+    output:
+        "results/summary.json",
+        "results/provenance.json",
+        "results/report.md",
+    params:
+        smk=snakemake.__version__,
+    shell:
+        "{HOST} -m shannon.pipeline_step finish --snakemake-version {params.smk}"

@@ -1,0 +1,207 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# shannon workflow: generate -> predict -> data -> compare -> [infer] -> provenance -> report.
+#
+# Tool-agnostic: the generator plugin writes events, the analysis plugin bins them; both
+# are copied into workflow/. Snakemake runs on the host; each step runs inside its role's
+# image (generate: generator image; everything else: analysis image), pinned by digest,
+# with NO network: a step cannot fetch anything not in its image or the study directory.
+#
+#   snakemake --cores 4        # from the study directory
+#   snakemake -n               # the plan
+#
+# Environment (not --config, which a user's own --config would replace):
+#   SHANNON_RUNTIME     docker (default with an image) | apptainer | none
+#   SHANNON_DOCKER_ARGS extra `docker run` flags
+#   SHANNON_SIF_DIR     apptainer: directory holding generator.sif / analysis.sif
+#   SHANNON_APPTAINER_ARGS extra `apptainer exec` flags
+#   SHANNON_EXEC        replace the whole step prefix (advanced)
+
+import os
+import shlex
+import subprocess
+from pathlib import Path
+
+configfile: "config/config.yaml"
+
+SETUPS = list(config["setups"])
+VARIANTS = list(config["variants"])
+EVENTS = f"results/events/{{variant}}/{{setup}}.{config['events_ext']}"
+HERE = os.getcwd()
+# Every step depends on the code it runs: change the framework or plugin code (render
+# rewrites only files whose content changed) and every result made with it is redone.
+CODE = sorted(str(p) for p in Path("workflow").rglob("*")
+              if p.is_file() and "__pycache__" not in p.parts)
+
+
+def _image_ref(image):
+    # An image restored with `docker load` has no name, only its digest as ID.
+    if subprocess.run(["docker", "image", "inspect", image], capture_output=True).returncode:
+        by_id = "sha256:" + image.split("@sha256:")[-1]
+        if not subprocess.run(["docker", "image", "inspect", by_id],
+                              capture_output=True).returncode:
+            return by_id
+    return image  # docker pulls it by digest if absent
+
+
+def _exec(role):
+    if "SHANNON_EXEC" in os.environ:
+        return os.environ["SHANNON_EXEC"]
+    image = config[role].get("image")
+    runtime = os.environ.get("SHANNON_RUNTIME", "docker" if image else "none")
+    if runtime == "none" or not image:
+        return f"env PYTHONPATH={shlex.quote(HERE + '/workflow')} python3"
+    # Prepend the study's code to the image's own PYTHONPATH (which may hold the tool's
+    # python bindings) instead of replacing it.
+    py = ("sh -c 'export PYTHONPATH=/study/workflow${PYTHONPATH:+:$PYTHONPATH}; "
+          "exec python3 \"$@\"' sh")
+    if runtime == "docker":
+        return (f"docker run --rm --network none --user {os.getuid()}:{os.getgid()} "
+                f"-e HOME=/tmp -v {shlex.quote(HERE)}:/study -w /study "
+                f"{os.environ.get('SHANNON_DOCKER_ARGS', '')} {_image_ref(image)} {py}")
+    if runtime == "apptainer":
+        # SHANNON_SIF_DIR/<role>.sif if given (clusters without registry access: build it
+        # once with `apptainer build generator.sif docker://<image>`), else the image by
+        # digest from its registry. A local .sif is NOT checked against the digest pin.
+        sif = os.path.join(os.environ.get("SHANNON_SIF_DIR", ""), f"{role}.sif")
+        src = sif if os.environ.get("SHANNON_SIF_DIR") and os.path.exists(sif) \
+            else f"docker://{image}"
+        return (f"apptainer exec --containall --net --network none "
+                f"{os.environ.get('SHANNON_APPTAINER_ARGS', '')} "
+                f"--bind {shlex.quote(HERE)}:/study --pwd /study {shlex.quote(src)} {py}")
+    raise ValueError(f"SHANNON_RUNTIME={runtime}: use docker, apptainer or none")
+
+
+GEN = _exec("generator") + " -m shannon.step"
+ANA = _exec("analysis") + " -m shannon.step"
+
+
+def maybe_temp(path):
+    return path if config.get("keep_events") else temp(path)
+
+
+# Every run, successful or not, goes into history.jsonl with the hash of its results.
+onsuccess:
+    shell("python3 workflow/shannon/history.py --run success")
+
+onerror:
+    shell("python3 workflow/shannon/history.py --run error")
+
+
+rule all:
+    input:
+        "results/report.md",
+        "results/summary.json",
+        "results/provenance.json",
+
+
+rule generate:
+    input:
+        CODE,
+        lambda w: [os.path.join(config["jobs"][f"{w.variant}/{w.setup}"]["inputs"], f)
+                   for f in sorted(os.listdir(config["jobs"][f"{w.variant}/{w.setup}"]["inputs"]))],
+    output:
+        events=maybe_temp(EVENTS),
+        meta="results/events/{variant}/{setup}.meta.json",
+    log:
+        "logs/generate/{variant}/{setup}.log",
+    shell:
+        "{GEN} generate --job {wildcards.variant}/{wildcards.setup}"
+        " --events {output.events} --meta {output.meta} --log {log}"
+
+
+rule predict:
+    input:
+        CODE,
+        events=EVENTS,
+        meta="results/events/{variant}/{setup}.meta.json",
+    output:
+        "results/predictions/{variant}/{setup}.json",
+    log:
+        "logs/predict/{variant}/{setup}.log",
+    shell:
+        "{ANA} predict --job {wildcards.variant}/{wildcards.setup}"
+        " --events {input.events} --meta {input.meta} --out {output} > {log} 2>&1"
+
+
+rule data:
+    input:
+        CODE,
+    output:
+        "results/data/{setup}.json",
+    log:
+        "logs/data/{setup}.log",
+    shell:
+        "{ANA} data --setup {wildcards.setup} --out {output} > {log} 2>&1"
+
+
+rule compare:
+    input:
+        CODE,
+        expand("results/predictions/{variant}/{setup}.json", variant=VARIANTS, setup=SETUPS),
+        expand("results/data/{setup}.json", setup=SETUPS),
+    output:
+        "results/summary.json",
+    shell:
+        "{ANA} compare --out {output}"
+
+
+rule image_info_generator:
+    """What the generator image declares it was built from, read inside it."""
+    input:
+        CODE,
+    output:
+        "results/images/generator.json",
+    shell:
+        "{GEN} image_info --role generator --out {output}"
+
+
+rule image_info_analysis:
+    """What the analysis image declares it was built from, read inside it."""
+    input:
+        CODE,
+    output:
+        "results/images/analysis.json",
+    shell:
+        "{ANA} image_info --role analysis --out {output}"
+
+
+rule provenance:
+    input:
+        CODE,
+        "study.lock.json",
+        expand("results/images/{role}.json", role=["generator", "analysis"]),
+        expand("results/events/{variant}/{setup}.meta.json", variant=VARIANTS, setup=SETUPS),
+    output:
+        "results/provenance.json",
+    params:
+        smk=snakemake.__version__,
+    shell:
+        "{ANA} provenance --out {output} --snakemake-version {params.smk}"
+
+
+INFER = ["results/inference.json"] if config.get("inference") else []
+
+
+rule infer:
+    """Fit or exclusion, with settings fixed in the spec before any result existed."""
+    input:
+        CODE,
+        "results/summary.json",
+    output:
+        "results/inference.json",
+    shell:
+        "{ANA} infer --out {output}"
+
+
+rule report:
+    input:
+        CODE,
+        "results/summary.json",
+        "results/provenance.json",
+        INFER,
+    output:
+        md="results/report.md",
+        plots=directory("results/plots"),
+    shell:
+        "{ANA} report --out {output.md} --plots {output.plots}"

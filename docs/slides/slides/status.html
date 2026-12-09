@@ -1,0 +1,18 @@
+<section id="status">
+<div class="head">
+<p class="eyebrow">Prototype status</p>
+<h2>Built and run end to end; nothing is released yet</h2>
+</div>
+<table>
+<tr class="th"><th style="width:26%">Piece</th><th style="width:74%">State</th></tr>
+<tr><td>Core, shannon-hep</td><td>Contract 1, conformance kit, forgery fuzzer for nightly CI, 61 tests passing</td></tr>
+<tr class="band"><td>Achilles plugin</td><td>A patch to Achilles; conformance 10/10 with NUISANCE</td></tr>
+<tr><td>Incubator</td><td>pythia, rivet and nuisance plugins; Rivet fed by Pythia passes 5/5</td></tr>
+<tr class="band"><td>Real studies</td><td>Achilles → NUISANCE (1,000 events) and Pythia → Rivet (20,000 events)</td></tr>
+<tr><td>Referee check</td><td>Pythia → Rivet bundle: verify passed, rerun reproduced all 190 numbers</td></tr>
+<tr class="band"><td>Scans and fits</td><td>Grid, surrogate and Hessian-profile fits with guards; an αs fit done</td></tr>
+<tr><td>Adoption tools</td><td>LaTeX macros with generated claims, starter specs, level report in verify</td></tr>
+<tr class="band"><td>Not done</td><td>Nothing committed; images are local only; Apptainer untested; no BSM or PDF plugin</td></tr>
+</table>
+<aside>The Achilles run at 1,000 events tests the plumbing, not the physics: no variant moved an observable beyond MC noise at that size. The αs fit (0.1352, 68% interval 0.1351 to 0.1354) is flagged MC-limited, and its data covariance is diagonal, so its interval is a lower bound.</aside>
+</section>

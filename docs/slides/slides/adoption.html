@@ -1,0 +1,13 @@
+<section id="adoption">
+<div class="head">
+<p class="eyebrow">Adoption path</p>
+<h2>Start with less work than today, and add guarantees in steps</h2>
+</div>
+<div class="cards cols-3">
+<div class="card key"><p class="tag">Level 1 · numbers</p><h3>Stop copying numbers</h3><p class="body">Write <span class="mono">\shn{key}</span> in LaTeX; the value comes from the results at build time. The claims file is generated. Every number in the paper is then a workflow output.</p></div>
+<div class="card"><p class="tag">Level 2 · reproducible</p><h3>Pin and deposit</h3><p class="body">Commit the code, use the tool’s published image, export to Zenodo. Anyone can re-derive the inputs, recompute the statistics and rerun.</p></div>
+<div class="card"><p class="tag">Level 3 · attested</p><h3>Signed run</h3><p class="body">The study runs where the authors’ AI has no write access, and is signed. Covers self-consistent forgeries without a referee rerun. Not built yet.</p></div>
+</div>
+<p class="note"><b>What each group is asked for.</b> Researchers: use the macros; an agent or <span class="mono">shannon init</span> writes the spec. Tool teams: a plugin of about 300 lines and an image per release. Journals: nothing at first. <span class="mono">shannon verify</span> reports the level a bundle reaches and what the next one needs.</p>
+<aside>The pitch to researchers is level 1: fewer copy-paste errors and less referee back-and-forth, with no mention of forgery. Level 1 already removes the most likely AI failure, a typed or hallucinated number. Built and tested: the macros with generated claims, shannon init, and the level report. Clusters use Apptainer rather than Docker; that path is implemented but not yet run.</aside>
+</section>

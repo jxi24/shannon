@@ -1,0 +1,27 @@
+**Referee report, JHEPP-2026-0412: "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors generate 20,000 e+e- → Z → hadrons events with Pythia 8.312 in each of three configurations: Monash, TimeShower:alphaSvalue = 0.125, and StringZ:aLund = 0.5. They compare each to eight ALEPH distributions in Rivet ALEPH_1996_I428072, using a χ² that combines the data uncertainties (diagonal) with the MC covariance. A χ² between each variant and Monash, with Benjamini-Hochberg correction, tests whether a variant changes a distribution beyond MC noise. Their findings are: Monash ranks best; αs = 0.125 degrades every distribution; the a_Lund change mainly moves x_p and N_ch, and among the event shapes only aplanarity moves significantly.
+
+**Are the conclusions supported?** Mostly. Every number in Table 1, the totals and the quoted q-values match the deposited `summary.json`. I recomputed all 24 χ²/ndof values and the Lund-vs-Monash compatibility p-values myself from the archived predictions and data, and they agree. The record's checksums all verify. The paper is careful to present itself as a sensitivity study, and it correctly calls the summed χ² a ranking only. One claim needs qualifying: the "control" result, that a_Lund leaves event shapes unchanged.
+
+**Specific issues**
+
+1. *Statistical power behind the "control" claim (main issue).* In the event-shape bins the Monash MC uncertainty is larger than the data uncertainty: the median ratio is about 2.9 for S, 2.2 for A, 1.9 for 1-T and 2.0 for C. With so much MC noise, "unchanged within MC noise" is mostly a statement about the 20k sample size, not evidence that event shapes are insensitive to a_Lund. The result is also on a knife edge. Aplanarity passes at q = 0.038, while sphericity and C both fail at q = 0.053. A modestly larger sample could plausibly give "3 of 6" instead of "1 of 6". The abstract's "1 of the 6 event shapes" should be softened or backed by higher statistics. Event generation at this scale is cheap, so I strongly suggest at least 10× more events, or more seeds, to show the classification is stable.
+2. *What the αs comparison means.* Changing one parameter of a global tune and finding it fits worse is expected: the other Monash parameters were tuned together with αs = 0.1365. The text should say plainly that this does not test whether the data prefer αs ≈ 0.125 once the rest of the tune is re-optimised. The spec poses exactly that question ("prefer … 0.1365 or 0.125").
+3. *Goodness of fit for x_p.* Monash gives χ²/ndof = 4.9 on x_p, where the MC error is only about 1.5× the data error. This is a real data/MC tension, not noise, and should be discussed. The diagonal data covariance probably plays a part: systematic uncertainties correlated across bins are treated as uncorrelated.
+4. *Figure 1.* It shows no MC uncertainty bands, which matter most here because MC error dominates. The linear y-axis also hides the tail where the variants differ. Please add MC bands and consider a log scale. Showing only sphericity, the least discriminating case for the Lund variation, is a narrow choice; showing x_p or aplanarity as well would help.
+5. *Definitions and minor points.* The x-axis of "Y3" (d05) runs from 1.1 to 11, so the observable is presumably −ln y3. Please define it and name the jet algorithm. Say that ndof = nbins ignores the normalisation constraint on the 1/N dN/dX distributions. "q < 7e-31" is correct but unusually loose; the largest q is 6.7e-32.
+6. *Reference.* Please check the bibliographic reference. My recollection is that ALEPH_1996_I428072 is the Rivet analysis of ALEPH's QCD-studies paper (Phys. Rept. 294 (1998) 1), not "Z. Phys. C 73 (1996) 11". I could not confirm this online, so please verify it.
+7. *Reproducibility record.* The framework commit is recorded as "unknown" and no generator or analysis sources are pinned (`sources: {}`). Reproducibility therefore rests entirely on the image digests, and the images are not in the bundle. Please record the framework commit and deposit the images, or confirm they can be rebuilt from `environment/`.
+
+**Recommendation: Minor revision.** The numbers are correct and reproducible from the deposit. The required changes are to qualify the control conclusion, or better, firm it up with more statistics, and to improve the figure and the framing.
+
+---
+**What I did to assess the paper**
+- Read the manuscript and the Zenodo record: README, spec, expanded config, inputs, Pythia/Rivet plugin and statistics code, history, provenance, report.
+- Verified all files against `MANIFEST.sha256`; all OK.
+- Checked every value in `claims.yaml` and Table 1, and the q-values in the text, against `results/summary.json`.
+- Recomputed χ²/ndof for all 3×8 cases and the Lund-vs-Monash compatibility p-values from the archived predictions and data with numpy/scipy; they agree with the paper.
+- Computed the ratio of MC to data uncertainty per observable, which is the basis of issue 1.
+- Inspected Figure 1 and the Pythia command files for each variant.
+- Did not rerun event generation, because the pinned images were not provided. A web check of the citation failed because access was blocked.

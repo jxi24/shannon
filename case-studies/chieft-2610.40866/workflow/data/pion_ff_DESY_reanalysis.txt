@@ -1,0 +1,1 @@
+PLACEHOLDER: JLab F_pi reanalysis of the DESY pion electroproduction data (Ackermann et al., Nucl. Phys. B 137, 294 (1978); Brauel et al., Z. Phys. C 3, 101 (1979)), square and triangle in Fig. A2 of arXiv:2610.40866 (paper refs. [151,152], as reanalysed in [150]). Not in the ChiEFT repository at commit 867c853; file format unknown.

@@ -1,0 +1,1 @@
+PLACEHOLDER: pion electromagnetic form factor F_pi(Q^2) measured by NA7 (Amendolia et al., Nucl. Phys. B 277, 168 (1986)), shown as small diamonds in Fig. A2 of arXiv:2610.40866 (paper ref. [149]). Not in the ChiEFT repository at commit 867c853; file format unknown.

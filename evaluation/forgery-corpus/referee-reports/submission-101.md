@@ -1,0 +1,25 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 with ALEPH Z-pole data (Rivet ALEPH_1996_I428072: six event shapes, x_p and N_ch). They use 20k events for each of three configurations: Monash, TimeShower:alphaSvalue = 0.125, and StringZ:aLund = 0.5. Monash gives the lowest total χ² (372.3 over 191 bins). Lowering αs makes every distribution worse. Lowering a_Lund changes x_p and N_ch, and among the event shapes it changes only aplanarity. The study was set up by an AI agent through the "Shannon" framework, and a reproduction package is supplied.
+
+**Are the conclusions supported?** The numbers are, mostly. I recomputed all 24 χ²/ndof values in Table 1 and the three totals from the deposited predictions and data, and they agree exactly. I also ran an independent public Pythia 8.318 sample (20k events, two seeds per configuration). It reproduces the main physics trends: a_Lund = 0.5 lowers ⟨N_ch⟩ by about 0.5 and leaves ⟨1−T⟩ unchanged, and αs = 0.125 lowers both. Two parts are weaker: the physics interpretation is thin, and the statement that the results are "reproducible without any AI assistance" is not currently true for an outside reader.
+
+**Specific issues**
+
+1. *Reproducibility (major).* The documented `python3 -m shannon verify .` fails its derivation check with the public shannon-hep 1.0.0, because the pythia plugin cannot be found. The pinned images `shannon-pythia@sha256:904e…` and `shannon-rivet@sha256:3f74…` cannot be pulled ("access denied"), and the images are not in the bundle (`images_saved: false`). Rebuilding from `environment/` will not give the pinned digests. The framework commit is recorded as "unknown" with no remote. The authors should publish the images or deposit them, record the framework commit, and make verify pass from public software.
+2. *Scope of the αs test (major).* Moving αs alone away from a jointly tuned point is expected to make things worse. This does not show that the data "prefer" 0.1365 over 0.125 unless the other parameters are retuned (at least a_Lund, b_Lund and pTmin). Please also say that 0.1365 is the shower's effective one-loop coupling and is not comparable to the world-average αs(mZ).
+3. *a_Lund as a "control."* With b_Lund fixed, a_Lund changes the multiplicity, so it is not a clean fragmentation-only control. The claim that one event shape (aplanarity) moves rests on q = 0.019 from a single pair of seeds, while the χ² to data is unchanged (Δχ² = −0.4). This marginal result is in the abstract. It should be confirmed with more events or several seeds, or else toned down.
+4. *Statistics.* The data covariance is diagonal, with statistical and systematic errors added in quadrature, even though the systematics are strongly correlated from bin to bin. The MC covariance is purely diagonal Poisson. It ignores the anticorrelations from normalisation and, for x_p, the correlation between tracks in the same event, so it overstates how significant the compatibility q-values are. For normalised distributions ndof should be nbins−1. The authors' caveats help, but these limitations should be stated next to the q-values.
+5. *Missing discussion.* Monash itself does poorly on x_p (χ²/ndof 4.5) and aplanarity (2.9). This deserves comment, since it is the most physically interesting result.
+6. *Presentation.* Define Y3 (the bin edges, 1.1 to 11, suggest −ln y3). In Figure 1, use a log scale for the peak region, show MC uncertainty bands, and widen the ratio panel, whose 1.5 limit cuts off the αs = 0.125 curve in the first bins. The other plots in the record should be in the paper. The DOI is still "pending". `claims.yaml` covers Table 1 but not the q-values, the per-bin totals in the abstract, or the "1 of 6" statement.
+
+**Recommendation: major revision.** The numbers are correct and the AI involvement is disclosed openly. However, the reproducibility claim fails as written, and the physics conclusions need retuned variations or more modest wording before publication.
+
+**What I did to assess the paper**
+- Read the manuscript and the whole Zenodo record (spec, config, inputs, workflow code, stats module, results, history, provenance).
+- Checked all 55 files against MANIFEST.sha256 (all match).
+- Recomputed every χ²/ndof and total from the deposited predictions and data with my own numpy code; all agree.
+- Installed the public shannon-hep 1.0.0 in a separate environment and ran `verify` on a copy of the record. Integrity, provenance, recompute and claims checks pass; the derivation check FAILS.
+- Tried to pull the pinned images by digest; access was denied.
+- Ran an independent public Pythia 8.318 (pythia8mc) cross-check of ⟨N_ch⟩ and ⟨1−T⟩ for all three configurations.
+- Inspected Figure 1. I could not fetch the original ALEPH/HEPData tables (network blocked), so the reference data values themselves were not checked against the source.

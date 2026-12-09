@@ -1,0 +1,14 @@
+# Python build and cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Snakemake state and run logs of rendered studies
+.snakemake/
+**/study/logs/
+
+# Working directories (setup.sh, the forgery corpus build)
+docs/tutorials/achilles-mcp/work/
+evaluation/forgery-corpus/work/

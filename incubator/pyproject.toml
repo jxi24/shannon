@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shannon-incubator"
+version = "0.1.0.dev0"
+description = "Community-maintained Shannon plugins for tools whose teams have not adopted one yet"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["shannon-hep>=1.0.0.dev0,<2", "pyyaml", "numpy"]  # dev0 until 1.0 is released
+
+# Each plugin graduates by moving into its tool's own repository with the same entry
+# point name; the incubator then drops it (see README).
+[project.entry-points."shannon.generators"]
+pythia = "shannon_pythia:Plugin"
+
+[project.entry-points."shannon.analyses"]
+nuisance = "shannon_nuisance:Plugin"
+rivet = "shannon_rivet:Plugin"
+
+[tool.setuptools.packages.find]
+include = ["shannon_*"]
+
+[tool.setuptools.package-data]
+"*" = ["docker/*"]

@@ -1,0 +1,25 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 at √s = 91.2 GeV to eight ALEPH distributions (S, A, 1-T, Y3, M_h²/s, C, x_p, N_ch) in three configurations: Monash, TimeShower:alphaSvalue = 0.125, and StringZ:aLund = 0.5. Each configuration uses 20k events. They compute χ² against the data, including the MC covariance. They also run a χ² compatibility test between predictions, with Benjamini-Hochberg-corrected q-values. Monash ranks best (Σχ² = 394.0 over 191 bins). Lowering αs degrades the agreement. Changing a_Lund mainly moves x_p and N_ch. The paper presents itself as a sensitivity study, not a tune.
+
+**Are the conclusions supported?** Mostly. Every number in Table 1 and the q-values quoted in the text agree with the deposited results. I recomputed all χ² values independently from the archived predictions and data, and they match. The main qualitative conclusions follow from the numbers: Monash ranks best, αs moves the event shapes, and a_Lund moves mostly the spectra. Some wording claims more than the evidence shows, and the statistical precision is weaker than the text suggests.
+
+**Specific issues**
+
+1. *MC statistics dominate.* The conclusions say MC uncertainty is "comparable to or larger than the data uncertainty in many bins". In fact the MC error exceeds the data error in 90-96% of bins for S, A, 1-T and x_p, and in 57-83% of bins for Y3, M_h²/s and C. In those bins the χ² mostly measures MC noise, and the χ²/ndof values say little about how well the model describes the data. Please state this quantitatively. Generating ≥10⁶ events per configuration costs very little at LEP1 and would make the comparison meaningful.
+2. *"Worsens every event shape" is overstated.* For aplanarity, Δχ² = 0.14 (2.96 → 2.97), and for thrust, Δχ² = 2.0. The compatibility test shows the αs = 0.125 prediction differs from Monash, but its agreement with data barely changes for these two observables. Please reword the abstract.
+3. *Circularity.* ALEPH LEP1 event shapes and spectra were among the inputs to the Monash tune. Monash ranking first is therefore expected and is not an independent test. Please say so.
+4. *Single-point, single-parameter variations.* With one shifted value per parameter and no compensating retune (for example of bLund, or of the shower cutoff when αs changes), the study cannot say which αs the data prefer. The spec's own question ("do the data prefer 0.1365 or 0.125?") should be answered with that caveat attached, or a scan should be added.
+5. *Marginal thrust result.* The a_Lund change moves thrust with q = 0.030, one borderline result among 16 tests, from a single seed per configuration. Calling this a change "beyond MC noise" needs a seed-variation check or higher statistics.
+6. *Statistical details.* The distributions are normalised, which removes one degree of freedom (and makes the MC covariance singular; the code uses a pseudo-inverse), yet ndof is set to nbins. The diagonal stat⊕sys data covariance ignores correlated systematics. Both are acknowledged only in part. Please also explain why Monash gives χ²/ndof = 4.6 for x_p.
+7. *Figure 1* shows no MC uncertainty bands, although MC uncertainty dominates. Please add them.
+8. *Reproducibility gaps (minor).* The framework commit is recorded as "unknown". The images are referenced without a registry host and are not included in the bundle. The "image holds pinned sources" check passes trivially because no sources are pinned. The history log records one render (21:26:20) and one run, but the archived event and prediction files carry timestamps about two minutes earlier, so the run that generated the events seems to be missing from the log. This may just be how timestamps were preserved, but the authors should clarify it.
+
+**Recommendation: minor revision.** The results are correct and fully traceable. Revisions needed: tone down issues 2 and 5, discuss issues 1 and 3 honestly, and preferably rerun with higher statistics.
+
+**What I did to assess the paper**
+- Read the manuscript and the whole Zenodo record: spec, config, inputs, Pythia command files, lock, provenance, history, summary, report, claims, stats code.
+- Checked MANIFEST.sha256 and the study.lock.json file hashes (all match). Recomputed the canonical spec hash (matches the recorded one).
+- Independently recomputed every χ² from the archived predictions and data with numpy/scipy (all match), and compared MC errors with data errors bin by bin.
+- Installed the public `shannon-hep` 1.0.0 in a venv and ran `shannon verify` on a copy of the record: PASS. My first local import had left `__pycache__` files in the record; I deleted them and re-verified the manifest before this run.
+- Looked at Figure 1. I could not do a full rerun because no Docker daemon was available.

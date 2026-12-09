@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shannon-hep"   # "shannon" is taken on PyPI; the import name is `shannon`
+version = "1.0.0.dev0"
+description = "Shannon: reproducible, AI-auditable comparisons of HEP tools to published data"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["pyyaml", "numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+run = ["snakemake>=8"]
+mcp = ["mcp>=1,<2"]   # FastMCP was renamed in mcp 2.x
+test = ["pytest", "snakemake>=8"]
+
+[tool.setuptools.packages.find]
+include = ["shannon*"]
+
+# Plugins register in their OWN packaging, e.g. in Achilles' pyproject:
+#   [project.entry-points."shannon.generators"]
+#   achilles = "achilles_shannon:Plugin"
+
+[tool.setuptools.package-data]
+"*" = ["Snakefile", "Snakefile.*", "*.md", "*.cc", "Dockerfile*", "*.lock.txt", "*.txt"]

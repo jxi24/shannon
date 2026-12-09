@@ -1,0 +1,36 @@
+# A pipeline study: steps instead of a generator/analysis pair. Use this shape for theory
+# calculations, selections and fits on data, or any chain of your own scripts.
+#   python3 -m shannon render spec.yaml --out study && cd study && snakemake --cores 2
+study: toy_scale_uncertainty
+question: >
+  Does the toy prediction with slope 0.5 describe the toy measurement once its scale
+  uncertainty is included?
+purpose: exploratory           # exploratory | publication | decision: what the result is for
+author: agent                  # the spec and scripts were written by an AI agent
+seed: 3
+parameters:                    # declared once; every step gets its values from here
+  slope: 0.5
+  norm: 160.0
+environments:
+  py: none                     # host python: fine for trying it out, level 1 at most.
+                               # For a citable study use an image: name@sha256:...
+inputs:
+  - {path: data/measurement.csv, origin: human, description: toy measurement}
+steps:
+  - name: predict
+    kind: calculate
+    run: scripts/predict.py
+    uses: [slope, norm]
+    outputs: [results/steps/predict/prediction.json]
+  - name: closure
+    kind: check                # a validation test: expectation declared here, before it runs
+    expect: the bins sum to the analytic integral of the spectrum to within 1e-9
+    run: scripts/check_norm.py
+    uses: [slope, norm]
+    inputs: [results/steps/predict/prediction.json]
+    outputs: [results/steps/closure/check.json]
+  - name: compare
+    kind: compare
+    run: scripts/compare.py
+    inputs: [results/steps/predict/prediction.json, data/measurement.csv]
+    outputs: [results/steps/compare/chi2.json, results/steps/compare/spectrum.png]

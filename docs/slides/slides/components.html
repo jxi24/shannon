@@ -1,0 +1,15 @@
+<section id="components">
+<div class="head">
+<p class="eyebrow">Components</p>
+<h2>Each study pairs one generator plugin with one analysis plugin</h2>
+</div>
+<table>
+<tr class="th"><th style="width:20%">Component</th><th style="width:44%">Does</th><th style="width:22%">Owned by</th><th style="width:14%">Runs in</th></tr>
+<tr><td>Core (shannon-hep)</td><td>spec, workflow, statistics and fits, history, claims, export, verify, conformance kit</td><td>Shannon organisation</td><td>host and analysis image</td></tr>
+<tr class="band"><td>Generator plugin</td><td>setups, model knobs, tool input files; writes events in a declared format</td><td>generator team: Achilles, Pythia, GENIE, …</td><td>generator image</td></tr>
+<tr><td>Analysis plugin</td><td>bins events into predictions; published data and covariances</td><td>analysis team: NUISANCE, Rivet, …</td><td>analysis image</td></tr>
+<tr class="band"><td>Images</td><td>the tool built from pinned sources and a lock; declares its own commits</td><td>plugin owner</td><td>pinned by digest</td></tr>
+</table>
+<p class="note">Plugins never import each other: events pass as a HepMC3 or NuHepMC file. Any generator works with any analysis that reads its format, and two images remove the library collisions of one combined image.</p>
+<aside>The prototype first paired tools inside one plugin (achilles_nuisance). That meant N × M plugins, no clear owner, and an image where NUISANCE's spdlog/fmt crashed Achilles. Splitting by role fixed all three.</aside>
+</section>

@@ -1,0 +1,128 @@
+{
+ "author": "agent",
+ "code": {
+  "scripts/analyse.sh": {
+   "origin": "agent",
+   "sha256": "e7ebad15f5d0b1975820ea78ad66d430a66d5452c662f06f27fb0ae2af0dd44c"
+  },
+  "scripts/compare.py": {
+   "origin": "agent",
+   "sha256": "138f57632cdb7df3b801baf8231b5cb3a470bca2f0f68447b27853c617adbd34"
+  },
+  "scripts/generate.sh": {
+   "origin": "agent",
+   "sha256": "60ee9d178aabcbeaf6f136ccb9efda59f963910aad3e45fda779717b268b0a9c"
+  }
+ },
+ "environments": {
+  "pythia": "shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050",
+  "rivet": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492"
+ },
+ "inputs": {
+  "cards/lep_z.cmnd": {
+   "description": "Pythia settings",
+   "origin": "agent",
+   "sha256": "13b1fc3d251b1df961fdd87707780480362aa469bf77373975ff02524e74e5cd",
+   "source": null
+  }
+ },
+ "mode": "pipeline",
+ "order": [
+  "generate",
+  "analyse",
+  "compare"
+ ],
+ "parameters": {
+  "events": 5000
+ },
+ "purpose": "exploratory",
+ "question": "How well does Pythia 8 with Monash defaults describe ALEPH sphericity and thrust at the Z pole, at 5000 events?",
+ "seed": 11,
+ "steps": {
+  "analyse": {
+   "args": [],
+   "args_template": [],
+   "code": [
+    "scripts/analyse.sh"
+   ],
+   "description": null,
+   "deterministic": true,
+   "environment": "rivet",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate/events.hepmc"
+   ],
+   "kind": "select",
+   "origin": "agent",
+   "outputs": [
+    "results/steps/analyse/aleph.yoda"
+   ],
+   "run": "scripts/analyse.sh",
+   "scratch": [],
+   "seed": 12,
+   "uses": []
+  },
+  "compare": {
+   "args": [
+    "d01-x01-y01",
+    "d03-x01-y01"
+   ],
+   "args_template": [
+    "d01-x01-y01",
+    "d03-x01-y01"
+   ],
+   "code": [
+    "scripts/compare.py"
+   ],
+   "description": null,
+   "deterministic": true,
+   "environment": "rivet",
+   "expect": null,
+   "inputs": [
+    "results/steps/analyse/aleph.yoda"
+   ],
+   "kind": "compare",
+   "origin": "agent",
+   "outputs": [
+    "results/steps/compare/chi2.json",
+    "results/steps/compare/first.png"
+   ],
+   "run": "scripts/compare.py",
+   "scratch": [],
+   "seed": 13,
+   "uses": []
+  },
+  "generate": {
+   "args": [
+    "5000"
+   ],
+   "args_template": [
+    "{events}"
+   ],
+   "code": [
+    "scripts/generate.sh"
+   ],
+   "description": null,
+   "deterministic": true,
+   "environment": "pythia",
+   "expect": null,
+   "inputs": [
+    "cards/lep_z.cmnd"
+   ],
+   "kind": "generate",
+   "origin": "agent",
+   "outputs": [
+    "results/steps/generate/events.hepmc"
+   ],
+   "run": "scripts/generate.sh",
+   "scratch": [
+    "results/steps/generate/events.hepmc"
+   ],
+   "seed": 11,
+   "uses": [
+    "events"
+   ]
+  }
+ },
+ "study": "pythia_rivet_steps"
+}

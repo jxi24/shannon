@@ -1,0 +1,11 @@
+study: toy_fit
+question: What shift of the toy distribution do the toy data prefer? (truth is 0)
+generator: {plugin: synthetic_generator}
+analysis: {plugin: synthetic_analysis}
+seed: 11
+events: 20000
+setups: [toy_a]
+scan:
+  template: {shift: "{shift}"}
+  parameters: {shift: {from: -0.03, to: 0.03, points: 7}}
+inference: {type: fit, method: surrogate, cl: [0.683, 0.95]}

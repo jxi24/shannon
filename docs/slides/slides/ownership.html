@@ -1,0 +1,13 @@
+<section id="ownership">
+<div class="head">
+<p class="eyebrow">Ownership and drift</p>
+<h2>The organisation owns the contract; each tool owns its plugin</h2>
+</div>
+<div class="cards cols-3">
+<div class="card key"><p class="tag">Shannon organisation</p><h3>shannon (core)</h3><p class="body">Contract, workflow, statistics, verify. Ships the conformance kit, so the kit moves with the contract it tests.</p></div>
+<div class="card"><p class="tag">Shannon organisation</p><h3>shannon-incubator</h3><p class="body">Plugins for tools whose team has not adopted one yet: pythia, rivet, nuisance. Labelled community-maintained.</p></div>
+<div class="card"><p class="tag">Each tool’s team</p><h3>Plugin in the tool’s repo</h3><p class="body">Achilles already has its plugin, image recipe and lock. Incubator plugins move in, keeping their names, once a team accepts them.</p></div>
+</div>
+<p class="note"><b>Drift cannot change a published result:</b> each study carries the exact plugin code it ran, and its images are pinned by digest. Drift can only break new studies, and CI on both sides catches that early: each plugin runs the kit, and the core runs every known plugin before a release.</p>
+<aside>Why not organisation-owned plugin repositories: the organisation would answer for physics it cannot vouch for, and nobody on the tool team would see breakage. Why not tools only: tools without a willing team could never be used.</aside>
+</section>

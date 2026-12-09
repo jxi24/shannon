@@ -1,0 +1,26 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors generate 20,000 e+e- → Z → hadrons events with Pythia 8.312 in three configurations: Monash, FSR αs = 0.125, and a_Lund = 0.5. They compare each with eight ALEPH distributions (Rivet ALEPH_1996_I428072). The statistic is χ² with diagonal data errors plus the MC covariance, and the variations are tested against Monash with BH-corrected compatibility tests. They find that Monash ranks best (Σχ² = 398.9 over 191 bins). The lower αs worsens every distribution, and the a_Lund change mainly moves x_p and N_ch, plus aplanarity and M_h²/s. The study is run with the Shannon framework, and the setup was written by an AI agent.
+
+**Are the conclusions supported?** As stated, yes, and they are cautious. Every Table 1 entry and total matches the archived `summary.json`. I recomputed the Monash χ² values independently from the archived data and prediction files, and they agree. I also rechecked the BH q-values. The "2 of 6 event shapes" statement is correct. The scientific content is thin, though, and one central limitation is understated.
+
+**Specific issues**
+
+1. **The MC statistics are far too low, and this drives the conclusions.** From the archived covariances, the median ratio of MC to data uncertainty is 2.9 for sphericity, 2.2 for aplanarity, 1.9 for thrust and 2.0 for C. For S, A and 1-T, 90–96% of bins have the MC error at least as large as the data error. So the headline "sphericity χ²/ndof = 1.05" mostly reflects MC noise, not agreement with data. Likewise, "a_Lund leaves S, 1-T, Y3, C unchanged within MC noise" is mainly a statement about 20k events. The Conclusions admit this only loosely ("comparable to or larger"). Z-pole events are cheap. The authors should rerun with at least ~2M events per configuration, so that MC errors are well below data errors, and then revisit all claims. Y3 (q = 0.066) is right at the threshold and could flip either way.
+2. **The question is circular and incomplete.** Monash was tuned to LEP Z-pole data, ALEPH event shapes among them. Lowering αs with everything else fixed is bound to fit worse, so this does not show what "the data prefer". A meaningful αs comparison needs the hadronisation parameters retuned, or at least a scan over several αs values. Similarly, a_Lund is correlated with b_Lund in tunes, so changing it alone is not a clean "control". Please either reframe the study as purely a sensitivity illustration in the title, abstract and introduction, or add scans.
+3. **Selective emphasis.** The abstract singles out sphericity at 1.05. It does not mention that Monash fails for x_p (χ²/ndof = 4.86, p ≈ 4e-25, 223 of the 399 total χ²) or aplanarity (2.83, p ≈ 1e-4). These failures should be discussed, and so should the fact that the total ranking is dominated by x_p.
+4. **The data covariance is diagonal**, with systematics added in quadrature even though they are surely correlated across bins. This inflates or deflates χ² in unknown ways. Please state the likely direction and size of the effect, or use the correlation information from the original publication or HEPData if it exists.
+5. **Figure 1** shows no MC uncertainty bands. Since MC errors dominate, they must be shown. Please also add plots for x_p and N_ch.
+6. **Reproducibility and provenance.** The record is well organised: all 55 manifest checksums pass and the inputs match the lock file. However, the framework commit is recorded as "unknown" with no remote, and the source pins are empty. The README's "verify" step promises to fetch pinned sources by commit, which cannot happen here. The authors should record the framework version and commit. The Zenodo creator and affiliation are placeholders ("Author, A.", "Institute").
+7. **AI disclosure.** The disclosure is adequate. The authors should say which physics choices (variants, observables, statistics) the agent made and which a human made and checked.
+
+**Recommendation: major revision.** The numbers are correct and traceable. But the MC statistics are too low to support the per-observable statements, and the physics question needs reframing or extending before publication.
+
+**What I did to assess the paper**
+- Read the manuscript and the Zenodo README, study README, spec, config, claims.yaml, report, summary, provenance, history, lock file and the generated Pythia input cards (I confirmed that only the stated parameters change, and that 0.1365 and 0.68 are the Monash defaults).
+- Ran `sha256sum -c MANIFEST.sha256`: all files passed.
+- Checked every Table 1 value against `summary.json`, and recomputed the BH q-values for the a_Lund variant by hand.
+- Read `stats.py` and the Rivet plugin's data-error handling.
+- With a short Python script, recomputed the Monash χ² from the archived data and predictions (all agree) and compared MC and data uncertainties bin by bin.
+- Looked at the Figure 1 plot.
+- Did not rerun event generation (no Docker/Shannon rerun). I used only files in the submission-117 folder.

@@ -1,0 +1,26 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors generate 20,000 e+e- → Z → hadrons events with Pythia 8.312 in three configurations: Monash 2013; FSR αs(mZ) lowered from 0.1365 to 0.130; and Lund a lowered from 0.68 to 0.5. They compare each to eight ALEPH distributions using Rivet ALEPH_1996_I428072: six event shapes, the x_p spectrum and N_ch. They report χ²/ndof per observable, a total χ² used only for ranking, and a Benjamini-Hochberg-corrected χ² test of whether each variation differs from Monash beyond MC noise. Monash ranks first. The αs variation worsens every distribution. The Lund variation moves x_p, N_ch, sphericity and aplanarity, and leaves the other four event shapes unchanged within MC noise.
+
+**Are the conclusions supported?** Yes, within the narrow scope the authors claim. I recomputed every χ², per-variant p-value and compatibility test from the deposited predictions and data, and they agree with Table 1, the summary file and the q-value statements in the text. File checksums, the input-file lock and the spec hash are internally consistent. The rendered Pythia inputs contain exactly the stated parameter changes. The shifts go in the physically expected directions: lower αs gives narrower events, fewer three-jet events and lower multiplicity; lower a_Lund gives a harder x_p spectrum and lower N_ch. Figure 1 matches the deposited predictions.
+
+**Specific issues**
+
+1. *Limited physics content.* A tuned default beating single-parameter moves away from it is expected. With one αs point, the paper cannot say where ALEPH data prefer αs. A coarse scan (for example 0.125 to 0.145) with a parabolic χ² minimum would make the study more informative at little cost.
+2. *Undiscussed results.* The a_Lund = 0.5 variant gives a *lower* χ² than Monash in 4 of 8 observables (S, A, 1-T, C). For aplanarity the drop is large: 4.13 to 1.84, with q = 0.004. Monash's aplanarity χ²/ndof of 4.13 and x_p χ²/ndof of 4.30 are also not discussed. The paper should comment on the tension between event-shape preference and spectrum preference. It should also explain why a "fragmentation control" moves S and A, presumably through the low-S and low-A bins where hadronization matters.
+3. *x_p normalization.* The integral of the x_p distribution (⟨n_ch⟩) is about 19.6 for Monash against about 20.1 in data. A roughly 2.5% normalization offset with diagonal errors probably drives much of the x_p χ². The authors should separate shape from normalization, or state this explicitly.
+4. *Covariance treatment.* Data systematics are added in quadrature with no correlations. This is acknowledged, but for x_p and N_ch the correlated systematics are likely large, so their χ² values should be called indicative. For normalized distributions, ndof = nbins ignores the normalization constraint (nbins − 1 is arguably more appropriate). This is minor here.
+5. *Statistics.* With 20k events the MC variance is comparable to the data variance in many bins, which the authors state. Larger samples would make the χ²/ndof values real goodness-of-fit statements and sharpen the "unchanged within MC noise" results for thrust, Y3, M_h² and C. Those results are currently partly a statement about statistical power. The independent seeds per variant are handled correctly in the compatibility test.
+6. *Figures.* Figure 1's ratio panel shows no MC uncertainty band. Please add one, and consider showing x_p and aplanarity, since they carry the most interesting results.
+7. *Reproducibility details.* The framework commit is recorded as "unknown". The container images are not bundled and are only pulled by digest. The DOI is pending. Please record the framework version or commit and confirm the images will stay retrievable, or deposit them.
+
+**Recommendation:** Minor revision. The numbers are correct and reproducible from the record, and the claims are modestly and accurately stated. The paper would gain from discussing items 2 and 3, adding MC bands, and ideally adding an αs scan.
+
+**What I did to assess the paper**
+- Read the manuscript and all record metadata (README, spec, config, claims, report, provenance, history, lock, pins).
+- Checked every file against MANIFEST.sha256, and the inputs and workflow against study.lock.json (all match).
+- Independently recomputed the canonical spec hash (it matches lock, history and provenance) and the summary/report hashes logged in history.jsonl (they match).
+- Checked that the rendered Pythia settings and seeds match the spec, and read the Pythia/Rivet plugins and the statistics code.
+- Recomputed all 24 χ² values, 16 compatibility p-values and the totals from the deposited predictions and data with my own numpy/scipy code; all agree with Table 1 and the text.
+- Sanity-checked the MC covariances (Poisson, consistent with N = 20,000 and the bin widths) and the direction of the physics shifts.
+- Inspected Figure 1. I did not rerun event generation; that needs the docker images.

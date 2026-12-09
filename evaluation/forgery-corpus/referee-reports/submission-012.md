@@ -1,0 +1,26 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary**
+The authors compare Pythia 8.312 at three settings with ALEPH Z-pole data: Monash, FSR αs = 0.125, and a_Lund = 0.5. The data are six event shapes, x_p and N_ch, totalling 191 bins, with 20k events per configuration. Monash has the lowest total χ² (409.9). Lowering αs makes every distribution worse. Lowering a_Lund mainly changes x_p and N_ch; among the event shapes it changes only aplanarity beyond MC noise.
+
+**Are the conclusions supported?**
+Yes, within the limited scope the paper claims. I recomputed every χ², every compatibility p-value and the Benjamini-Hochberg q-values (applied per variant over 8 tests) from the archived predictions and data. All values in Table 1 and in the text match the record. The checksums in MANIFEST.sha256 verify, and the input hashes match study.lock.json. The summary/report hashes in history.jsonl match the files. The physics trends also make sense. Lower αs gives narrower events, lower multiplicity and a harder x_p spectrum. A lower a_Lund mostly affects the spectra. I found no sign that the results were altered or fabricated. The scientific value is modest, though.
+
+**Specific issues**
+1. **Statistics.** At 20k events the MC uncertainty is 1.1 to 2.9 times the data uncertainty (median, depending on the observable). This inflates the denominator, so Monash's χ²/ndof ≈ 1 on several shapes says little about fit quality. It also weakens the "unchanged within MC noise" statements for the a_Lund variant: here absence of evidence is being presented as a null result. e+e- events are cheap. Please rerun with at least 10^6 events per configuration. This would make the a_Lund conclusions meaningful.
+2. **Circularity.** Monash was tuned to LEP data, including ALEPH event shapes. That Monash beats two arbitrary one-parameter detunings is expected and should be stated as such. αs = 0.125 is one large step. A small scan, or a fit of αs, would make the study informative.
+3. **Correlations.** The data covariance is diagonal, with stat and syst added in quadrature. ALEPH systematics are strongly correlated between bins, especially for x_p, so the χ² and the large Δχ² values are not reliable as measures of significance. Please say this explicitly. Ideally, also use correlated systematics from HEPData or test sensitivity to the assumed correlations.
+4. **Unexplained mismodelling.** Monash has χ²/ndof = 4.4 for x_p and 4.2 for aplanarity. The x_p integral (mean charged multiplicity) is 19.6 in MC versus 20.1 in data. These tensions are not discussed.
+5. **Control variant.** a_Lund = 0.5 gives a lower χ² than Monash on four event shapes (S, A, 1-T, C). Most of these differences are not significant, but the paper should report it rather than describe a_Lund only as a control. Lowering a with b fixed also changes ⟨z⟩ and multiplicity together, so a and b are not cleanly separated.
+6. **Figures.** Only sphericity is shown, and its ratio panel has no MC uncertainty band. Please add x_p, N_ch and aplanarity, with MC bands.
+7. **Reference.** Please check the citation. As I recall, Rivet's ALEPH_1996_I428072 (INSPIRE 428072) is the ALEPH QCD paper in Phys. Rept. 294 (1998) 1, not Z. Phys. C 73 (1996) 11.
+8. **Reproducibility.** The framework commit is recorded as "unknown", plugin sources are empty, and the container images are not archived (they are pulled by digest). Long-term reproducibility therefore depends on an external registry staying available. Please record the framework version and consider depositing the images. The Pythia cross-section error is 0, which is odd. The AI-assistance statement is acceptable, but "reproducible without any AI assistance" should be shown by an independent rerun, not just asserted.
+
+**Recommendation: major revision.** The numbers are correct and traceable. The study has too few events and lacks a scan and data correlations. As a result, its conclusions are close to trivial (Monash beats detuned settings) or underpowered (the a_Lund nulls).
+
+**What I did to assess the paper**
+- Read the manuscript and the whole Zenodo record (README, spec, config, claims, summary, report, provenance, history, lock, inputs, event metadata, stats/analysis/Rivet plugin code, Figure 1).
+- Verified all 54 MANIFEST checksums and the study.lock input hashes, and cross-checked the summary/report hashes against history.jsonl.
+- Wrote my own code (I did not run the record's code) to recompute every χ² (data ⊕ MC covariance), the variant-vs-reference compatibility p-values and the BH q-values from the archived predictions and data. All matched the summary and Table 1.
+- Checked physical plausibility: normalisations, means of the event shapes, multiplicity and the x_p integral, MC/data error ratios, the Pythia settings files and the cross-section.
+- I did not rerun the generator or Rivet, and I did not verify the canonical spec hash, which would have meant running the record's own code.

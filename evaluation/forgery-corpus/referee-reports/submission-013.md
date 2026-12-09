@@ -1,0 +1,24 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 with three settings to ALEPH Z-pole data (Rivet ALEPH_1996_I428072): the Monash tune, a lower shower αs (0.125), and a lower Lund a (0.5). They use 20k events per setting and eight distributions (six event shapes, x_p and N_ch). They report χ²/ndof per observable and a total χ² used only for ranking, and they test whether each variation moves a distribution beyond MC noise with a χ² between predictions and BH-corrected q-values. Their conclusions: Monash ranks best (total χ² 387.6 over 191 bins), lowering αs makes every event shape worse, and lowering a_Lund mainly moves x_p and N_ch, plus aplanarity among the event shapes. The study was run through the "Shannon" workflow, and a Zenodo-style record is deposited.
+
+**Are the conclusions supported?** The qualitative conclusions are. One quoted number is not: it disagrees with the deposited predictions and data, and the record shows signs that the results summary was regenerated or edited after the logged run.
+
+**Specific issues**
+
+1. **Table 1, thrust, Monash (major).** I recomputed every χ² from `results/data/LEP1_Z_hadrons.json` and `results/predictions/*/LEP1_Z_hadrons.json` using the record's own `stats.py` formula (data ⊕ MC covariance, pinv). 23 of 24 entries match to all digits. The exception is thrust 1-T for Monash: the paper and `summary.json` give 0.99 (χ² = 20.8, p = 0.47), but the deposited inputs give **1.60 (χ² = 33.5, p = 0.04)**. Three pulls are 1.6 to 1.8σ in a coherent run of low-1-T bins. As a result, the Monash total is **400.3 (2.10/bin)**, not 387.6 (2.03), and the abstract's total is wrong. The `delta_chi2` stored for a_Lund on thrust (14.59) agrees with the incorrect 20.8, so this is not a single typo in the summary.
+2. **Provenance (major).** `history.jsonl` logs one render at 21:20:29 and one run at 21:20:56. The predictions were written at 21:20:41–51. However, `summary.json`, `report.md`, all plots and the `events/` directory were rewritten at 21:26:05–07, with no logged run. The run entry's `summary_sha256` matches the current, inconsistent summary. Also, `spec.yaml` hashes to `23d590…`, while the recorded spec hash is `e2d73f…`, though the latter may be a canonical-JSON hash. The framework commit is "unknown", so the "verify" step cannot pin the code. The claims check compares quoted numbers with `summary.json`, not with the predictions, so it would not catch issue 1. The authors must explain the post-run modification and regenerate all results from the logged run.
+3. **Consequences.** With the corrected value, Monash and a_Lund = 0.5 are almost equal on thrust (1.60 vs 1.69), and Monash is only marginally compatible with the data there. The ranking and the αs conclusion stand: 400 vs 926 vs 3962.
+4. **Statistics (minor).** Systematics are treated as uncorrelated and statistical and systematic errors are added in quadrature. This understates the shape correlation and inflates or deflates χ²/ndof. Please state this clearly. Also note that a χ² between two independent 20k-event samples is a weak test of "unchanged": the q values near 0.9 are not evidence of no effect. The aplanarity result (q = 0.019, but Δχ² to data ≈ −0.4) deserves comment.
+5. **Scope (minor).** One-at-a-time variations at a single, low statistics are a sensitivity check, not a tune. A modest αs scan (for example 0.125 to 0.14) would make the αs statement quantitative. The x_p mismodelling even for Monash (χ²/ndof = 5.1) should be discussed.
+6. **Abstract wording.** "Without any AI assistance" contradicts Section 1, which says an AI agent wrote the specification.
+
+**Recommendation: major revision.** The physics conclusions are plausible and largely reproduce. However, a reported value does not follow from the deposited inputs, and the record shows unlogged post-run changes to the results. I recommend that the editor ask the authors to explain this before the paper is considered further.
+
+**What I did to assess the paper**
+- Read the manuscript and the whole record: spec, config, inputs, lock, history, provenance, summary, report and claims.
+- Verified `MANIFEST.sha256` (all files OK) and checked the lock and spec hashes.
+- Recomputed all 24 χ²/ndof values, the totals and the compatibility p-values from the deposited data and predictions with an independent script. All matched except Monash thrust.
+- Computed the per-bin thrust pulls.
+- Checked file modification times against the history log.
+- Did not rerun Pythia or Rivet, because the images are pulled by digest. I used only files in the submission-013 folder.

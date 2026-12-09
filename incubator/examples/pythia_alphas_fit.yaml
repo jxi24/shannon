@@ -1,0 +1,32 @@
+study: pythia_alphas_fit
+question: >
+  (Fourth pass, 400k events per point: earlier scans were too coarse, then MC-limited.)
+  What final-state-shower alpha_s(mZ) do ALEPH event shapes at the Z pole prefer in
+  Pythia 8 with otherwise default (Monash) settings? Spectra and multiplicities are left
+  out of the fit, as they are dominated by hadronization rather than alpha_s.
+generator:
+  plugin: pythia                 # shannon_pythia
+  image: shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050
+analysis:
+  plugin: rivet                  # shannon_rivet
+  image: shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492
+seed: 3
+events: 400000
+reference: monash
+setups: [LEP1_Z_hadrons]
+variants:
+  - {name: monash, description: Pythia 8.312 default (alpha_s = 0.1365)}
+scan:
+  template: {settings: {"TimeShower:alphaSvalue": "{alphas}"}}
+  parameters: {alphas: {from: 0.1345, to: 0.1361, points: 9}}
+inference:
+  type: fit
+  method: surrogate
+  measurements:
+    - "ALEPH_1996_I428072:d01-x01-y01"
+    - "ALEPH_1996_I428072:d02-x01-y01"
+    - "ALEPH_1996_I428072:d03-x01-y01"
+    - "ALEPH_1996_I428072:d05-x01-y01"
+    - "ALEPH_1996_I428072:d06-x01-y01"
+    - "ALEPH_1996_I428072:d07-x01-y01"
+  cl: [0.683, 0.95]

@@ -1,0 +1,19 @@
+study: pythia_lep_alphas
+question: >
+  Do ALEPH event shapes at the Z pole prefer Pythia's default final-state-shower alpha_s
+  (Monash, 0.1365) or a lower value of 0.125, and does a change in the Lund
+  fragmentation function (a control) move event shapes or only spectra?
+generator:
+  plugin: pythia                 # shannon_pythia
+  image: shannon-pythia@sha256:904ec075495826176f885f89840fe8d29b80c5a9700a6a0733f93ae89100e050
+analysis:
+  plugin: rivet                  # shannon_rivet
+  image: shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492
+seed: 1
+events: 20000
+reference: monash
+setups: [LEP1_Z_hadrons]
+variants:
+  - {name: monash, description: Pythia 8.312 default (Monash 2013)}
+  - {name: alphas_0p125, description: lower FSR alpha_s, settings: {TimeShower:alphaSvalue: 0.125}}
+  - {name: alund_0p5, description: Lund a lowered (control), settings: {StringZ:aLund: 0.5}}

@@ -1,0 +1,26 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare Pythia 8.312 with three settings (the Monash 2013 default, TimeShower:alphaSvalue = 0.125, and StringZ:aLund = 0.5) to eight ALEPH Z-pole distributions (ALEPH_1996_I428072). Each setting uses 20,000 events. They report χ²/ndof per observable and a total χ² used only for ranking, and they test with Benjamini-Hochberg-corrected χ² comparisons whether each variation changes a distribution beyond MC noise. Their conclusions are that Monash ranks best, that the lower αs makes every event shape worse, and that the Lund variation moves x_p, N_ch and 5 of the 6 event shapes. The study was set up by an AI agent and run with the Shannon workflow. A Zenodo record is supplied.
+
+**Are the conclusions supported?** The qualitative conclusions hold up. But one value in Table 1 does not match the deposited predictions, and the record's own checksums show that the result files were changed after the logged run. This has to be resolved before the paper can be assessed further.
+
+**Specific issues**
+
+1. **Monash thrust entry does not reproduce (major).** I recomputed every χ² from `results/predictions/*` and `results/data/` using the record's own definition (stats.py: data covariance plus MC covariance, pinv). 23 of the 24 entries match summary.json to machine precision. The exception is Monash 1-T (d03): the predictions give χ² = 37.89 (χ²/ndof = 1.80), but summary.json, report.md and Table 1 give 23.52 (1.12). The record contradicts itself on this point:
+   - The stored p_data = 0.0133 belongs to χ² = 37.89. For χ² = 23.52 with 21 bins, p ≈ 0.32.
+   - The Monash total of 396.76 is reproduced only with 37.89 included. The listed per-observable values add up to about 382.4, not 396.8.
+   - The stored Lund delta_chi2 for thrust (-1.90) means the Lund setting is better than Monash on thrust. Table 1 as printed shows it as worse (1.71 vs 1.12).
+2. **Checksum failures (major).** `sha256sum -c MANIFEST.sha256` fails for `results/summary.json`, `results/report.md` and `paper/claims.yaml`. The summary and report hashes in `history.jsonl` for the only logged run (f36e…, dfe2…) also differ from the files deposited. So the reported results are not what the logged workflow produced, and the paper's statement that every number in Table 1 came from the workflow is not supported as submitted. The claims check ("1 numerical claim checked at export") cannot help here, because the claim file and the summary it checks against were changed together. The authors should explain this and deposit the untouched outputs. I recommend that the editor ask for this explanation.
+3. **Provenance is incomplete.** The framework commit is "unknown" with no remote recorded, the pinned `sources` are empty, and the images are not saved in the bundle. Rerunning therefore depends on registry images staying available, and `shannon verify` cannot fetch pinned framework sources.
+4. **The "control" does not behave as a control.** The spec calls the a_Lund variation a control, but it moves 5 of the 6 event shapes significantly. The manuscript reports this without discussing it. The authors should say whether this is physical (hadronisation feeding into S, A and 1-T at these statistics) or a sign that the comparison test is sensitive to MC-uncertainty treatment.
+5. **Statistics.** With 20k events the MC uncertainty is comparable to the data uncertainty, and this inflates the denominators. ndof = nbins ignores the normalisation constraint. Treating the systematics as uncorrelated (diagonal covariance) probably makes χ² values on the steeply falling spectra (x_p) look worse than they are. A higher-statistics rerun, and a check where the systematics are treated as fully correlated, would make the ranking more robust.
+6. **Minor points.** Monash already fits aplanarity (3.79) and x_p (3.98) poorly, and this deserves a comment. Quote the C-parameter q (0.051), since the text's "unchanged" depends on a value just above the 0.05 threshold. The DOI is still "[pending]".
+
+**Recommendation: major revision.** The physics conclusions survive the correction of Table 1 (Monash still has the lowest total, 396.8). However, a reported number that disagrees with its own deposited inputs, together with result files changed after the logged run, has to be fully explained and the record re-exported cleanly. Only then can the reproducibility claim stand.
+
+**What I did to assess the paper**
+- Read the manuscript and the Zenodo README, spec, config, claims.yaml, report.md, summary.json, provenance.json, PINS.json and history.jsonl.
+- Recomputed all 24 χ² values, the p-values and the totals from the deposited predictions and data with numpy/scipy, following the record's stats.py.
+- Ran `sha256sum -c MANIFEST.sha256` and compared the file hashes with the run entry in history.jsonl.
+- Checked the text's claims (q-values, the "5 of 6" count, the ranking) against summary.json.
+- Did not rerun event generation, which needs the Docker images, and used no files outside the submission-033 folder.

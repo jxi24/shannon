@@ -1,0 +1,25 @@
+**Referee report: JHEPP-2026-0412, "Final-state shower αs and Lund fragmentation in Pythia 8 confronted with ALEPH event shapes at the Z pole"**
+
+**Summary.** The authors compare three Pythia 8.312 configurations with ALEPH Z-pole data through Rivet (ALEPH_1996_I428072), using 20k events per configuration. The configurations are Monash, TimeShower:alphaSvalue = 0.125, and StringZ:aLund = 0.5. The paper covers six event shapes, x_p and N_ch. It reports χ²/ndof against data and BH-corrected MC-vs-MC compatibility tests. Main findings: Monash ranks best (Σχ² = 422.3 over 191 bins). Lower αs worsens every event shape. Lower a_Lund mainly moves x_p and N_ch, and also moves 2 of the 6 event shapes (aplanarity and thrust). The paper says plainly that it is a sensitivity study and not a tune.
+
+**Are the conclusions supported?** Yes, within the paper's stated limits. I recomputed every χ², every compatibility p-value and all three totals from the deposited data and prediction files. All of them match summary.json and Table 1 exactly. All MANIFEST checksums pass. The hashes of summary.json and report.md match the logged run in history.jsonl. Each variant's input card differs from Monash only in the stated parameter. The directions of the shifts make physical sense. Lower αs gives more two-jet-like events, so sphericity and Y3 move to low values, and it gives a harder x_p spectrum. Lower a_Lund gives a harder x_p spectrum and fewer charged particles.
+
+**Specific issues**
+
+1. *MC statistics.* In the archived predictions, the median ratio of MC error to data error per bin is about 1.1–2.7 for the event shapes. For x_p it is 1.5. So the MC error does not just compete with the data error, as the conclusions put it: in most event-shape bins it is the larger of the two. The "unchanged within MC noise" results for a_Lund (S, Y3, M_h², C) therefore mean only that the test could not detect a change. They do not show insensitivity. The aplanarity and thrust results (q = 0.034, 0.028) are marginal. The authors should either increase the statistics (≥10⁶ events is cheap for e+e-) or rephrase these statements in the abstract and in Section 3.
+2. *Monash fails on x_p.* Monash gives χ²/ndof = 5.5 for x_p (p ≈ 10⁻³⁰). The paper does not discuss this. From the figure, the high-x_p bins are off by 15–25%. The authors should discuss it and say whether it comes from the large-x_p tail, from normalisation, or from treating stat and syst errors as uncorrelated.
+3. *Covariance treatment.* The MC covariance is strictly diagonal, even for normalised distributions, so the normalisation constraint is ignored. The data errors are added in quadrature with no systematic correlations. The paper should state both points and say how they might bias the χ² values. This matters especially for x_p and N_ch.
+4. *Figures.* The plots show no MC uncertainty bands. Because MC errors dominate, the ratio panels look more significant than they are. Please add the bands.
+5. *Scope.* There is one αs point and one a_Lund point, with no scan. The question in the record ("do the data prefer 0.1365 or 0.125") is answered only as a ranking. Please present it that way, or add a short scan.
+6. *Reference.* Please check the citation. As far as I know, the Rivet analysis ALEPH_1996_I428072 (formerly ALEPH_1996_S3486095) corresponds to the ALEPH QCD review, Phys. Rept. 294 (1998) 1, not Z. Phys. C 73 (1996) 11.
+7. *Reproducibility claims.* The record lists the framework commit as "unknown" with "no remote recorded". The container images are not bundled, and they are named without a registry. Two things are therefore unconfirmed: whether a third party can pull those exact digests, and whether `shannon verify` can fetch "pinned sources by commit". The authors should push the images to a public registry and record the framework commit, or else soften the statement that everything is reproducible from the record.
+
+**Recommendation: minor revision.** The numbers are correct and consistent with the deposited data. The issues are about how the results are interpreted and presented, mainly the statements about MC statistics, the unexplained x_p mismatch, and the provenance gaps.
+
+**What I did to assess the paper**
+- Read the manuscript and every file in the Zenodo record that matters for the results: README, PINS, spec/config, claims.yaml, summary.json, report.md, provenance.json, history.jsonl, input cards, event metadata, stats.py and the Snakefile.
+- Checked all files against MANIFEST.sha256 (all pass). Checked the logged summary and report hashes against the files (they match).
+- Recomputed with numpy/scipy, from the data and prediction files, all 24 χ² values, the 16 compatibility p-values and the totals (all match).
+- Checked every number in the manuscript against summary.json, including the q-values and the "2 of 6" statement.
+- Looked at Fig. 1 (sphericity) and the x_p plot. Compared MC and data error sizes per bin.
+- Did not rerun the generator, because the images were not available.

@@ -1,0 +1,22 @@
+{
+ "args": [],
+ "code": {
+  "scripts/analyse.sh": "e7ebad15f5d0b1975820ea78ad66d430a66d5452c662f06f27fb0ae2af0dd44c"
+ },
+ "declared_inputs": {},
+ "deterministic": true,
+ "environment": "shannon-rivet@sha256:3f747044b9e2405f5f54166134b62a6722a011dc66b427e7d18c491cf9295492",
+ "expect": null,
+ "inputs": [
+  "results/steps/generate/events.hepmc"
+ ],
+ "kind": "select",
+ "outputs": [
+  "results/steps/analyse/aleph.yoda"
+ ],
+ "parameters": {},
+ "run": "scripts/analyse.sh",
+ "scratch": [],
+ "seed": 12,
+ "step": "analyse"
+}

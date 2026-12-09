@@ -1,0 +1,4380 @@
+{
+ "environments": {
+  "achilles": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "feynrules": "chieft-feynrules@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "nuisance": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "py": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "sherpa": "chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "hardcoded_parameters": [
+  {
+   "file": "scripts/check_achilles_formfactors.py",
+   "parameter": "nucleons_per_CH",
+   "step": "achilles_formfactors_match_card",
+   "value": 13
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MDelta",
+   "step": "sherpa_model_provenance",
+   "value": 1.209
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MNucleon",
+   "step": "sherpa_model_provenance",
+   "value": 0.938272
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MPi0",
+   "step": "sherpa_model_provenance",
+   "value": 0.1349768
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MPiP",
+   "step": "sherpa_model_provenance",
+   "value": 0.1395704
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MDelta",
+   "step": "achilles_model_provenance",
+   "value": 1.209
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MNucleon",
+   "step": "achilles_model_provenance",
+   "value": 0.938272
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MPi0",
+   "step": "achilles_model_provenance",
+   "value": 0.1349768
+  },
+  {
+   "file": "chieft/sherpa/FormFactors.C",
+   "parameter": "MPiP",
+   "step": "achilles_model_provenance",
+   "value": 0.1395704
+  },
+  {
+   "file": "chieft/paper/chieft/vecmeson.py",
+   "parameter": "LambdaFF",
+   "step": "ward_identity_photon",
+   "value": 1.121
+  },
+  {
+   "file": "chieft/paper/chieft/vecmeson.py",
+   "parameter": "MNucleon",
+   "step": "ward_identity_photon",
+   "value": 0.938272
+  },
+  {
+   "file": "chieft/paper/chieft/vecmeson.py",
+   "parameter": "MPi0",
+   "step": "ward_identity_photon",
+   "value": 0.1349768
+  },
+  {
+   "file": "chieft/paper/chieft/vecmeson.py",
+   "parameter": "vecmeson_inv_alpha",
+   "step": "ward_identity_photon",
+   "value": 137.035999
+  },
+  {
+   "file": "chieft/paper/chieft/weak.py",
+   "parameter": "MMU",
+   "step": "ward_identity_photon",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/chieft/weak.py",
+   "parameter": "ymm",
+   "step": "ward_identity_photon",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "check_sigma_floor_frac",
+   "step": "sherpa_photo",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "nucleons_per_CH",
+   "step": "sherpa_photo",
+   "value": 13
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "sherpa_photo",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "numbers_photo_data_bin_GeV",
+   "step": "sherpa_photo",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_ff_match_rel",
+   "step": "sherpa_photo",
+   "value": 1e-06
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_param_card_rel",
+   "step": "sherpa_photo",
+   "value": 1e-06
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_semianalytic_vs_sherpa_rel",
+   "step": "sherpa_photo",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_sherpa_rel_err",
+   "step": "sherpa_photo",
+   "value": 0.005
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_width_formula_rel",
+   "step": "sherpa_photo",
+   "value": 1e-06
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "ymm",
+   "step": "sherpa_photo",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "check_sigma_floor_frac",
+   "step": "sherpa_cc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "nucleons_per_CH",
+   "step": "sherpa_cc",
+   "value": 13
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "sherpa_cc",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "numbers_photo_data_bin_GeV",
+   "step": "sherpa_cc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_ff_match_rel",
+   "step": "sherpa_cc",
+   "value": 1e-06
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_param_card_rel",
+   "step": "sherpa_cc",
+   "value": 1e-06
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_semianalytic_vs_sherpa_rel",
+   "step": "sherpa_cc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_sherpa_rel_err",
+   "step": "sherpa_cc",
+   "value": 0.005
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "tol_width_formula_rel",
+   "step": "sherpa_cc",
+   "value": 1e-06
+  },
+  {
+   "file": "chieft/paper/free_nucleon/sherpa_scan.py",
+   "parameter": "ymm",
+   "step": "sherpa_cc",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "check_sigma_floor_frac",
+   "step": "tables_photo",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "tables_photo",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_photo_data_bin_GeV",
+   "step": "tables_photo",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_semianalytic_vs_sherpa_rel",
+   "step": "tables_photo",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_sherpa_rel_err",
+   "step": "tables_photo",
+   "value": 0.005
+  },
+  {
+   "file": "chieft/paper/chieft/weak.py",
+   "parameter": "ymm",
+   "step": "tables_photo",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "check_sigma_floor_frac",
+   "step": "tables_cc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "tables_cc",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_photo_data_bin_GeV",
+   "step": "tables_cc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_semianalytic_vs_sherpa_rel",
+   "step": "tables_cc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_sherpa_rel_err",
+   "step": "tables_cc",
+   "value": 0.005
+  },
+  {
+   "file": "chieft/paper/chieft/weak.py",
+   "parameter": "ymm",
+   "step": "tables_cc",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "check_sigma_floor_frac",
+   "step": "tables_nc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "tables_nc",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_photo_data_bin_GeV",
+   "step": "tables_nc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_semianalytic_vs_sherpa_rel",
+   "step": "tables_nc",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_sherpa_rel_err",
+   "step": "tables_nc",
+   "value": 0.005
+  },
+  {
+   "file": "chieft/paper/chieft/weak.py",
+   "parameter": "ymm",
+   "step": "tables_nc",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "check_sigma_floor_frac",
+   "step": "tables_electron",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "tables_electron",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "numbers_photo_data_bin_GeV",
+   "step": "tables_electron",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_semianalytic_vs_sherpa_rel",
+   "step": "tables_electron",
+   "value": 0.01
+  },
+  {
+   "file": "chieft/paper/free_nucleon/tables.py",
+   "parameter": "tol_sherpa_rel_err",
+   "step": "tables_electron",
+   "value": 0.005
+  },
+  {
+   "file": "chieft/paper/chieft/weak.py",
+   "parameter": "ymm",
+   "step": "tables_electron",
+   "value": 0.10566
+  },
+  {
+   "file": "chieft/paper/free_nucleon/figures.py",
+   "parameter": "MDelta",
+   "step": "figures_free_nucleon",
+   "value": 1.209
+  },
+  {
+   "file": "chieft/paper/free_nucleon/figures.py",
+   "parameter": "MNucleon",
+   "step": "figures_free_nucleon",
+   "value": 0.938272
+  },
+  {
+   "file": "chieft/paper/free_nucleon/figures.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "figures_free_nucleon",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/free_nucleon/figures.py",
+   "parameter": "tol_ref34_rel",
+   "step": "figures_free_nucleon",
+   "value": 0.03
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_minerva",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_microboone_cc",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_t2k",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_miniboone",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_microboone_ncpi0",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_e12c_560",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_e12c_961",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_e12c_1299",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/run_nuclear.py",
+   "parameter": "n_events_per_experiment",
+   "step": "nuisance_e16o_880",
+   "value": 500000
+  },
+  {
+   "file": "chieft/paper/nuclear/figures.py",
+   "parameter": "numbers_lineshape_tail_egamma_GeV",
+   "step": "figures_nuclear",
+   "value": 0.4
+  },
+  {
+   "file": "chieft/paper/nuclear/all_samples.py",
+   "parameter": "W_cut_free_GeV",
+   "step": "figures_all_samples",
+   "value": 1.4
+  }
+ ],
+ "hvr": "0.2",
+ "inputs": {
+  "chieft/ChiEFT.fr": {
+   "origin": "human",
+   "sha256": "de5f77bb9ee0c02f7f1654f4db7cbc1aa0939e85ce1b7793e7646055576a11c5",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/CT_couplings.py": {
+   "origin": "human",
+   "sha256": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/__init__.py": {
+   "origin": "human",
+   "sha256": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/coupling_orders.py": {
+   "origin": "human",
+   "sha256": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/couplings.py": {
+   "origin": "human",
+   "sha256": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/form_factors.py": {
+   "origin": "human",
+   "sha256": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/function_library.py": {
+   "origin": "human",
+   "sha256": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/lorentz.py": {
+   "origin": "human",
+   "sha256": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/object_library.py": {
+   "origin": "human",
+   "sha256": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/parameters.py": {
+   "origin": "human",
+   "sha256": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/particles.py": {
+   "origin": "human",
+   "sha256": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/propagators.py": {
+   "origin": "human",
+   "sha256": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/vertices.py": {
+   "origin": "human",
+   "sha256": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ChiEFT_UFO/write_param_card.py": {
+   "origin": "human",
+   "sha256": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/ExportUFO.nb": {
+   "origin": "human",
+   "sha256": "458631e35fbf952e0a2cd7f8af5ae8b23ee7b847e2353823e14e9e0a53ebf62f",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/feynrules/feynrules-2.3.49-chieft.patch": {
+   "origin": "human",
+   "sha256": "480438a096757a17b12f9b7ff534620134e43929fddc58b29c197e76c305635f",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv": {
+   "origin": "human",
+   "sha256": "74bab0a4f9e24cdcd033cb377c26c32d9f50587c1c89aea5caba77d2e49df424",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/data/gn_npi0_integrated.csv": {
+   "origin": "human",
+   "sha256": "75bc680a7aa2cd19092e5f7a5d195d3448e8de9d295f4860f9a6e4496facf48f",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv": {
+   "origin": "human",
+   "sha256": "1806f7d25ac8c8e0efd294cf1f60168d49212710c39dfd5a75d1a83d96be2ad3",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv": {
+   "origin": "human",
+   "sha256": "61da32743e129c9504981ffa75fdd17715f0788d07ed81de5553013d487ac672",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv": {
+   "origin": "human",
+   "sha256": "9b5c974669b30d946e74fa3252341aecbfacb9822a0b37d5b92df98da13289fb",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/sherpa/cc.yaml": {
+   "origin": "human",
+   "sha256": "4a882b54d494932580af9ef7e20ea8525f2d37d04c6d5d80fcb52a3b4b57c813",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/free_nucleon/sherpa/photo.yaml": {
+   "origin": "human",
+   "sha256": "c9fe4ffdc28c699ad0343cb986bcbec2a2153f5fae9f148e0d50d0bbe3169646",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/FormFactors.yml": {
+   "origin": "human",
+   "sha256": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/analyses.yml": {
+   "origin": "human",
+   "sha256": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/MINERvA.yml": {
+   "origin": "human",
+   "sha256": "900d57a0219b96dee22729cb5f56b29c2536c4794b6005fdb1af4edd0fe752b1",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/MicroBooNE_CC.yml": {
+   "origin": "human",
+   "sha256": "8019b21fb3930b0f14785d165be8241a45ef77a5995f51d7b317cf1e7e6b7f93",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/MicroBooNE_NCpi0.yml": {
+   "origin": "human",
+   "sha256": "6d9ccc37e1d2bc13514051890123bb94e6f0a0313d2a48ec0d1ba5d2568f7553",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/MiniBooNE.yml": {
+   "origin": "human",
+   "sha256": "532f69855a2c9820388092b82e5e70f2d0b528d60762d58f738114d0bc05eff1",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/T2K.yml": {
+   "origin": "human",
+   "sha256": "baff5608e57fdcbb1cad1b7e08961ac45c197417ff542b714b56b74348792f44",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/e12C_1299.yml": {
+   "origin": "human",
+   "sha256": "f8163270d3630d59f0337c01a0d4dbe47f7dc359707dacd47222d4b9f8862139",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/e12C_560.yml": {
+   "origin": "human",
+   "sha256": "8363b3ae170d40dcff499caa35c5fa52fad45cda50b78745879fd52ad161f150",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/e12C_961.yml": {
+   "origin": "human",
+   "sha256": "37944528f6eed2aa164e29d3c310eb7da8eb877bd98b2805874dddae2a69dc0a",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/cards/e16O_880.yml": {
+   "origin": "human",
+   "sha256": "8f6f1aa447e54668049430be21a7ee91ac19feb085300265ff0b01e79f2a70fb",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/MINERvA_cc1pi0_flux.dat": {
+   "origin": "human",
+   "sha256": "8d143faead93286aad84785da5e3599d07b7a3a28ffb15df70b4ec07b777f20d",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/T2K_nu.dat": {
+   "origin": "human",
+   "sha256": "ae0fe5a1d669222c8d6e7c09ea94ba70402563b8f6432b54cee35d46d36d0fc4",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/microboone_NCpi0_nue.dat": {
+   "origin": "human",
+   "sha256": "92b0c5ac887899e6867a10c060157311cdcb2af7adab52e68288accfc9402158",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/microboone_NCpi0_nuebar.dat": {
+   "origin": "human",
+   "sha256": "e27062aa1f15e8b3d44214fe7ef8334a9a98342526badcc5d4b24468547c0666",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat": {
+   "origin": "human",
+   "sha256": "5d1a23cc3a769f94ed2984b1ac77b89a69c224f634362dd0fab9830f3f2fdc37",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/microboone_NCpi0_numubar.dat": {
+   "origin": "human",
+   "sha256": "e9fe639b82588796faf7100890826943f9d276522d362df013cc87db849f2fd5",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/flux/miniboone_nu.dat": {
+   "origin": "human",
+   "sha256": "71262e9a7807d63767a7f8f518974406fa0f1e23f1bc990b07efd8d6bb3a7d07",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu_Ac.csv": {
+   "origin": "human",
+   "sha256": "97f18ff1cb358f2f5f053e9706d4713f95c823c5ae941897ed99f220ba0868fb",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpPpi0_nu_Ac.csv": {
+   "origin": "human",
+   "sha256": "0036d8c7183c93ca8b7f54fd0efb30110c55f03be6c440339926d6108ef747ba",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "chieft/param_card.dat": {
+   "origin": "human",
+   "sha256": "752d968a1e93f762ae4fa19eb0ca2aa866b97562c0039851741dcb21354a3a72",
+   "source": "AchillesGen/ChiEFT (github.com/AchillesGen/ChiEFT), commit 867c853c7b4a8ce9932a8677c3184e4385b74049"
+  },
+  "data/pion_ff_DESY_reanalysis.txt": {
+   "origin": "external",
+   "sha256": "66c7aa8d9397974246073e8d5cbe3f31ba391f90d1c0dac7a9602a29b4464c4a",
+   "source": "DESY data (paper refs. [151,152]) as reanalysed in Huber et al. 2008 (ref. [150])"
+  },
+  "data/pion_ff_JLab.txt": {
+   "origin": "external",
+   "sha256": "6aa75ccb94cd61b77b042938629bcd8ea0e79a9b06f7233ab0ee7f832918cba5",
+   "source": "Huber et al. (JLab F_pi), Phys. Rev. C 78, 045203 (2008), arXiv:0809.3052; paper ref. [150]"
+  },
+  "data/pion_ff_NA7.txt": {
+   "origin": "external",
+   "sha256": "a18952d7cf14a6d77537c1ec3053957c07642519548241e5627c2a50f608b7c8",
+   "source": "Amendolia et al. (NA7), Nucl. Phys. B 277, 168 (1986); paper ref. [149]"
+  }
+ },
+ "manifest": 1,
+ "parameters": {
+  "AD": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -1
+  },
+  "AxA0": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -0.7580156
+  },
+  "AxA1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.3
+  },
+  "AxA2": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -0.6
+  },
+  "AxA3": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -3.8
+  },
+  "AxA4": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.3
+  },
+  "AxA5": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.16
+  },
+  "AxA6": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -0.896
+  },
+  "AxA7": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -1.58
+  },
+  "AxA8": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.823
+  },
+  "AxT0": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -0.28
+  },
+  "AxTcut": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.1753181
+  },
+  "C4AHat": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0
+  },
+  "CA5Norm": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0
+  },
+  "G2overG1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.3982841
+  },
+  "GamNGam": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.0005722
+  },
+  "GamNPi": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.1014278
+  },
+  "Gf": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.16637e-05
+  },
+  "KEn1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.7
+  },
+  "KEn2": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 3.3
+  },
+  "KEp1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -0.24
+  },
+  "KEp2": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 10.98
+  },
+  "KEp3": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 12.82
+  },
+  "KEp4": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 21.97
+  },
+  "KLamSq": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.7174
+  },
+  "KMn1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.33
+  },
+  "KMn2": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 14.72
+  },
+  "KMn3": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 24.2
+  },
+  "KMn4": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 84.1
+  },
+  "KMp1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.12
+  },
+  "KMp2": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 10.97
+  },
+  "KMp3": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 18.86
+  },
+  "KMp4": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 6.55
+  },
+  "LambdaFF": {
+   "used_by": [
+    "param_card",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": 1.121
+  },
+  "MADeltaSq": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.1025
+  },
+  "MDelta": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.209
+  },
+  "MH": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 125
+  },
+  "MMU": {
+   "used_by": [
+    "param_card",
+    "sherpa_cc",
+    "sherpa_photo",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": 0.10566
+  },
+  "MNucleon": {
+   "used_by": [
+    "param_card",
+    "sherpa_cc",
+    "sherpa_photo",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": 0.938272
+  },
+  "MPi0": {
+   "used_by": [
+    "param_card",
+    "sherpa_cc",
+    "sherpa_photo",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": 0.1349768
+  },
+  "MPiP": {
+   "used_by": [
+    "param_card",
+    "sherpa_cc",
+    "sherpa_photo"
+   ],
+   "value": 0.1395704
+  },
+  "MRhoCT": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.7758
+  },
+  "MTA": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.777
+  },
+  "MV2ND": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.71
+  },
+  "MZ": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 91.1876
+  },
+  "Me": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.000511
+  },
+  "MuN": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": -1.913043
+  },
+  "MuP": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.792847
+  },
+  "PPNorm": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1
+  },
+  "Sw2FF": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.23863
+  },
+  "WDelta": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.102
+  },
+  "WH": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.00407
+  },
+  "WPi0": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0
+  },
+  "WPiP": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0
+  },
+  "WW": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.085
+  },
+  "WZ": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 2.4952
+  },
+  "W_cut_free_GeV": {
+   "used_by": [
+    "free_nucleon_numbers",
+    "sherpa_cc",
+    "sherpa_photo",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": 1.4
+  },
+  "aEWM1": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 137.036
+  },
+  "beam_energy_e12C_1299_MeV": {
+   "used_by": [
+    "generate_e12c_1299"
+   ],
+   "value": 1299
+  },
+  "beam_energy_e12C_560_MeV": {
+   "used_by": [
+    "generate_e12c_560"
+   ],
+   "value": 560
+  },
+  "beam_energy_e12C_961_MeV": {
+   "used_by": [
+    "generate_e12c_961"
+   ],
+   "value": 961
+  },
+  "beam_energy_e16O_880_MeV": {
+   "used_by": [
+    "generate_e16o_880"
+   ],
+   "value": 880
+  },
+  "bw_GamNGam": {
+   "used_by": [
+    "derived_couplings",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo",
+    "ward_identity_photon"
+   ],
+   "value": 0.00066
+  },
+  "bw_GamNPi": {
+   "used_by": [
+    "derived_couplings",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo",
+    "ward_identity_photon"
+   ],
+   "value": 0.117
+  },
+  "bw_MDelta": {
+   "used_by": [
+    "derived_couplings",
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo",
+    "ward_identity_photon"
+   ],
+   "value": 1.232
+  },
+  "cabi": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.227736
+  },
+  "check_sigma_floor_frac": {
+   "used_by": [
+    "semianalytic_vs_sherpa",
+    "sherpa_integration_convergence"
+   ],
+   "value": 0.01
+  },
+  "fPi": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.093
+  },
+  "figA_Q2_max_GeV2": {
+   "used_by": [
+    "figures_form_factors"
+   ],
+   "value": 2.0
+  },
+  "g1D": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1
+  },
+  "ga": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.2754
+  },
+  "miniboone_q2_data_scale": {
+   "used_by": [
+    "nuisance_e12c_1299",
+    "nuisance_e12c_560",
+    "nuisance_e12c_961",
+    "nuisance_e16o_880",
+    "nuisance_microboone_cc",
+    "nuisance_microboone_ncpi0",
+    "nuisance_minerva",
+    "nuisance_miniboone",
+    "nuisance_t2k"
+   ],
+   "value": 1000000.0
+  },
+  "n_events_per_experiment": {
+   "used_by": [
+    "generate_e12c_1299",
+    "generate_e12c_560",
+    "generate_e12c_961",
+    "generate_e16o_880",
+    "generate_microboone_cc",
+    "generate_microboone_ncpi0",
+    "generate_minerva",
+    "generate_miniboone",
+    "generate_t2k"
+   ],
+   "value": 500000
+  },
+  "nuclear_ranges": {
+   "used_by": [
+    "nuclear_numbers"
+   ],
+   "value": [
+    "MINERvA_CC1pi0_XSec_1DWexp_nu|1.4|1.8|above_W_1p4",
+    "MINERvA_CC1pi0_XSec_1DWexp_nu|1.1|1.4|delta_peak_AGENT_RANGE",
+    "MINERvA_CC1pi0_XSec_1DQ2_nu|0|2|paper_range",
+    "T2K_CC1pip_CH_XSec_1DQ2_nu|0|2|paper_range",
+    "MicroBooNE_NCpi0_XSec_XpPpi0_nu|0.36|0.51|remaining_excess",
+    "MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu|-1|0|backward_AGENT_RANGE",
+    "MiniBooNE_CC1pip_XSec_1DQ2_nu|0|1.5|paper_range"
+   ]
+  },
+  "nucleons_per_CH": {
+   "used_by": [
+    "nuisance_e12c_1299",
+    "nuisance_e12c_560",
+    "nuisance_e12c_961",
+    "nuisance_e16o_880",
+    "nuisance_microboone_cc",
+    "nuisance_microboone_ncpi0",
+    "nuisance_minerva",
+    "nuisance_miniboone",
+    "nuisance_t2k"
+   ],
+   "value": 13
+  },
+  "numbers_lineshape_tail_egamma_GeV": {
+   "used_by": [
+    "free_nucleon_numbers"
+   ],
+   "value": 0.4
+  },
+  "numbers_photo_data_bin_GeV": {
+   "used_by": [
+    "free_nucleon_numbers"
+   ],
+   "value": 0.01
+  },
+  "numbers_photo_range_GeV": {
+   "used_by": [
+    "free_nucleon_numbers"
+   ],
+   "value": [
+    0.14,
+    0.6
+   ]
+  },
+  "numbers_tail_egamma_GeV": {
+   "used_by": [
+    "free_nucleon_numbers"
+   ],
+   "value": 0.5
+  },
+  "numbers_unitarity_egamma_GeV": {
+   "used_by": [
+    "free_nucleon_numbers"
+   ],
+   "value": 0.31
+  },
+  "photo_nucleon_beam_energy_GeV": {
+   "used_by": [
+    "sherpa_cc",
+    "sherpa_photo"
+   ],
+   "value": 0.938273
+  },
+  "ref34_hD_G1": {
+   "used_by": [
+    "ref34_coupling_benchmark"
+   ],
+   "value": 4.63
+  },
+  "ref34_hD_G2": {
+   "used_by": [
+    "ref34_coupling_benchmark"
+   ],
+   "value": 1.84
+  },
+  "ref37_C5A0": {
+   "used_by": [
+    "c5a_breit_wigner_vs_ref37"
+   ],
+   "value": 1.14
+  },
+  "ref37_C5A0_unc": {
+   "used_by": [
+    "c5a_breit_wigner_vs_ref37"
+   ],
+   "value": 0.07
+  },
+  "rx_NDelta_axial_ff": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Paschos-Lalakulich shape, Eq. (C40), M_A = sqrt(MADeltaSq); C5A(0) = sqrt(2/3) h_D (Eq. C39); C3A = C4A = 0; C6A from PCAC (Eq. C41)"
+  },
+  "rx_NDelta_vector_ff": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "CVC modified dipole, Eq. (C31), M_V^2 = MV2ND"
+  },
+  "rx_cascade_probability": {
+   "used_by": [
+    "generate_e12c_1299",
+    "generate_e12c_560",
+    "generate_e12c_961",
+    "generate_e16o_880",
+    "generate_microboone_cc",
+    "generate_microboone_ncpi0",
+    "generate_minerva",
+    "generate_miniboone",
+    "generate_t2k"
+   ],
+   "value": "Cylinder"
+  },
+  "rx_contact_axial_ff": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "rho dominance evaluated at Q^2 (Eq. C28), m_rho = MRhoCT"
+  },
+  "rx_delta_propagator": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Rarita-Schwinger propagator with off-shell parameter A = -1, Eq. (33) (UFO parameter AD)"
+  },
+  "rx_delta_width_scheme": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "complex-mass scheme with a constant width at the pole values (Sec. III A). Sherpa reads WDelta from the DECAY block; the semi-analytic code (chieft/model.py) uses GamNPi + GamNGam instead"
+  },
+  "rx_gammaNDelta_coupling": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Eq. (46) without its Coulomb term (footnote 4); G1, G2 from Gamma(Delta -> N gamma) by Eq. (47) and G2overG1"
+  },
+  "rx_induced_pseudoscalar": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "PCAC and pion-pole dominance, Eq. (C12); not a free parameter"
+  },
+  "rx_nc_weak_mixing": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Sw2FF enters only the NC form-factor combinations (FZ1p, FZ1pi, FZ2p, FZ2n); every other coupling uses the UFO's own sw2 = 1 - MW^2/MZ^2, with MW derived from MZ, G_F and alpha"
+  },
+  "rx_nuclear_model": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "spectral functions (Achilles QESpectral and RES_Spectral_Func with the Achilles data files), Achilles intranuclear cascade, no two-body currents, Sherpa matrix elements through the SherpaFull backend"
+  },
+  "rx_nucleon_axial_ff": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "z-expansion fit to deuterium data (paper ref. [84]); only the shape F_A(Q2)/F_A(0) is used, normalised to g_A (Eq. C14)"
+  },
+  "rx_nucleon_vector_ff": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Kelly parametrisation (paper ref. [83]) with the Galster neutron electric form factor, block CHIEFTKELLY"
+  },
+  "rx_offshell_delta_regulator": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Lambda^4 / (Lambda^4 + (p_Delta^2 - m_Delta^2)^2) on the piNDelta vertex, Eq. (C45), Lambda = LambdaFF"
+  },
+  "rx_piNDelta_coupling": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "gauge-invariant (Pascalutsa) coupling, Eq. (42); h_D from Gamma(Delta -> N pi) by Eq. (43), breakup momentum with the charged-pion mass (UFO kPiDelta)"
+  },
+  "rx_piNN_vertex": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "point-like, Goldberger-Treiman g_piNN = g_A m_N / f_pi (Ohta prescription, Sec. IV)"
+  },
+  "rx_running_width": {
+   "used_by": [
+    "derived_couplings"
+   ],
+   "value": "Gamma(W) = Gamma0 (k/k0)^3 (m_Delta/W), k with the neutral-pion mass, zero below threshold (chieft/model.py); semi-analytic code only; applied to Achilles events as a per-event weight by hard-process channel (nuclear/running_width.py)"
+  },
+  "sherpa_cc_seeds": {
+   "used_by": [
+    "sherpa_cc",
+    "sherpa_photo"
+   ],
+   "value": [
+    1,
+    2
+   ]
+  },
+  "tol_ff_match_rel": {
+   "used_by": [
+    "achilles_formfactors_match_card"
+   ],
+   "value": 1e-06
+  },
+  "tol_param_card_rel": {
+   "used_by": [
+    "param_card_matches_repo"
+   ],
+   "value": 1e-06
+  },
+  "tol_ref34_rel": {
+   "used_by": [
+    "ref34_coupling_benchmark"
+   ],
+   "value": 0.03
+  },
+  "tol_semianalytic_vs_sherpa_rel": {
+   "used_by": [
+    "semianalytic_vs_sherpa"
+   ],
+   "value": 0.01
+  },
+  "tol_sherpa_rel_err": {
+   "used_by": [
+    "sherpa_integration_convergence"
+   ],
+   "value": 0.005
+  },
+  "tol_ward_rel": {
+   "used_by": [
+    "ward_identity_photon"
+   ],
+   "value": 1e-08
+  },
+  "tol_width_formula_rel": {
+   "used_by": [
+    "width_formula_closure"
+   ],
+   "value": 1e-06
+  },
+  "uboone_ncpi0_divisor": {
+   "used_by": [
+    "nuisance_e12c_1299",
+    "nuisance_e12c_560",
+    "nuisance_e12c_961",
+    "nuisance_e16o_880",
+    "nuisance_microboone_cc",
+    "nuisance_microboone_ncpi0",
+    "nuisance_minerva",
+    "nuisance_miniboone",
+    "nuisance_t2k"
+   ],
+   "value": 40
+  },
+  "ufo_expected_form_factors": {
+   "used_by": [
+    "ufo_regeneration"
+   ],
+   "value": 35
+  },
+  "ufo_expected_vertices": {
+   "used_by": [
+    "ufo_regeneration"
+   ],
+   "value": 190
+  },
+  "vecmeson_inv_alpha": {
+   "used_by": [
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": 137.035999
+  },
+  "vm_omega_GFKm": {
+   "used_by": [
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": [
+    0.2804,
+    21.11,
+    -0.17,
+    0.78257
+   ]
+  },
+  "vm_rho0_GFKm": {
+   "used_by": [
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": [
+    0.1161,
+    2.6,
+    6.3,
+    0.7685
+   ]
+  },
+  "vm_rhoc_GKm": {
+   "used_by": [
+    "tables_cc",
+    "tables_electron",
+    "tables_nc",
+    "tables_photo"
+   ],
+   "value": [
+    0.0906,
+    6.3,
+    0.7665
+   ]
+  },
+  "ward_Q2_points_GeV2": {
+   "used_by": [
+    "ward_identity_photon"
+   ],
+   "value": [
+    0.0,
+    0.1,
+    0.5
+   ]
+  },
+  "ward_W_points_GeV": {
+   "used_by": [
+    "ward_identity_photon"
+   ],
+   "value": [
+    1.1,
+    1.232,
+    1.4
+   ]
+  },
+  "yme": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.000511
+  },
+  "ymm": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 0.10566
+  },
+  "ymtau": {
+   "used_by": [
+    "param_card"
+   ],
+   "value": 1.777
+  }
+ },
+ "purpose": "publication",
+ "question": "Reproduce the results of arXiv:2610.40866 (Phenomenological Chiral Effective Field Theory for Neutrino Event Generators): the free-nucleon photoproduction and CC single-pion cross sections of the ChiEFT model with Sherpa, their Breit-Wigner / running-width and vector-meson variants, and the Achilles + NUISANCE comparisons with MINERvA, T2K, MicroBooNE, MiniBooNE and electron-carbon data, using the ChiEFT repository at commit 867c853.",
+ "steps": [
+  {
+   "args": [],
+   "code": {
+    "scripts/export_ufo.sh": "555e118cf768ca2a3ec6f4dec38b26fcc0447c9a1947d8f56bacd95c9dfa68b1"
+   },
+   "command": [
+    "sh",
+    "scripts/export_ufo.sh"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT.fr": "de5f77bb9ee0c02f7f1654f4db7cbc1aa0939e85ce1b7793e7646055576a11c5",
+    "chieft/ExportUFO.nb": "458631e35fbf952e0a2cd7f8af5ae8b23ee7b847e2353823e14e9e0a53ebf62f",
+    "chieft/feynrules/feynrules-2.3.49-chieft.patch": "480438a096757a17b12f9b7ff534620134e43929fddc58b29c197e76c305635f"
+   },
+   "deterministic": true,
+   "environment": "chieft-feynrules@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "feynrules",
+   "expect": null,
+   "inputs": [
+    "chieft/ChiEFT.fr",
+    "chieft/ExportUFO.nb",
+    "chieft/feynrules/feynrules-2.3.49-chieft.patch"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/export_ufo/ChiEFT_UFO.tar.gz",
+    "results/steps/export_ufo/param_card.dat",
+    "results/steps/export_ufo/ExportUFO.evaluated.nb",
+    "results/steps/export_ufo/export.log"
+   ],
+   "parameters": {},
+   "run": "scripts/export_ufo.sh",
+   "scratch": [],
+   "seed": 1,
+   "step": "export_ufo"
+  },
+  {
+   "args": [],
+   "code": {
+    "scripts/check_ufo_regeneration.py": "fa14ea70621a3aca8e78756d2cc8ad3d46775d0a50db57e2168f45efb438099b",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_ufo_regeneration.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2",
+    "chieft/param_card.dat": "752d968a1e93f762ae4fa19eb0ca2aa866b97562c0039851741dcb21354a3a72"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "The UFO regenerated from ChiEFT.fr has 190 vertices and 35 form factors, contains no 'Derivative' or 'HC[' in vertices.py (the counts ExportUFO.nb says to expect), and every *.py file is byte-identical to the shipped chieft/ChiEFT_UFO at commit 867c853; the regenerated param_card.dat has the same values as the shipped one.",
+   "inputs": [
+    "results/steps/export_ufo/ChiEFT_UFO.tar.gz",
+    "results/steps/export_ufo/param_card.dat",
+    "chieft/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/ufo_regeneration/check.json"
+   ],
+   "parameters": {
+    "ufo_expected_form_factors": 35,
+    "ufo_expected_vertices": 190
+   },
+   "run": "scripts/check_ufo_regeneration.py",
+   "scratch": [],
+   "seed": 2,
+   "step": "ufo_regeneration"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/make_param_card.py": "445d198b616147cac2ba405e59152ac82a6f5b27a956fe571192dc44d852f27c"
+   },
+   "command": [
+    "python3",
+    "scripts/make_param_card.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2",
+    "chieft/param_card.dat": "752d968a1e93f762ae4fa19eb0ca2aa866b97562c0039851741dcb21354a3a72"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "chieft/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "derive",
+   "network": "none",
+   "outputs": [
+    "results/steps/param_card/param_card.dat"
+   ],
+   "parameters": {
+    "AD": -1,
+    "AxA0": -0.7580156,
+    "AxA1": 2.3,
+    "AxA2": -0.6,
+    "AxA3": -3.8,
+    "AxA4": 2.3,
+    "AxA5": 2.16,
+    "AxA6": -0.896,
+    "AxA7": -1.58,
+    "AxA8": 0.823,
+    "AxT0": -0.28,
+    "AxTcut": 0.1753181,
+    "C4AHat": 0,
+    "CA5Norm": 0,
+    "G2overG1": 0.3982841,
+    "GamNGam": 0.0005722,
+    "GamNPi": 0.1014278,
+    "Gf": 1.16637e-05,
+    "KEn1": 1.7,
+    "KEn2": 3.3,
+    "KEp1": -0.24,
+    "KEp2": 10.98,
+    "KEp3": 12.82,
+    "KEp4": 21.97,
+    "KLamSq": 0.7174,
+    "KMn1": 2.33,
+    "KMn2": 14.72,
+    "KMn3": 24.2,
+    "KMn4": 84.1,
+    "KMp1": 0.12,
+    "KMp2": 10.97,
+    "KMp3": 18.86,
+    "KMp4": 6.55,
+    "LambdaFF": 1.121,
+    "MADeltaSq": 1.1025,
+    "MDelta": 1.209,
+    "MH": 125,
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "MPiP": 0.1395704,
+    "MRhoCT": 0.7758,
+    "MTA": 1.777,
+    "MV2ND": 0.71,
+    "MZ": 91.1876,
+    "Me": 0.000511,
+    "MuN": -1.913043,
+    "MuP": 2.792847,
+    "PPNorm": 1,
+    "Sw2FF": 0.23863,
+    "WDelta": 0.102,
+    "WH": 0.00407,
+    "WPi0": 0,
+    "WPiP": 0,
+    "WW": 2.085,
+    "WZ": 2.4952,
+    "aEWM1": 137.036,
+    "cabi": 0.227736,
+    "fPi": 0.093,
+    "g1D": 1,
+    "ga": 1.2754,
+    "yme": 0.000511,
+    "ymm": 0.10566,
+    "ymtau": 1.777
+   },
+   "run": "scripts/make_param_card.py",
+   "scratch": [],
+   "seed": 3,
+   "step": "param_card"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "scripts/check_param_card.py": "e4e5e9e9bdd2d19c80977d376953c05eb0a3c7bb2c744f4ea57c5d886dc03e78",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_param_card.py"
+   ],
+   "declared_inputs": {
+    "chieft/param_card.dat": "752d968a1e93f762ae4fa19eb0ca2aa866b97562c0039851741dcb21354a3a72"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "The derived param card has exactly the entries of the shipped chieft/param_card.dat and every value agrees within relative 1e-6, i.e. the parameter table holds the values the paper's runs used.",
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/param_card.dat"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/param_card_matches_repo/check.json"
+   ],
+   "parameters": {
+    "tol_param_card_rel": 1e-06
+   },
+   "run": "scripts/check_param_card.py",
+   "scratch": [],
+   "seed": 4,
+   "step": "param_card_matches_repo"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/derived_couplings.py": "65023fbef16ee724410b0be99e590c2570ad2415059ba92ee58a647ce718e3a7"
+   },
+   "command": [
+    "python3",
+    "scripts/derived_couplings.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/derived_couplings/couplings.json"
+   ],
+   "parameters": {
+    "bw_GamNGam": 0.00066,
+    "bw_GamNPi": 0.117,
+    "bw_MDelta": 1.232,
+    "rx_NDelta_axial_ff": "Paschos-Lalakulich shape, Eq. (C40), M_A = sqrt(MADeltaSq); C5A(0) = sqrt(2/3) h_D (Eq. C39); C3A = C4A = 0; C6A from PCAC (Eq. C41)",
+    "rx_NDelta_vector_ff": "CVC modified dipole, Eq. (C31), M_V^2 = MV2ND",
+    "rx_contact_axial_ff": "rho dominance evaluated at Q^2 (Eq. C28), m_rho = MRhoCT",
+    "rx_delta_propagator": "Rarita-Schwinger propagator with off-shell parameter A = -1, Eq. (33) (UFO parameter AD)",
+    "rx_delta_width_scheme": "complex-mass scheme with a constant width at the pole values (Sec. III A). Sherpa reads WDelta from the DECAY block; the semi-analytic code (chieft/model.py) uses GamNPi + GamNGam instead",
+    "rx_gammaNDelta_coupling": "Eq. (46) without its Coulomb term (footnote 4); G1, G2 from Gamma(Delta -> N gamma) by Eq. (47) and G2overG1",
+    "rx_induced_pseudoscalar": "PCAC and pion-pole dominance, Eq. (C12); not a free parameter",
+    "rx_nc_weak_mixing": "Sw2FF enters only the NC form-factor combinations (FZ1p, FZ1pi, FZ2p, FZ2n); every other coupling uses the UFO's own sw2 = 1 - MW^2/MZ^2, with MW derived from MZ, G_F and alpha",
+    "rx_nuclear_model": "spectral functions (Achilles QESpectral and RES_Spectral_Func with the Achilles data files), Achilles intranuclear cascade, no two-body currents, Sherpa matrix elements through the SherpaFull backend",
+    "rx_nucleon_axial_ff": "z-expansion fit to deuterium data (paper ref. [84]); only the shape F_A(Q2)/F_A(0) is used, normalised to g_A (Eq. C14)",
+    "rx_nucleon_vector_ff": "Kelly parametrisation (paper ref. [83]) with the Galster neutron electric form factor, block CHIEFTKELLY",
+    "rx_offshell_delta_regulator": "Lambda^4 / (Lambda^4 + (p_Delta^2 - m_Delta^2)^2) on the piNDelta vertex, Eq. (C45), Lambda = LambdaFF",
+    "rx_piNDelta_coupling": "gauge-invariant (Pascalutsa) coupling, Eq. (42); h_D from Gamma(Delta -> N pi) by Eq. (43), breakup momentum with the charged-pion mass (UFO kPiDelta)",
+    "rx_piNN_vertex": "point-like, Goldberger-Treiman g_piNN = g_A m_N / f_pi (Ohta prescription, Sec. IV)",
+    "rx_running_width": "Gamma(W) = Gamma0 (k/k0)^3 (m_Delta/W), k with the neutral-pion mass, zero below threshold (chieft/model.py); semi-analytic code only; applied to Achilles events as a per-event weight by hard-process channel (nuclear/running_width.py)"
+   },
+   "run": "scripts/derived_couplings.py",
+   "scratch": [],
+   "seed": 5,
+   "step": "derived_couplings"
+  },
+  {
+   "args": [],
+   "code": {
+    "scripts/check_width_formulas.py": "458ffcb3927431c03efd570b3b53c29dd810e7a20f8ed2ac05f0f95d2dbc4044",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_width_formulas.py"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "Eq. (43) and Eq. (47) as printed in the paper, evaluated with the h_D, G1 and G2 the UFO derives, return GamNPi and GamNGam within relative 1e-6, for the pole and for the Breit-Wigner parameters.",
+   "inputs": [
+    "results/steps/derived_couplings/couplings.json"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/width_formula_closure/check.json"
+   ],
+   "parameters": {
+    "tol_width_formula_rel": 1e-06
+   },
+   "run": "scripts/check_width_formulas.py",
+   "scratch": [],
+   "seed": 6,
+   "step": "width_formula_closure"
+  },
+  {
+   "args": [
+    "ref34"
+   ],
+   "code": {
+    "scripts/check_published_couplings.py": "4276b5aa1b86360925d83f3c2f78867baafce33a389cb088b91b0ce58ba5b1d6",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_published_couplings.py",
+    "ref34"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "h_D G1 and h_D G2 (pole parameters) each agree with fit set 1 of ref. [34] (4.63 and 1.84) within relative 0.03 (\"within about three percent\", Sec. III D).",
+   "inputs": [
+    "results/steps/derived_couplings/couplings.json"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/ref34_coupling_benchmark/check.json"
+   ],
+   "parameters": {
+    "ref34_hD_G1": 4.63,
+    "ref34_hD_G2": 1.84,
+    "tol_ref34_rel": 0.03
+   },
+   "run": "scripts/check_published_couplings.py",
+   "scratch": [],
+   "seed": 7,
+   "step": "ref34_coupling_benchmark"
+  },
+  {
+   "args": [
+    "ref37"
+   ],
+   "code": {
+    "scripts/check_published_couplings.py": "4276b5aa1b86360925d83f3c2f78867baafce33a389cb088b91b0ce58ba5b1d6",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_published_couplings.py",
+    "ref37"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "C5A(0) = sqrt(2/3) h_D with h_D from the Breit-Wigner width lies inside 1.14 +- 0.07, the fit of ref. [37] (\"consistent with their fit\", Sec. V B).",
+   "inputs": [
+    "results/steps/derived_couplings/couplings.json"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/c5a_breit_wigner_vs_ref37/check.json"
+   ],
+   "parameters": {
+    "ref37_C5A0": 1.14,
+    "ref37_C5A0_unc": 0.07
+   },
+   "run": "scripts/check_published_couplings.py",
+   "scratch": [],
+   "seed": 8,
+   "step": "c5a_breit_wigner_vs_ref37"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "scripts/check_achilles_formfactors.py": "04054993803147ea571a84f60b779ec84c435273d9a46e57c339b20c1a142f0d",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_achilles_formfactors.py"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "Every Kelly coefficient, mu_p, mu_n, the z-expansion t_cut, t_0 and coefficients, MaDeltaSq and MvSq in paper/nuclear/FormFactors.yml equal the param card's values within relative 1e-6.",
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/FormFactors.yml"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/achilles_formfactors_match_card/check.json"
+   ],
+   "parameters": {
+    "tol_ff_match_rel": 1e-06
+   },
+   "run": "scripts/check_achilles_formfactors.py",
+   "scratch": [],
+   "seed": 9,
+   "step": "achilles_formfactors_match_card"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/sherpa/FormFactors.C": "9f59b55bc407340197ca5889b54ca097d9868784be17429c3d7fbedab23cc373",
+    "chieft/sherpa/build_model.sh": "a96982e148d45e75354f32faa81695bc28b8cf41fa67f44697cf4594eaf893b1",
+    "scripts/check_sherpa_model.py": "96affc960104bdcd9e6914e047bf8bc990fc96e055999e66d44fc600479294e4",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_sherpa_model.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "sherpa",
+   "expect": "The ChiEFT Sherpa model library in the sherpa image was built by sherpa/build_model.sh from this workflow's FormFactors.C: the FormFactors.C in the image's ChiEFT_UFO/.sherpa build tree has the declared sha256.",
+   "inputs": [
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/sherpa_model_provenance/check.json"
+   ],
+   "parameters": {},
+   "run": "scripts/check_sherpa_model.py",
+   "scratch": [],
+   "seed": 10,
+   "step": "sherpa_model_provenance"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/sherpa/FormFactors.C": "9f59b55bc407340197ca5889b54ca097d9868784be17429c3d7fbedab23cc373",
+    "chieft/sherpa/build_model.sh": "a96982e148d45e75354f32faa81695bc28b8cf41fa67f44697cf4594eaf893b1",
+    "scripts/check_sherpa_model.py": "96affc960104bdcd9e6914e047bf8bc990fc96e055999e66d44fc600479294e4",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_sherpa_model.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": "The ChiEFT Sherpa model library in the achilles image was built by sherpa/build_model.sh from this workflow's FormFactors.C: the FormFactors.C in the image's ChiEFT_UFO/.sherpa build tree has the declared sha256.",
+   "inputs": [
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/achilles_model_provenance/check.json"
+   ],
+   "parameters": {},
+   "run": "scripts/check_sherpa_model.py",
+   "scratch": [],
+   "seed": 11,
+   "step": "achilles_model_provenance"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/model.py": "8b9b0b71d041a7b63590bfcaf144adca252d1322cc152a1b401257727eaa1f9c",
+    "chieft/paper/chieft/photo.py": "8841f9460fdbb13b74806e4c85b96235f9693fa041ed4c86f93aef737d17b361",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "chieft/paper/chieft/vecmeson.py": "f49492da968e2709955316677906daa1670b91d4e16127a4309a4bef57ba6d65",
+    "chieft/paper/chieft/weak.py": "a0b7739bf5dc94bbce6e815d9a79d14e12c24416e092ea548c61f05c6c684226",
+    "scripts/check_ward_identity.py": "9d644d0c906cd779a2e6092a59c3f31647d09701e8ad20fe081674cfab15bbaa",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_ward_identity.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "For gamma(*) N -> pi N in all four channels, at W = 1.1, 1.232, 1.4 GeV and Q^2 = 0, 0.1, 0.5 GeV^2, every pion angle of a 16-point grid and every nucleon spin state, the constant-width hadronic current built from the UFO satisfies |q.J| / (max|J| max|q|) <= 1e-8.",
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/ward_identity_photon/check.json"
+   ],
+   "parameters": {
+    "bw_GamNGam": 0.00066,
+    "bw_GamNPi": 0.117,
+    "bw_MDelta": 1.232,
+    "tol_ward_rel": 1e-08,
+    "ward_Q2_points_GeV2": [
+     0.0,
+     0.1,
+     0.5
+    ],
+    "ward_W_points_GeV": [
+     1.1,
+     1.232,
+     1.4
+    ]
+   },
+   "run": "scripts/check_ward_identity.py",
+   "scratch": [],
+   "seed": 12,
+   "step": "ward_identity_photon"
+  },
+  {
+   "args": [
+    "photo"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/free_nucleon/sherpa_scan.py": "1fa763cb3debb3c5689c15f880730750613ccce168ae8e7d9b3d2933a1bb9705",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/run_sherpa_scan.py": "03b3728913a236c216b9591f2bf28197e454396a0ebdc3a0d65b2430d46e09a8"
+   },
+   "command": [
+    "python3",
+    "scripts/run_sherpa_scan.py",
+    "photo"
+   ],
+   "declared_inputs": {
+    "chieft/paper/free_nucleon/sherpa/photo.yaml": "c9fe4ffdc28c699ad0343cb986bcbec2a2153f5fae9f148e0d50d0bbe3169646"
+   },
+   "deterministic": true,
+   "environment": "chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "sherpa",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/free_nucleon/sherpa/photo.yaml"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/sherpa_photo/sherpa_photo.csv",
+    "results/steps/sherpa_photo/sherpa_runs.tar.gz"
+   ],
+   "parameters": {
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "MPiP": 0.1395704,
+    "W_cut_free_GeV": 1.4,
+    "photo_nucleon_beam_energy_GeV": 0.938273,
+    "sherpa_cc_seeds": [
+     1,
+     2
+    ]
+   },
+   "run": "scripts/run_sherpa_scan.py",
+   "scratch": [
+    "results/steps/sherpa_photo/sherpa_runs.tar.gz"
+   ],
+   "seed": 13,
+   "step": "sherpa_photo"
+  },
+  {
+   "args": [
+    "cc"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/free_nucleon/sherpa_scan.py": "1fa763cb3debb3c5689c15f880730750613ccce168ae8e7d9b3d2933a1bb9705",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/run_sherpa_scan.py": "03b3728913a236c216b9591f2bf28197e454396a0ebdc3a0d65b2430d46e09a8"
+   },
+   "command": [
+    "python3",
+    "scripts/run_sherpa_scan.py",
+    "cc"
+   ],
+   "declared_inputs": {
+    "chieft/paper/free_nucleon/sherpa/cc.yaml": "4a882b54d494932580af9ef7e20ea8525f2d37d04c6d5d80fcb52a3b4b57c813"
+   },
+   "deterministic": true,
+   "environment": "chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "sherpa",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/free_nucleon/sherpa/cc.yaml"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/sherpa_cc/sherpa_cc.csv",
+    "results/steps/sherpa_cc/sherpa_runs.tar.gz"
+   ],
+   "parameters": {
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "MPiP": 0.1395704,
+    "W_cut_free_GeV": 1.4,
+    "photo_nucleon_beam_energy_GeV": 0.938273,
+    "sherpa_cc_seeds": [
+     1,
+     2
+    ]
+   },
+   "run": "scripts/run_sherpa_scan.py",
+   "scratch": [
+    "results/steps/sherpa_cc/sherpa_runs.tar.gz"
+   ],
+   "seed": 14,
+   "step": "sherpa_cc"
+  },
+  {
+   "args": [],
+   "code": {
+    "scripts/check_sherpa_convergence.py": "f7ded5f167135733f36741cb278b624f4402d9a5207d1925f1a8827fa1dbb124",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_sherpa_convergence.py"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "In every channel of both Sherpa scans, every point with a cross section at least 0.01 of the channel's maximum has err/sigma <= 0.005 (photo: Sherpa's integration error; CC: the standard error of the two seeds).",
+   "inputs": [
+    "results/steps/sherpa_photo/sherpa_photo.csv",
+    "results/steps/sherpa_cc/sherpa_cc.csv"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/sherpa_integration_convergence/check.json"
+   ],
+   "parameters": {
+    "check_sigma_floor_frac": 0.01,
+    "tol_sherpa_rel_err": 0.005
+   },
+   "run": "scripts/check_sherpa_convergence.py",
+   "scratch": [],
+   "seed": 15,
+   "step": "sherpa_integration_convergence"
+  },
+  {
+   "args": [
+    "photo"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/model.py": "8b9b0b71d041a7b63590bfcaf144adca252d1322cc152a1b401257727eaa1f9c",
+    "chieft/paper/chieft/photo.py": "8841f9460fdbb13b74806e4c85b96235f9693fa041ed4c86f93aef737d17b361",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "chieft/paper/chieft/vecmeson.py": "f49492da968e2709955316677906daa1670b91d4e16127a4309a4bef57ba6d65",
+    "chieft/paper/chieft/weak.py": "a0b7739bf5dc94bbce6e815d9a79d14e12c24416e092ea548c61f05c6c684226",
+    "chieft/paper/free_nucleon/tables.py": "0799382aff4ac9afeffc2c3945f320de6c47a35da55fe96e5ea2faf1a889c7df",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/run_tables.py": "597bca843a2ad1dddaf0146fc7952eb75dd44d6731d846e8fd5d1a76628d72ea"
+   },
+   "command": [
+    "python3",
+    "scripts/run_tables.py",
+    "photo"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/tables_photo/photo_curves.csv"
+   ],
+   "parameters": {
+    "LambdaFF": 1.121,
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "W_cut_free_GeV": 1.4,
+    "bw_GamNGam": 0.00066,
+    "bw_GamNPi": 0.117,
+    "bw_MDelta": 1.232,
+    "vecmeson_inv_alpha": 137.035999,
+    "vm_omega_GFKm": [
+     0.2804,
+     21.11,
+     -0.17,
+     0.78257
+    ],
+    "vm_rho0_GFKm": [
+     0.1161,
+     2.6,
+     6.3,
+     0.7685
+    ],
+    "vm_rhoc_GKm": [
+     0.0906,
+     6.3,
+     0.7665
+    ]
+   },
+   "run": "scripts/run_tables.py",
+   "scratch": [],
+   "seed": 16,
+   "step": "tables_photo"
+  },
+  {
+   "args": [
+    "cc"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/model.py": "8b9b0b71d041a7b63590bfcaf144adca252d1322cc152a1b401257727eaa1f9c",
+    "chieft/paper/chieft/photo.py": "8841f9460fdbb13b74806e4c85b96235f9693fa041ed4c86f93aef737d17b361",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "chieft/paper/chieft/vecmeson.py": "f49492da968e2709955316677906daa1670b91d4e16127a4309a4bef57ba6d65",
+    "chieft/paper/chieft/weak.py": "a0b7739bf5dc94bbce6e815d9a79d14e12c24416e092ea548c61f05c6c684226",
+    "chieft/paper/free_nucleon/tables.py": "0799382aff4ac9afeffc2c3945f320de6c47a35da55fe96e5ea2faf1a889c7df",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/run_tables.py": "597bca843a2ad1dddaf0146fc7952eb75dd44d6731d846e8fd5d1a76628d72ea"
+   },
+   "command": [
+    "python3",
+    "scripts/run_tables.py",
+    "cc"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/tables_cc/running_width_cc.csv"
+   ],
+   "parameters": {
+    "LambdaFF": 1.121,
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "W_cut_free_GeV": 1.4,
+    "bw_GamNGam": 0.00066,
+    "bw_GamNPi": 0.117,
+    "bw_MDelta": 1.232,
+    "vecmeson_inv_alpha": 137.035999,
+    "vm_omega_GFKm": [
+     0.2804,
+     21.11,
+     -0.17,
+     0.78257
+    ],
+    "vm_rho0_GFKm": [
+     0.1161,
+     2.6,
+     6.3,
+     0.7685
+    ],
+    "vm_rhoc_GKm": [
+     0.0906,
+     6.3,
+     0.7665
+    ]
+   },
+   "run": "scripts/run_tables.py",
+   "scratch": [],
+   "seed": 17,
+   "step": "tables_cc"
+  },
+  {
+   "args": [
+    "nc"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/model.py": "8b9b0b71d041a7b63590bfcaf144adca252d1322cc152a1b401257727eaa1f9c",
+    "chieft/paper/chieft/photo.py": "8841f9460fdbb13b74806e4c85b96235f9693fa041ed4c86f93aef737d17b361",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "chieft/paper/chieft/vecmeson.py": "f49492da968e2709955316677906daa1670b91d4e16127a4309a4bef57ba6d65",
+    "chieft/paper/chieft/weak.py": "a0b7739bf5dc94bbce6e815d9a79d14e12c24416e092ea548c61f05c6c684226",
+    "chieft/paper/free_nucleon/tables.py": "0799382aff4ac9afeffc2c3945f320de6c47a35da55fe96e5ea2faf1a889c7df",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/run_tables.py": "597bca843a2ad1dddaf0146fc7952eb75dd44d6731d846e8fd5d1a76628d72ea"
+   },
+   "command": [
+    "python3",
+    "scripts/run_tables.py",
+    "nc"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/tables_nc/running_width_nc.csv"
+   ],
+   "parameters": {
+    "LambdaFF": 1.121,
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "W_cut_free_GeV": 1.4,
+    "bw_GamNGam": 0.00066,
+    "bw_GamNPi": 0.117,
+    "bw_MDelta": 1.232,
+    "vecmeson_inv_alpha": 137.035999,
+    "vm_omega_GFKm": [
+     0.2804,
+     21.11,
+     -0.17,
+     0.78257
+    ],
+    "vm_rho0_GFKm": [
+     0.1161,
+     2.6,
+     6.3,
+     0.7685
+    ],
+    "vm_rhoc_GKm": [
+     0.0906,
+     6.3,
+     0.7665
+    ]
+   },
+   "run": "scripts/run_tables.py",
+   "scratch": [],
+   "seed": 18,
+   "step": "tables_nc"
+  },
+  {
+   "args": [
+    "electron"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/model.py": "8b9b0b71d041a7b63590bfcaf144adca252d1322cc152a1b401257727eaa1f9c",
+    "chieft/paper/chieft/photo.py": "8841f9460fdbb13b74806e4c85b96235f9693fa041ed4c86f93aef737d17b361",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "chieft/paper/chieft/vecmeson.py": "f49492da968e2709955316677906daa1670b91d4e16127a4309a4bef57ba6d65",
+    "chieft/paper/chieft/weak.py": "a0b7739bf5dc94bbce6e815d9a79d14e12c24416e092ea548c61f05c6c684226",
+    "chieft/paper/free_nucleon/tables.py": "0799382aff4ac9afeffc2c3945f320de6c47a35da55fe96e5ea2faf1a889c7df",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/run_tables.py": "597bca843a2ad1dddaf0146fc7952eb75dd44d6731d846e8fd5d1a76628d72ea"
+   },
+   "command": [
+    "python3",
+    "scripts/run_tables.py",
+    "electron"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py"
+   ],
+   "kind": "calculate",
+   "network": "none",
+   "outputs": [
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "parameters": {
+    "LambdaFF": 1.121,
+    "MMU": 0.10566,
+    "MNucleon": 0.938272,
+    "MPi0": 0.1349768,
+    "W_cut_free_GeV": 1.4,
+    "bw_GamNGam": 0.00066,
+    "bw_GamNPi": 0.117,
+    "bw_MDelta": 1.232,
+    "vecmeson_inv_alpha": 137.035999,
+    "vm_omega_GFKm": [
+     0.2804,
+     21.11,
+     -0.17,
+     0.78257
+    ],
+    "vm_rho0_GFKm": [
+     0.1161,
+     2.6,
+     6.3,
+     0.7685
+    ],
+    "vm_rhoc_GKm": [
+     0.0906,
+     6.3,
+     0.7665
+    ]
+   },
+   "run": "scripts/run_tables.py",
+   "scratch": [],
+   "seed": 19,
+   "step": "tables_electron"
+  },
+  {
+   "args": [],
+   "code": {
+    "scripts/check_semianalytic_vs_sherpa.py": "0c471212139f10fe796e456b52c12cc482862e00f8fe47b847fec6935cd57741",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_semianalytic_vs_sherpa.py"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "For each of the four photoproduction channels, at every Sherpa point inside the table's energy range with sigma >= 0.01 of the channel maximum, the semi-analytic `base` curve (linearly interpolated) agrees with Sherpa within relative 0.01 (App. E: \"reproduces the Sherpa scan to within one percent\").",
+   "inputs": [
+    "results/steps/sherpa_photo/sherpa_photo.csv",
+    "results/steps/tables_photo/photo_curves.csv"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/semianalytic_vs_sherpa/check.json"
+   ],
+   "parameters": {
+    "check_sigma_floor_frac": 0.01,
+    "tol_semianalytic_vs_sherpa_rel": 0.01
+   },
+   "run": "scripts/check_semianalytic_vs_sherpa.py",
+   "scratch": [],
+   "seed": 20,
+   "step": "semianalytic_vs_sherpa"
+  },
+  {
+   "args": [],
+   "code": {
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/free_nucleon_numbers.py": "d3fe9f6d027092922b57aa9cc66eb0757f56d8fff98c7248762ed9b73c6009d7"
+   },
+   "command": [
+    "python3",
+    "scripts/free_nucleon_numbers.py"
+   ],
+   "declared_inputs": {
+    "chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv": "74bab0a4f9e24cdcd033cb377c26c32d9f50587c1c89aea5caba77d2e49df424",
+    "chieft/paper/free_nucleon/data/gn_npi0_integrated.csv": "75bc680a7aa2cd19092e5f7a5d195d3448e8de9d295f4860f9a6e4496facf48f",
+    "chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv": "1806f7d25ac8c8e0efd294cf1f60168d49212710c39dfd5a75d1a83d96be2ad3",
+    "chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv": "61da32743e129c9504981ffa75fdd17715f0788d07ed81de5553013d487ac672",
+    "chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv": "9b5c974669b30d946e74fa3252341aecbfacb9822a0b37d5b92df98da13289fb"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/sherpa_photo/sherpa_photo.csv",
+    "results/steps/sherpa_cc/sherpa_cc.csv",
+    "results/steps/tables_photo/photo_curves.csv",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv",
+    "chieft/paper/free_nucleon/data/gn_npi0_integrated.csv",
+    "chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv",
+    "chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv",
+    "chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv"
+   ],
+   "kind": "compare",
+   "network": "none",
+   "outputs": [
+    "results/steps/free_nucleon_numbers/numbers.json"
+   ],
+   "parameters": {
+    "W_cut_free_GeV": 1.4,
+    "numbers_lineshape_tail_egamma_GeV": 0.4,
+    "numbers_photo_data_bin_GeV": 0.01,
+    "numbers_photo_range_GeV": [
+     0.14,
+     0.6
+    ],
+    "numbers_tail_egamma_GeV": 0.5,
+    "numbers_unitarity_egamma_GeV": 0.31
+   },
+   "run": "scripts/free_nucleon_numbers.py",
+   "scratch": [],
+   "seed": 21,
+   "step": "free_nucleon_numbers"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/style.py": "b93010af2c16f18051b2b6cf8d089c5baa162349fa603d6c8c4c93dca6d64ff6",
+    "chieft/paper/free_nucleon/figures.py": "e0cd4a0c3fa9f134b8ca611e196c9a96064d461dcafee79a8ce74ec9a5c60c62",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/plot_free_nucleon.py": "898e63436947aa7a9f9a4da68ff28b35ca8938ccd8085dcaa0d4c470341f9942"
+   },
+   "command": [
+    "python3",
+    "scripts/plot_free_nucleon.py"
+   ],
+   "declared_inputs": {
+    "chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv": "74bab0a4f9e24cdcd033cb377c26c32d9f50587c1c89aea5caba77d2e49df424",
+    "chieft/paper/free_nucleon/data/gn_npi0_integrated.csv": "75bc680a7aa2cd19092e5f7a5d195d3448e8de9d295f4860f9a6e4496facf48f",
+    "chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv": "1806f7d25ac8c8e0efd294cf1f60168d49212710c39dfd5a75d1a83d96be2ad3",
+    "chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv": "61da32743e129c9504981ffa75fdd17715f0788d07ed81de5553013d487ac672",
+    "chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv": "9b5c974669b30d946e74fa3252341aecbfacb9822a0b37d5b92df98da13289fb"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/sherpa_photo/sherpa_photo.csv",
+    "results/steps/sherpa_cc/sherpa_cc.csv",
+    "results/steps/tables_photo/photo_curves.csv",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv",
+    "chieft/paper/free_nucleon/data/gn_npi0_integrated.csv",
+    "chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv",
+    "chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv",
+    "chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv"
+   ],
+   "kind": "plot",
+   "network": "none",
+   "outputs": [
+    "results/steps/figures_free_nucleon/fig1_photoprod_channels.pdf",
+    "results/steps/figures_free_nucleon/fig2_photoprod_pi0p.pdf",
+    "results/steps/figures_free_nucleon/fig3_cc1pi_channels.pdf",
+    "results/steps/figures_free_nucleon/figA3_lineshape.pdf",
+    "results/steps/figures_free_nucleon/figA4_photoprod_channels_appendix.pdf",
+    "results/steps/figures_free_nucleon/figA5_cc1pi_appendix.pdf",
+    "results/steps/figures_free_nucleon/unreported_photoprod_piNDelta_ff.pdf"
+   ],
+   "parameters": {},
+   "run": "scripts/plot_free_nucleon.py",
+   "scratch": [],
+   "seed": 22,
+   "step": "figures_free_nucleon"
+  },
+  {
+   "args": [],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/formfactors.py": "cf92e7affda3a136d6979b6ca568e117d9336b087aab4262b5fa67300d886c88",
+    "chieft/paper/chieft/ufo.py": "03cc2d3e49046c934f1e9dffb08b564851c0ba8927d438f6adcc481ce598caf6",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/plot_form_factors.py": "12cda815bec5f5749734192f75e8e32763573a6f9f54d35d9709fdb3b36835ae"
+   },
+   "command": [
+    "python3",
+    "scripts/plot_form_factors.py"
+   ],
+   "declared_inputs": {
+    "chieft/ChiEFT_UFO/CT_couplings.py": "c979f0632638c9f34649b0f5820efc9ae9cdb58945b3a3f594e2a9f420b18d9c",
+    "chieft/ChiEFT_UFO/__init__.py": "ae63600ed0f239b62bbd4a9274389a8081e7acc00ee546c28912fef3a41057d6",
+    "chieft/ChiEFT_UFO/coupling_orders.py": "caf9ea79aae6e182ad72ad05e2e67f176cd7529d7cc5a64d64cd8b9cc646ac04",
+    "chieft/ChiEFT_UFO/couplings.py": "428539d9f18af6b6adcfb79260f12ff2a6034fb98b435d791a413d2606aff799",
+    "chieft/ChiEFT_UFO/form_factors.py": "d98944e6865018ef31c896557f4b3f7ac96d9fdf44aea7ca54be7c1017d9d612",
+    "chieft/ChiEFT_UFO/function_library.py": "452d04083b1c8ef063fb5f837f21c7546a5602bef0017eb6b9cbe129fa7de354",
+    "chieft/ChiEFT_UFO/lorentz.py": "b8a262f7aecb7a2a90c6189ddb15d54a6a984a3713573c36ce69bc9e84eb3da9",
+    "chieft/ChiEFT_UFO/object_library.py": "7cd94261332ebe0ebad6c3b1cb9247f00e87f0138ce907ea40e13e96ae93a7a0",
+    "chieft/ChiEFT_UFO/parameters.py": "a4deeb9664833ae1e9e9dd93c7da5b1bfe8410875dd07d8ffd39464ea238bbb1",
+    "chieft/ChiEFT_UFO/particles.py": "018994f7e3c1bbc63a64ca9187f56556f5d5f0e2e353a2d30b8d86d4c6c9ea57",
+    "chieft/ChiEFT_UFO/propagators.py": "b202213314cbd268596e98df16bffc666351e5ef58e3247175103625be5bc63f",
+    "chieft/ChiEFT_UFO/vertices.py": "daf4c52778e77436c201af065157f0d4153fbbf71548222e6fb430a02261810d",
+    "chieft/ChiEFT_UFO/write_param_card.py": "4c3d417863ec739d3962c70715b11d5e23aa37a53fcc0e7e3fe25fe95a6eded2",
+    "data/pion_ff_DESY_reanalysis.txt": "66c7aa8d9397974246073e8d5cbe3f31ba391f90d1c0dac7a9602a29b4464c4a",
+    "data/pion_ff_JLab.txt": "6aa75ccb94cd61b77b042938629bcd8ea0e79a9b06f7233ab0ee7f832918cba5",
+    "data/pion_ff_NA7.txt": "a18952d7cf14a6d77537c1ec3053957c07642519548241e5627c2a50f608b7c8"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/ChiEFT_UFO/CT_couplings.py",
+    "chieft/ChiEFT_UFO/__init__.py",
+    "chieft/ChiEFT_UFO/coupling_orders.py",
+    "chieft/ChiEFT_UFO/couplings.py",
+    "chieft/ChiEFT_UFO/form_factors.py",
+    "chieft/ChiEFT_UFO/function_library.py",
+    "chieft/ChiEFT_UFO/lorentz.py",
+    "chieft/ChiEFT_UFO/object_library.py",
+    "chieft/ChiEFT_UFO/parameters.py",
+    "chieft/ChiEFT_UFO/particles.py",
+    "chieft/ChiEFT_UFO/propagators.py",
+    "chieft/ChiEFT_UFO/vertices.py",
+    "chieft/ChiEFT_UFO/write_param_card.py",
+    "data/pion_ff_NA7.txt",
+    "data/pion_ff_JLab.txt",
+    "data/pion_ff_DESY_reanalysis.txt"
+   ],
+   "kind": "plot",
+   "network": "none",
+   "outputs": [
+    "results/steps/figures_form_factors/form_factor_curves.json",
+    "results/steps/figures_form_factors/figA1_em_form_factors.pdf",
+    "results/steps/figures_form_factors/figA2_F1V_vs_rho.pdf"
+   ],
+   "parameters": {
+    "figA_Q2_max_GeV2": 2.0
+   },
+   "run": "scripts/plot_form_factors.py",
+   "scratch": [],
+   "seed": 23,
+   "step": "figures_form_factors"
+  },
+  {
+   "args": [
+    "MINERvA"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "MINERvA"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/MINERvA.yml": "900d57a0219b96dee22729cb5f56b29c2536c4794b6005fdb1af4edd0fe752b1",
+    "chieft/paper/nuclear/flux/MINERvA_cc1pi0_flux.dat": "8d143faead93286aad84785da5e3599d07b7a3a28ffb15df70b4ec07b777f20d"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/MINERvA.yml",
+    "chieft/paper/nuclear/FormFactors.yml",
+    "chieft/paper/nuclear/flux/MINERvA_cc1pi0_flux.dat"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_minerva/card.yml",
+    "results/steps/generate_minerva/work/events/MINERvA.hepmc.gz",
+    "results/steps/generate_minerva/work/runs/MINERvA/run.yml",
+    "results/steps/generate_minerva/work/runs/MINERvA/achilles.log"
+   ],
+   "parameters": {
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_minerva/work/events/MINERvA.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_minerva"
+  },
+  {
+   "args": [
+    "MINERvA",
+    "generate_minerva"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "MINERvA",
+    "generate_minerva"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_minerva/work/events/MINERvA.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 25,
+   "step": "nuisance_minerva"
+  },
+  {
+   "args": [
+    "MicroBooNE_CC"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "MicroBooNE_CC"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/MicroBooNE_CC.yml": "8019b21fb3930b0f14785d165be8241a45ef77a5995f51d7b317cf1e7e6b7f93",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat": "5d1a23cc3a769f94ed2984b1ac77b89a69c224f634362dd0fab9830f3f2fdc37"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/MicroBooNE_CC.yml",
+    "chieft/paper/nuclear/FormFactors.yml",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_microboone_cc/card.yml",
+    "results/steps/generate_microboone_cc/work/events/MicroBooNE_CC.hepmc.gz",
+    "results/steps/generate_microboone_cc/work/runs/MicroBooNE_CC/run.yml",
+    "results/steps/generate_microboone_cc/work/runs/MicroBooNE_CC/achilles.log"
+   ],
+   "parameters": {
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_microboone_cc/work/events/MicroBooNE_CC.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_microboone_cc"
+  },
+  {
+   "args": [
+    "MicroBooNE_CC",
+    "generate_microboone_cc"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "MicroBooNE_CC",
+    "generate_microboone_cc"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_microboone_cc/work/events/MicroBooNE_CC.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 27,
+   "step": "nuisance_microboone_cc"
+  },
+  {
+   "args": [
+    "T2K"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "T2K"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/T2K.yml": "baff5608e57fdcbb1cad1b7e08961ac45c197417ff542b714b56b74348792f44",
+    "chieft/paper/nuclear/flux/T2K_nu.dat": "ae0fe5a1d669222c8d6e7c09ea94ba70402563b8f6432b54cee35d46d36d0fc4"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/T2K.yml",
+    "chieft/paper/nuclear/FormFactors.yml",
+    "chieft/paper/nuclear/flux/T2K_nu.dat"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_t2k/card.yml",
+    "results/steps/generate_t2k/work/events/T2K.hepmc.gz",
+    "results/steps/generate_t2k/work/runs/T2K/run.yml",
+    "results/steps/generate_t2k/work/runs/T2K/achilles.log"
+   ],
+   "parameters": {
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_t2k/work/events/T2K.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_t2k"
+  },
+  {
+   "args": [
+    "T2K",
+    "generate_t2k"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "T2K",
+    "generate_t2k"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_t2k/work/events/T2K.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 29,
+   "step": "nuisance_t2k"
+  },
+  {
+   "args": [
+    "MiniBooNE"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "MiniBooNE"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/MiniBooNE.yml": "532f69855a2c9820388092b82e5e70f2d0b528d60762d58f738114d0bc05eff1",
+    "chieft/paper/nuclear/flux/miniboone_nu.dat": "71262e9a7807d63767a7f8f518974406fa0f1e23f1bc990b07efd8d6bb3a7d07"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/MiniBooNE.yml",
+    "chieft/paper/nuclear/FormFactors.yml",
+    "chieft/paper/nuclear/flux/miniboone_nu.dat"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_miniboone/card.yml",
+    "results/steps/generate_miniboone/work/events/MiniBooNE.hepmc.gz",
+    "results/steps/generate_miniboone/work/runs/MiniBooNE/run.yml",
+    "results/steps/generate_miniboone/work/runs/MiniBooNE/achilles.log"
+   ],
+   "parameters": {
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_miniboone/work/events/MiniBooNE.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_miniboone"
+  },
+  {
+   "args": [
+    "MiniBooNE",
+    "generate_miniboone"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "MiniBooNE",
+    "generate_miniboone"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_miniboone/work/events/MiniBooNE.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 31,
+   "step": "nuisance_miniboone"
+  },
+  {
+   "args": [
+    "MicroBooNE_NCpi0"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "MicroBooNE_NCpi0"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/MicroBooNE_NCpi0.yml": "6d9ccc37e1d2bc13514051890123bb94e6f0a0313d2a48ec0d1ba5d2568f7553",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_nue.dat": "92b0c5ac887899e6867a10c060157311cdcb2af7adab52e68288accfc9402158",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_nuebar.dat": "e27062aa1f15e8b3d44214fe7ef8334a9a98342526badcc5d4b24468547c0666",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat": "5d1a23cc3a769f94ed2984b1ac77b89a69c224f634362dd0fab9830f3f2fdc37",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_numubar.dat": "e9fe639b82588796faf7100890826943f9d276522d362df013cc87db849f2fd5"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/MicroBooNE_NCpi0.yml",
+    "chieft/paper/nuclear/FormFactors.yml",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_nue.dat",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_nuebar.dat",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat",
+    "chieft/paper/nuclear/flux/microboone_NCpi0_numubar.dat"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_microboone_ncpi0/card.yml",
+    "results/steps/generate_microboone_ncpi0/work/events/MicroBooNE_NCpi0.hepmc.gz",
+    "results/steps/generate_microboone_ncpi0/work/runs/MicroBooNE_NCpi0/run.yml",
+    "results/steps/generate_microboone_ncpi0/work/runs/MicroBooNE_NCpi0/achilles.log"
+   ],
+   "parameters": {
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_microboone_ncpi0/work/events/MicroBooNE_NCpi0.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_microboone_ncpi0"
+  },
+  {
+   "args": [
+    "MicroBooNE_NCpi0",
+    "generate_microboone_ncpi0"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "MicroBooNE_NCpi0",
+    "generate_microboone_ncpi0"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu_Ac.csv": "97f18ff1cb358f2f5f053e9706d4713f95c823c5ae941897ed99f220ba0868fb",
+    "chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpPpi0_nu_Ac.csv": "0036d8c7183c93ca8b7f54fd0efb30110c55f03be6c440339926d6108ef747ba"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_microboone_ncpi0/work/events/MicroBooNE_NCpi0.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv",
+    "chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpPpi0_nu_Ac.csv",
+    "chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu_Ac.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 33,
+   "step": "nuisance_microboone_ncpi0"
+  },
+  {
+   "args": [
+    "e12C_560"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "e12C_560"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/e12C_560.yml": "8363b3ae170d40dcff499caa35c5fa52fad45cda50b78745879fd52ad161f150"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/e12C_560.yml",
+    "chieft/paper/nuclear/FormFactors.yml"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_e12c_560/card.yml",
+    "results/steps/generate_e12c_560/work/events/e12C_560.hepmc.gz",
+    "results/steps/generate_e12c_560/work/runs/e12C_560/run.yml",
+    "results/steps/generate_e12c_560/work/runs/e12C_560/achilles.log"
+   ],
+   "parameters": {
+    "beam_energy_e12C_560_MeV": 560,
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_e12c_560/work/events/e12C_560.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_e12c_560"
+  },
+  {
+   "args": [
+    "e12C_560",
+    "generate_e12c_560"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "e12C_560",
+    "generate_e12c_560"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_e12c_560/work/events/e12C_560.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 35,
+   "step": "nuisance_e12c_560"
+  },
+  {
+   "args": [
+    "e12C_961"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "e12C_961"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/e12C_961.yml": "37944528f6eed2aa164e29d3c310eb7da8eb877bd98b2805874dddae2a69dc0a"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/e12C_961.yml",
+    "chieft/paper/nuclear/FormFactors.yml"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_e12c_961/card.yml",
+    "results/steps/generate_e12c_961/work/events/e12C_961.hepmc.gz",
+    "results/steps/generate_e12c_961/work/runs/e12C_961/run.yml",
+    "results/steps/generate_e12c_961/work/runs/e12C_961/achilles.log"
+   ],
+   "parameters": {
+    "beam_energy_e12C_961_MeV": 961,
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_e12c_961/work/events/e12C_961.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_e12c_961"
+  },
+  {
+   "args": [
+    "e12C_961",
+    "generate_e12c_961"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "e12C_961",
+    "generate_e12c_961"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_e12c_961/work/events/e12C_961.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 37,
+   "step": "nuisance_e12c_961"
+  },
+  {
+   "args": [
+    "e12C_1299"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "e12C_1299"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/e12C_1299.yml": "f8163270d3630d59f0337c01a0d4dbe47f7dc359707dacd47222d4b9f8862139"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/e12C_1299.yml",
+    "chieft/paper/nuclear/FormFactors.yml"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_e12c_1299/card.yml",
+    "results/steps/generate_e12c_1299/work/events/e12C_1299.hepmc.gz",
+    "results/steps/generate_e12c_1299/work/runs/e12C_1299/run.yml",
+    "results/steps/generate_e12c_1299/work/runs/e12C_1299/achilles.log"
+   ],
+   "parameters": {
+    "beam_energy_e12C_1299_MeV": 1299,
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_e12c_1299/work/events/e12C_1299.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_e12c_1299"
+  },
+  {
+   "args": [
+    "e12C_1299",
+    "generate_e12c_1299"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "e12C_1299",
+    "generate_e12c_1299"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_e12c_1299/work/events/e12C_1299.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 39,
+   "step": "nuisance_e12c_1299"
+  },
+  {
+   "args": [
+    "e16O_880"
+   ],
+   "code": {
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/generate_achilles.py": "3f6ea5e176f9b09348db5823fdebefdcb1c400aa5ccbef92ace152596b93bb13"
+   },
+   "command": [
+    "python3",
+    "scripts/generate_achilles.py",
+    "e16O_880"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/FormFactors.yml": "9a99c211032d5b567693dcc5e17a396027414bf0015918be076febb9547bb306",
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687",
+    "chieft/paper/nuclear/cards/e16O_880.yml": "8f6f1aa447e54668049430be21a7ee91ac19feb085300265ff0b01e79f2a70fb"
+   },
+   "deterministic": true,
+   "environment": "chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "achilles",
+   "expect": null,
+   "inputs": [
+    "results/steps/param_card/param_card.dat",
+    "chieft/paper/nuclear/analyses.yml",
+    "chieft/paper/nuclear/cards/e16O_880.yml",
+    "chieft/paper/nuclear/FormFactors.yml"
+   ],
+   "kind": "generate",
+   "network": "none",
+   "outputs": [
+    "results/steps/generate_e16o_880/card.yml",
+    "results/steps/generate_e16o_880/work/events/e16O_880.hepmc.gz",
+    "results/steps/generate_e16o_880/work/runs/e16O_880/run.yml",
+    "results/steps/generate_e16o_880/work/runs/e16O_880/achilles.log"
+   ],
+   "parameters": {
+    "beam_energy_e16O_880_MeV": 880,
+    "n_events_per_experiment": 500000,
+    "rx_cascade_probability": "Cylinder"
+   },
+   "run": "scripts/generate_achilles.py",
+   "scratch": [
+    "results/steps/generate_e16o_880/work/events/e16O_880.hepmc.gz"
+   ],
+   "seed": 42,
+   "step": "generate_e16o_880"
+  },
+  {
+   "args": [
+    "e16O_880",
+    "generate_e16o_880"
+   ],
+   "code": {
+    "chieft/paper/nuclear/nuisance.py": "d82ac4f51c3927c47016fb11d0ca849d915da1b97ddc329450777d4db2875ad0",
+    "chieft/paper/nuclear/run_nuclear.py": "7453d7e940a68097eaadc519d4ee15f22d217f7204b28b9a2cc49cd8a014f004",
+    "chieft/paper/nuclear/running_width.py": "763e053a5fa4a4ba5fb9bad3f490dbc5c647e7f59aa6ab1017ea48888a75e9f5",
+    "scripts/analyze_nuisance.py": "a42e428aee39847115945036fdd756cefe83ba5334bd6e3910c998b3e7616beb",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/analyze_nuisance.py",
+    "e16O_880",
+    "generate_e16o_880"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "nuisance",
+   "expect": null,
+   "inputs": [
+    "results/steps/generate_e16o_880/work/events/e16O_880.hepmc.gz",
+    "chieft/paper/nuclear/analyses.yml",
+    "results/steps/tables_cc/running_width_cc.csv",
+    "results/steps/tables_nc/running_width_nc.csv",
+    "results/steps/tables_electron/running_width_electron.csv"
+   ],
+   "kind": "select",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json"
+   ],
+   "parameters": {
+    "miniboone_q2_data_scale": 1000000.0,
+    "nucleons_per_CH": 13,
+    "uboone_ncpi0_divisor": 40
+   },
+   "run": "scripts/analyze_nuisance.py",
+   "scratch": [],
+   "seed": 41,
+   "step": "nuisance_e16o_880"
+  },
+  {
+   "args": [
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "code": {
+    "scripts/check_mc_stat.py": "c8e69dba1bfed2278e7254361bca1c98a6e2f0b00609cf109b490bd8257b5837",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4"
+   },
+   "command": [
+    "python3",
+    "scripts/check_mc_stat.py",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": "In every bin of every distribution shown in Figs. 4-7 and A6, the statistical uncertainty of the nominal prediction is smaller than the data uncertainty (square root of the covariance diagonal).",
+   "inputs": [
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "kind": "check",
+   "network": "none",
+   "outputs": [
+    "results/steps/mc_stat_vs_data/check.json"
+   ],
+   "parameters": {},
+   "run": "scripts/check_mc_stat.py",
+   "scratch": [],
+   "seed": 42,
+   "step": "mc_stat_vs_data"
+  },
+  {
+   "args": [
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "code": {
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/nuclear_numbers.py": "9ddd6dbd73aa9627d82e892af6b8a64b366971221938b946e5719acc0ffa7177"
+   },
+   "command": [
+    "python3",
+    "scripts/nuclear_numbers.py",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "kind": "compare",
+   "network": "none",
+   "outputs": [
+    "results/steps/nuclear_numbers/nuclear_numbers.json"
+   ],
+   "parameters": {
+    "nuclear_ranges": [
+     "MINERvA_CC1pi0_XSec_1DWexp_nu|1.4|1.8|above_W_1p4",
+     "MINERvA_CC1pi0_XSec_1DWexp_nu|1.1|1.4|delta_peak_AGENT_RANGE",
+     "MINERvA_CC1pi0_XSec_1DQ2_nu|0|2|paper_range",
+     "T2K_CC1pip_CH_XSec_1DQ2_nu|0|2|paper_range",
+     "MicroBooNE_NCpi0_XSec_XpPpi0_nu|0.36|0.51|remaining_excess",
+     "MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu|-1|0|backward_AGENT_RANGE",
+     "MiniBooNE_CC1pip_XSec_1DQ2_nu|0|1.5|paper_range"
+    ]
+   },
+   "run": "scripts/nuclear_numbers.py",
+   "scratch": [],
+   "seed": 43,
+   "step": "nuclear_numbers"
+  },
+  {
+   "args": [
+    "paper",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/style.py": "b93010af2c16f18051b2b6cf8d089c5baa162349fa603d6c8c4c93dca6d64ff6",
+    "chieft/paper/nuclear/figures.py": "bdce4f990bf421a27f1465e2d43882104295bd95630610ffdb8c02a5a6a109ec",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/plot_nuclear.py": "b34cf4a986781f070ca4f627b8ff1fb12a78a523d964ea0f80bebea510e2e9f8"
+   },
+   "command": [
+    "python3",
+    "scripts/plot_nuclear.py",
+    "paper",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "declared_inputs": {},
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json"
+   ],
+   "kind": "plot",
+   "network": "none",
+   "outputs": [
+    "results/steps/figures_nuclear/fig4_minerva_cc1pi0.pdf",
+    "results/steps/figures_nuclear/fig5_t2k_cc1pip.pdf",
+    "results/steps/figures_nuclear/fig6_microboone_ncpi0.pdf",
+    "results/steps/figures_nuclear/fig7_electron_carbon.pdf",
+    "results/steps/figures_nuclear/figA6_miniboone_minerva.pdf"
+   ],
+   "parameters": {},
+   "run": "scripts/plot_nuclear.py",
+   "scratch": [],
+   "seed": 44,
+   "step": "figures_nuclear"
+  },
+  {
+   "args": [
+    "all",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json"
+   ],
+   "code": {
+    "chieft/paper/chieft/__init__.py": "a50599c6aa5b3c9f98bc9408eebb321f0db31315a87f3ba6ad617913baa39a87",
+    "chieft/paper/chieft/style.py": "b93010af2c16f18051b2b6cf8d089c5baa162349fa603d6c8c4c93dca6d64ff6",
+    "chieft/paper/nuclear/all_samples.py": "f081a56b3cb54a075b1284034a22e8205b6b0b1f01d699c38cd34e8da9cbbce2",
+    "scripts/common.py": "4b12e3a9de38cb2cb17d6b0b463ad1897e294ba1ec01cdaaffcf24c9730b7ac4",
+    "scripts/plot_nuclear.py": "b34cf4a986781f070ca4f627b8ff1fb12a78a523d964ea0f80bebea510e2e9f8"
+   },
+   "command": [
+    "python3",
+    "scripts/plot_nuclear.py",
+    "all",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json"
+   ],
+   "declared_inputs": {
+    "chieft/paper/nuclear/analyses.yml": "fb185264d2e15ac297c3758eba741dadf578344182ee9101c371db68c999d687"
+   },
+   "deterministic": true,
+   "environment": "chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "environment_name": "py",
+   "expect": null,
+   "inputs": [
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json",
+    "results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json",
+    "results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json",
+    "results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json",
+    "results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json",
+    "results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json",
+    "results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json",
+    "results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json",
+    "chieft/paper/nuclear/analyses.yml"
+   ],
+   "kind": "plot",
+   "network": "none",
+   "outputs": [
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DWexp_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DTpi_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DQ2_nu.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pip_XSec_1DTpi_nu_2017.pdf",
+    "results/steps/figures_all_samples/MINERvA_CC1pip_XSec_1DQ2_nu_2017.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1DPp_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC0pinp_STV_XSec_1Ddat_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC0pinp_STV_XSec_1Ddphit_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC0pinp_STV_XSec_1Ddpt_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC1pipNp_CH_XSec_1DdaT_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC1pipNp_CH_XSec_1DpN_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC1pip_CH_XSec_1Dppi_nu.pdf",
+    "results/steps/figures_all_samples/T2K_CC1pip_CH_XSec_1DQ2_nu.pdf",
+    "results/steps/figures_all_samples/MiniBooNE_CC1pip_XSec_1DTpi_nu.pdf",
+    "results/steps/figures_all_samples/MiniBooNE_CC1pip_XSec_1DQ2_nu.pdf",
+    "results/steps/figures_all_samples/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_NCpi0_XSec_XpPpi0_nu.pdf",
+    "results/steps/figures_all_samples/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.pdf",
+    "results/steps/figures_all_samples/ElectronData_6_12_0.560_36.000_Barreau_1983ht.pdf",
+    "results/steps/figures_all_samples/ElectronData_6_12_0.560_60.000_Barreau_1983ht.pdf",
+    "results/steps/figures_all_samples/ElectronData_6_12_0.961_37.500_Sealock_1989nx.pdf",
+    "results/steps/figures_all_samples/ElectronData_6_12_1.299_37.500_Sealock_1989nx.pdf",
+    "results/steps/figures_all_samples/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.pdf"
+   ],
+   "parameters": {},
+   "run": "scripts/plot_nuclear.py",
+   "scratch": [],
+   "seed": 45,
+   "step": "figures_all_samples"
+  }
+ ],
+ "study": "chieft_2610_40866"
+}

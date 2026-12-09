@@ -1,0 +1,9 @@
+! Pythia 8: e+e- -> Z -> hadrons at the Z pole, Monash defaults.
+Beams:idA = 11
+Beams:idB = -11
+Beams:eCM = 91.2
+PDF:lepton = off
+WeakSingleBoson:ffbar2gmZ = on
+23:onMode = off
+23:onIfAny = 1 2 3 4 5
+Next:numberCount = 0

@@ -1,0 +1,384 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "HEP Verifiable Record manifest (record.json), version 0.2",
+ "type": "object",
+ "required": [
+  "hvr",
+  "title",
+  "creators",
+  "intent",
+  "artifacts",
+  "steps",
+  "environments",
+  "pins",
+  "attempts",
+  "claims",
+  "level",
+  "purpose",
+  "checks",
+  "changes_after_results"
+ ],
+ "properties": {
+  "hvr": {
+   "enum": [
+    "0.1",
+    "0.2"
+   ]
+  },
+  "title": {
+   "type": "string"
+  },
+  "creators": {
+   "type": "array"
+  },
+  "intent": {
+   "type": "object",
+   "required": [
+    "question",
+    "spec",
+    "approved_by"
+   ],
+   "properties": {
+    "question": {
+     "type": "string"
+    },
+    "spec": {
+     "type": "string"
+    },
+    "spec_sha256": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "approved_by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   }
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "path",
+     "sha256",
+     "origin"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "origin": {
+      "enum": [
+       "agent",
+       "human",
+       "external",
+       "restricted",
+       "tool",
+       "derived"
+      ]
+     },
+     "step": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "retained": {
+      "type": "boolean"
+     }
+    },
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "origin": {
+         "const": "derived"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "step"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "origin": {
+         "const": "external"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "source"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "environment",
+     "command",
+     "code",
+     "inputs",
+     "outputs",
+     "deterministic",
+     "network",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "generate",
+       "shower",
+       "simulate",
+       "reconstruct",
+       "select",
+       "calculate",
+       "compare",
+       "fit",
+       "unfold",
+       "derive",
+       "plot",
+       "check",
+       "other"
+      ]
+     },
+     "environment": {
+      "type": "string"
+     },
+     "command": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "code": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "inputs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "outputs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "parameters": {
+      "type": "object"
+     },
+     "deterministic": {
+      "type": "boolean"
+     },
+     "network": {
+      "enum": [
+       "none",
+       "host"
+      ]
+     },
+     "status": {
+      "enum": [
+       "success"
+      ]
+     }
+    }
+   }
+  },
+  "environments": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "image"
+    ],
+    "properties": {
+     "image": {
+      "type": "string"
+     },
+     "sources": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  "pins": {
+   "type": "object"
+  },
+  "attempts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "time",
+     "event",
+     "spec_sha256"
+    ],
+    "properties": {
+     "event": {
+      "enum": [
+       "render",
+       "run"
+      ]
+     },
+     "status": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "result_sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "result": {
+   "type": "object",
+   "required": [
+    "artifact",
+    "sha256"
+   ]
+  },
+  "claims": {
+   "type": "object",
+   "required": [
+    "values",
+    "figures",
+    "other_numbers"
+   ],
+   "properties": {
+    "manuscripts": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "printed",
+       "artifact",
+       "pointer"
+      ]
+     }
+    },
+    "figures": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "artifact"
+      ]
+     }
+    },
+    "statements": {
+     "type": "array"
+    },
+    "other_numbers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "why"
+      ]
+     }
+    }
+   }
+  },
+  "level": {
+   "enum": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "derived_from": {
+   "type": "array"
+  },
+  "attestations": {
+   "type": "array"
+  },
+  "producer": {
+   "type": "object"
+  },
+  "purpose": {
+   "enum": [
+    "exploratory",
+    "publication",
+    "decision"
+   ]
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "step",
+     "expect",
+     "passed",
+     "observed"
+    ],
+    "properties": {
+     "passed": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "changes_after_results": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "from_spec",
+     "to_spec",
+     "results_existed",
+     "changes",
+     "removed"
+    ]
+   }
+  },
+  "responsibility": {
+   "type": "array"
+  },
+  "reproductions": {
+   "type": "array"
+  }
+ }
+}

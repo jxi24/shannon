@@ -1,0 +1,18 @@
+<section id="guarantees" class="alt">
+<div class="head">
+<p class="eyebrow">What the referee gets</p>
+<h2>The core enforces these, however good the plugins are</h2>
+</div>
+<table>
+<tr class="th"><th style="width:38%">Risk</th><th style="width:62%">Guard</th></tr>
+<tr><td>A number in the paper that no run produced</td><td>claims.yaml ties each quoted value to an output, at its printed precision</td></tr>
+<tr class="band"><td>Inputs or code changed after the spec</td><td>verify re-renders with the referee’s own Shannon and compares byte for byte</td></tr>
+<tr><td>Running something other than what was pinned</td><td>images by digest, no network, each image declaring its source commits</td></tr>
+<tr class="band"><td>Results edited, hashes re-forged to match</td><td>verify recomputes the statistics from the bundle’s own predictions (new)</td></tr>
+<tr><td>Predictions themselves forged</td><td>--rerun regenerates them in the pinned images</td></tr>
+<tr class="band"><td>Variants or runs quietly dropped</td><td>history.jsonl keeps every spec and every run, failed ones included</td></tr>
+<tr><td>Caveats buried</td><td>plugin notes surface in the report and in the verify output</td></tr>
+</table>
+<p class="note">What stays with the plugin owner is physics correctness: card meaning, unit conversions, which settings exist.</p>
+<aside>The recompute row was added after this week’s forgery test (next section). The history is evidence, not proof: someone who controls the whole study directory can rewrite it, which is why the recompute and the rerun matter.</aside>
+</section>

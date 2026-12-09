@@ -1,0 +1,21 @@
+<section id="flow" class="alt">
+<div class="head">
+<p class="eyebrow">How it works</p>
+<h2>The AI writes one spec; everything after it is deterministic code</h2>
+</div>
+<div class="flow">
+<div class="step key"><h3>Spec</h3><p class="body">Question, setups, variants, scans and fit, fixed before any result</p></div>
+<div class="arrow-cell"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><h3>Render</h3><p class="body">Tool inputs, seeds and plugin code copied in and hashed</p></div>
+<div class="arrow-cell"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><h3>Run</h3><p class="body">Snakemake; each step in its pinned image, no network</p></div>
+<div class="arrow-cell"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><h3>Results</h3><p class="body">Report, plots, statistics, provenance, history</p></div>
+<div class="arrow-cell"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step"><h3>Claims</h3><p class="body">Every number in the paper tied to an output</p></div>
+<div class="arrow-cell"><x-shape kind="arrow-right"></x-shape></div>
+<div class="step key"><h3>Verify</h3><p class="body">Referee re-derives, recomputes and reruns the bundle</p></div>
+</div>
+<p class="note">Without AI: <span class="mono">snakemake --cores 4</span> in the study directory, and <span class="mono">shannon verify bundle --rerun</span> on the Zenodo bundle. An agent drives the same steps through MCP tools.</p>
+<aside>Highlighted: the only creative input (the spec) and the referee's check. Everything between is code the referee can rerun. Every render and run, failed ones included, is appended to history.jsonl.</aside>
+</section>

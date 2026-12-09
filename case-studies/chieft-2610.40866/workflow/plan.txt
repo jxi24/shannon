@@ -1,0 +1,408 @@
+pipeline study 'chieft_2610_40866': 45 step(s) (export_ufo -> ufo_regeneration -> param_card -> param_card_matches_repo -> derived_couplings -> width_formula_closure -> ref34_coupling_benchmark -> c5a_breit_wigner_vs_ref37 -> achilles_formfactors_match_card -> sherpa_model_provenance -> achilles_model_provenance -> ward_identity_photon -> sherpa_photo -> sherpa_cc -> sherpa_integration_convergence -> tables_photo -> tables_cc -> tables_nc -> tables_electron -> semianalytic_vs_sherpa -> free_nucleon_numbers -> figures_free_nucleon -> figures_form_factors -> generate_minerva -> nuisance_minerva -> generate_microboone_cc -> nuisance_microboone_cc -> generate_t2k -> nuisance_t2k -> generate_miniboone -> nuisance_miniboone -> generate_microboone_ncpi0 -> nuisance_microboone_ncpi0 -> generate_e12c_560 -> nuisance_e12c_560 -> generate_e12c_961 -> nuisance_e12c_961 -> generate_e12c_1299 -> nuisance_e12c_1299 -> generate_e16o_880 -> nuisance_e16o_880 -> mc_stat_vs_data -> nuclear_numbers -> figures_nuclear -> figures_all_samples); 47 declared input file(s); 5 environment(s)
+
+export_ufo [calculate] in chieft-feynrules@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/export_ufo.sh
+    reads  chieft/ChiEFT.fr, chieft/ExportUFO.nb, chieft/feynrules/feynrules-2.3.49-chieft.patch
+    writes results/steps/export_ufo/ChiEFT_UFO.tar.gz, results/steps/export_ufo/param_card.dat, results/steps/export_ufo/ExportUFO.evaluated.nb, results/steps/export_ufo/export.log
+ufo_regeneration [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_ufo_regeneration.py
+    reads  results/steps/export_ufo/ChiEFT_UFO.tar.gz, results/steps/export_ufo/param_card.dat, chieft/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/ufo_regeneration/check.json
+param_card [derive] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/make_param_card.py
+    reads  chieft/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/param_card/param_card.dat
+param_card_matches_repo [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_param_card.py
+    reads  results/steps/param_card/param_card.dat, chieft/param_card.dat
+    writes results/steps/param_card_matches_repo/check.json
+derived_couplings [calculate] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/derived_couplings.py
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/derived_couplings/couplings.json
+width_formula_closure [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_width_formulas.py
+    reads  results/steps/derived_couplings/couplings.json
+    writes results/steps/width_formula_closure/check.json
+ref34_coupling_benchmark [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_published_couplings.py ref34
+    reads  results/steps/derived_couplings/couplings.json
+    writes results/steps/ref34_coupling_benchmark/check.json
+c5a_breit_wigner_vs_ref37 [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_published_couplings.py ref37
+    reads  results/steps/derived_couplings/couplings.json
+    writes results/steps/c5a_breit_wigner_vs_ref37/check.json
+achilles_formfactors_match_card [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_achilles_formfactors.py
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/FormFactors.yml
+    writes results/steps/achilles_formfactors_match_card/check.json
+sherpa_model_provenance [check] in chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_sherpa_model.py
+    reads  chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/sherpa_model_provenance/check.json
+achilles_model_provenance [check] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_sherpa_model.py
+    reads  chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/achilles_model_provenance/check.json
+ward_identity_photon [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_ward_identity.py
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/ward_identity_photon/check.json
+sherpa_photo [calculate] in chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/run_sherpa_scan.py photo
+    reads  results/steps/param_card/param_card.dat, chieft/paper/free_nucleon/sherpa/photo.yaml
+    writes results/steps/sherpa_photo/sherpa_photo.csv, results/steps/sherpa_photo/sherpa_runs.tar.gz
+sherpa_cc [calculate] in chieft-sherpa@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/run_sherpa_scan.py cc
+    reads  results/steps/param_card/param_card.dat, chieft/paper/free_nucleon/sherpa/cc.yaml
+    writes results/steps/sherpa_cc/sherpa_cc.csv, results/steps/sherpa_cc/sherpa_runs.tar.gz
+sherpa_integration_convergence [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_sherpa_convergence.py
+    reads  results/steps/sherpa_photo/sherpa_photo.csv, results/steps/sherpa_cc/sherpa_cc.csv
+    writes results/steps/sherpa_integration_convergence/check.json
+tables_photo [calculate] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/run_tables.py photo
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/tables_photo/photo_curves.csv
+tables_cc [calculate] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/run_tables.py cc
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/tables_cc/running_width_cc.csv
+tables_nc [calculate] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/run_tables.py nc
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/tables_nc/running_width_nc.csv
+tables_electron [calculate] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/run_tables.py electron
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py
+    writes results/steps/tables_electron/running_width_electron.csv
+semianalytic_vs_sherpa [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_semianalytic_vs_sherpa.py
+    reads  results/steps/sherpa_photo/sherpa_photo.csv, results/steps/tables_photo/photo_curves.csv
+    writes results/steps/semianalytic_vs_sherpa/check.json
+free_nucleon_numbers [compare] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/free_nucleon_numbers.py
+    reads  results/steps/sherpa_photo/sherpa_photo.csv, results/steps/sherpa_cc/sherpa_cc.csv, results/steps/tables_photo/photo_curves.csv, results/steps/tables_cc/running_width_cc.csv, chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv, chieft/paper/free_nucleon/data/gn_npi0_integrated.csv, chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv, chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv, chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv
+    writes results/steps/free_nucleon_numbers/numbers.json
+figures_free_nucleon [plot] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/plot_free_nucleon.py
+    reads  results/steps/sherpa_photo/sherpa_photo.csv, results/steps/sherpa_cc/sherpa_cc.csv, results/steps/tables_photo/photo_curves.csv, results/steps/tables_cc/running_width_cc.csv, chieft/paper/free_nucleon/data/anl_bnl_cc1pip.csv, chieft/paper/free_nucleon/data/gn_npi0_integrated.csv, chieft/paper/free_nucleon/data/said_gn_ppiminus_SGT.csv, chieft/paper/free_nucleon/data/said_gp_npiplus_SGT.csv, chieft/paper/free_nucleon/data/said_gp_ppi0_SGT.csv
+    writes results/steps/figures_free_nucleon/fig1_photoprod_channels.pdf, results/steps/figures_free_nucleon/fig2_photoprod_pi0p.pdf, results/steps/figures_free_nucleon/fig3_cc1pi_channels.pdf, results/steps/figures_free_nucleon/figA3_lineshape.pdf, results/steps/figures_free_nucleon/figA4_photoprod_channels_appendix.pdf, results/steps/figures_free_nucleon/figA5_cc1pi_appendix.pdf, results/steps/figures_free_nucleon/unreported_photoprod_piNDelta_ff.pdf
+figures_form_factors [plot] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/plot_form_factors.py
+    reads  results/steps/param_card/param_card.dat, chieft/ChiEFT_UFO/CT_couplings.py, chieft/ChiEFT_UFO/__init__.py, chieft/ChiEFT_UFO/coupling_orders.py, chieft/ChiEFT_UFO/couplings.py, chieft/ChiEFT_UFO/form_factors.py, chieft/ChiEFT_UFO/function_library.py, chieft/ChiEFT_UFO/lorentz.py, chieft/ChiEFT_UFO/object_library.py, chieft/ChiEFT_UFO/parameters.py, chieft/ChiEFT_UFO/particles.py, chieft/ChiEFT_UFO/propagators.py, chieft/ChiEFT_UFO/vertices.py, chieft/ChiEFT_UFO/write_param_card.py, data/pion_ff_NA7.txt, data/pion_ff_JLab.txt, data/pion_ff_DESY_reanalysis.txt
+    writes results/steps/figures_form_factors/form_factor_curves.json, results/steps/figures_form_factors/figA1_em_form_factors.pdf, results/steps/figures_form_factors/figA2_F1V_vs_rho.pdf
+generate_minerva [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py MINERvA
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/MINERvA.yml, chieft/paper/nuclear/FormFactors.yml, chieft/paper/nuclear/flux/MINERvA_cc1pi0_flux.dat
+    writes results/steps/generate_minerva/card.yml, results/steps/generate_minerva/work/events/MINERvA.hepmc.gz, results/steps/generate_minerva/work/runs/MINERvA/run.yml, results/steps/generate_minerva/work/runs/MINERvA/achilles.log
+nuisance_minerva [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py MINERvA generate_minerva
+    reads  results/steps/generate_minerva/work/events/MINERvA.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json
+generate_microboone_cc [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py MicroBooNE_CC
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/MicroBooNE_CC.yml, chieft/paper/nuclear/FormFactors.yml, chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat
+    writes results/steps/generate_microboone_cc/card.yml, results/steps/generate_microboone_cc/work/events/MicroBooNE_CC.hepmc.gz, results/steps/generate_microboone_cc/work/runs/MicroBooNE_CC/run.yml, results/steps/generate_microboone_cc/work/runs/MicroBooNE_CC/achilles.log
+nuisance_microboone_cc [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py MicroBooNE_CC generate_microboone_cc
+    reads  results/steps/generate_microboone_cc/work/events/MicroBooNE_CC.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json
+generate_t2k [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py T2K
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/T2K.yml, chieft/paper/nuclear/FormFactors.yml, chieft/paper/nuclear/flux/T2K_nu.dat
+    writes results/steps/generate_t2k/card.yml, results/steps/generate_t2k/work/events/T2K.hepmc.gz, results/steps/generate_t2k/work/runs/T2K/run.yml, results/steps/generate_t2k/work/runs/T2K/achilles.log
+nuisance_t2k [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py T2K generate_t2k
+    reads  results/steps/generate_t2k/work/events/T2K.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json, results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json, results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json
+generate_miniboone [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py MiniBooNE
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/MiniBooNE.yml, chieft/paper/nuclear/FormFactors.yml, chieft/paper/nuclear/flux/miniboone_nu.dat
+    writes results/steps/generate_miniboone/card.yml, results/steps/generate_miniboone/work/events/MiniBooNE.hepmc.gz, results/steps/generate_miniboone/work/runs/MiniBooNE/run.yml, results/steps/generate_miniboone/work/runs/MiniBooNE/achilles.log
+nuisance_miniboone [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py MiniBooNE generate_miniboone
+    reads  results/steps/generate_miniboone/work/events/MiniBooNE.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json
+generate_microboone_ncpi0 [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py MicroBooNE_NCpi0
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/MicroBooNE_NCpi0.yml, chieft/paper/nuclear/FormFactors.yml, chieft/paper/nuclear/flux/microboone_NCpi0_nue.dat, chieft/paper/nuclear/flux/microboone_NCpi0_nuebar.dat, chieft/paper/nuclear/flux/microboone_NCpi0_numu.dat, chieft/paper/nuclear/flux/microboone_NCpi0_numubar.dat
+    writes results/steps/generate_microboone_ncpi0/card.yml, results/steps/generate_microboone_ncpi0/work/events/MicroBooNE_NCpi0.hepmc.gz, results/steps/generate_microboone_ncpi0/work/runs/MicroBooNE_NCpi0/run.yml, results/steps/generate_microboone_ncpi0/work/runs/MicroBooNE_NCpi0/achilles.log
+nuisance_microboone_ncpi0 [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py MicroBooNE_NCpi0 generate_microboone_ncpi0
+    reads  results/steps/generate_microboone_ncpi0/work/events/MicroBooNE_NCpi0.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv, chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpPpi0_nu_Ac.csv, chieft/paper/nuclear/smearing/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu_Ac.csv
+    writes results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json
+generate_e12c_560 [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py e12C_560
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/e12C_560.yml, chieft/paper/nuclear/FormFactors.yml
+    writes results/steps/generate_e12c_560/card.yml, results/steps/generate_e12c_560/work/events/e12C_560.hepmc.gz, results/steps/generate_e12c_560/work/runs/e12C_560/run.yml, results/steps/generate_e12c_560/work/runs/e12C_560/achilles.log
+nuisance_e12c_560 [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py e12C_560 generate_e12c_560
+    reads  results/steps/generate_e12c_560/work/events/e12C_560.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json
+generate_e12c_961 [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py e12C_961
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/e12C_961.yml, chieft/paper/nuclear/FormFactors.yml
+    writes results/steps/generate_e12c_961/card.yml, results/steps/generate_e12c_961/work/events/e12C_961.hepmc.gz, results/steps/generate_e12c_961/work/runs/e12C_961/run.yml, results/steps/generate_e12c_961/work/runs/e12C_961/achilles.log
+nuisance_e12c_961 [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py e12C_961 generate_e12c_961
+    reads  results/steps/generate_e12c_961/work/events/e12C_961.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json
+generate_e12c_1299 [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py e12C_1299
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/e12C_1299.yml, chieft/paper/nuclear/FormFactors.yml
+    writes results/steps/generate_e12c_1299/card.yml, results/steps/generate_e12c_1299/work/events/e12C_1299.hepmc.gz, results/steps/generate_e12c_1299/work/runs/e12C_1299/run.yml, results/steps/generate_e12c_1299/work/runs/e12C_1299/achilles.log
+nuisance_e12c_1299 [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py e12C_1299 generate_e12c_1299
+    reads  results/steps/generate_e12c_1299/work/events/e12C_1299.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+generate_e16o_880 [generate] in chieft-achilles@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/generate_achilles.py e16O_880
+    reads  results/steps/param_card/param_card.dat, chieft/paper/nuclear/analyses.yml, chieft/paper/nuclear/cards/e16O_880.yml, chieft/paper/nuclear/FormFactors.yml
+    writes results/steps/generate_e16o_880/card.yml, results/steps/generate_e16o_880/work/events/e16O_880.hepmc.gz, results/steps/generate_e16o_880/work/runs/e16O_880/run.yml, results/steps/generate_e16o_880/work/runs/e16O_880/achilles.log
+nuisance_e16o_880 [select] in chieft-nuisance@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/analyze_nuisance.py e16O_880 generate_e16o_880
+    reads  results/steps/generate_e16o_880/work/events/e16O_880.hepmc.gz, chieft/paper/nuclear/analyses.yml, results/steps/tables_cc/running_width_cc.csv, results/steps/tables_nc/running_width_nc.csv, results/steps/tables_electron/running_width_electron.csv
+    writes results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json
+mc_stat_vs_data [check] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/check_mc_stat.py results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+    reads  results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json, results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json, results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+    writes results/steps/mc_stat_vs_data/check.json
+nuclear_numbers [compare] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/nuclear_numbers.py results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+    reads  results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json, results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json, results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+    writes results/steps/nuclear_numbers/nuclear_numbers.json
+figures_nuclear [plot] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/plot_nuclear.py paper results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+    reads  results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json, results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json, results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json
+    writes results/steps/figures_nuclear/fig4_minerva_cc1pi0.pdf, results/steps/figures_nuclear/fig5_t2k_cc1pip.pdf, results/steps/figures_nuclear/fig6_microboone_ncpi0.pdf, results/steps/figures_nuclear/fig7_electron_carbon.pdf, results/steps/figures_nuclear/figA6_miniboone_minerva.pdf
+figures_all_samples [plot] in chieft-python@sha256:0000000000000000000000000000000000000000000000000000000000000000: scripts/plot_nuclear.py all results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json
+    reads  results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.json, results/steps/nuisance_minerva/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DWexp_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DTpi_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pi0_XSec_1DQ2_nu.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DTpi_nu_2017.json, results/steps/nuisance_minerva/MINERvA_CC1pip_XSec_1DQ2_nu_2017.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1DPp_nu.json, results/steps/nuisance_microboone_cc/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.json, results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddat_nu.json, results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddphit_nu.json, results/steps/nuisance_t2k/T2K_CC0pinp_STV_XSec_1Ddpt_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdaT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.json, results/steps/nuisance_t2k/T2K_CC1pipNp_CH_XSec_1DpN_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1Dppi_nu.json, results/steps/nuisance_t2k/T2K_CC1pip_CH_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DTpi_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pip_XSec_1DQ2_nu.json, results/steps/nuisance_miniboone/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpPpi0_nu.json, results/steps/nuisance_microboone_ncpi0/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_36.000_Barreau_1983ht.json, results/steps/nuisance_e12c_560/ElectronData_6_12_0.560_60.000_Barreau_1983ht.json, results/steps/nuisance_e12c_961/ElectronData_6_12_0.961_37.500_Sealock_1989nx.json, results/steps/nuisance_e12c_1299/ElectronData_6_12_1.299_37.500_Sealock_1989nx.json, results/steps/nuisance_e16o_880/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.json, chieft/paper/nuclear/analyses.yml
+    writes results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Ddalphat_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Ddphit_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Ddpt_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dpmu_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dpnreco_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dpprot_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dthmu_nu.pdf, results/steps/figures_all_samples/MINERvA_CC0pinp_STV_XSec_1Dthprot_nu.pdf, results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DWexp_nu.pdf, results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DPPi0Mass_nu.pdf, results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DPPi0MassDelta_nu.pdf, results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DTpi_nu.pdf, results/steps/figures_all_samples/MINERvA_CC1pi0_XSec_1DQ2_nu.pdf, results/steps/figures_all_samples/MINERvA_CC1pip_XSec_1DTpi_nu_2017.pdf, results/steps/figures_all_samples/MINERvA_CC1pip_XSec_1DQ2_nu_2017.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaAlphaT_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPhiT_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPn_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPT_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPtx_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DDeltaPty_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DECal_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DMuonCosTheta_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DMuonMomentum_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu1p_XSec_1DProtonCosTheta_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu2p_XSec_1DDeltaPT_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Mu_Both_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1Mu2p_XSec_1DOpening_Angle_Protons_Lab_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1Dcosmu_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1Dcosp_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1DPmu_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1DPp_nu.pdf, results/steps/figures_all_samples/MicroBooNE_CC1MuNp_XSec_1Dthetamup_nu.pdf, results/steps/figures_all_samples/T2K_CC0pinp_STV_XSec_1Ddat_nu.pdf, results/steps/figures_all_samples/T2K_CC0pinp_STV_XSec_1Ddphit_nu.pdf, results/steps/figures_all_samples/T2K_CC0pinp_STV_XSec_1Ddpt_nu.pdf, results/steps/figures_all_samples/T2K_CC1pipNp_CH_XSec_1DdaT_nu.pdf, results/steps/figures_all_samples/T2K_CC1pipNp_CH_XSec_1DdpTT_nu.pdf, results/steps/figures_all_samples/T2K_CC1pipNp_CH_XSec_1DpN_nu.pdf, results/steps/figures_all_samples/T2K_CC1pip_CH_XSec_1Dppi_nu.pdf, results/steps/figures_all_samples/T2K_CC1pip_CH_XSec_1DQ2_nu.pdf, results/steps/figures_all_samples/MiniBooNE_CC1pip_XSec_1DTpi_nu.pdf, results/steps/figures_all_samples/MiniBooNE_CC1pip_XSec_1DQ2_nu.pdf, results/steps/figures_all_samples/MiniBooNE_CC1pi0_XSec_1Dppi0_nu.pdf, results/steps/figures_all_samples/MicroBooNE_NCpi0_XSec_XpPpi0_nu.pdf, results/steps/figures_all_samples/MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu.pdf, results/steps/figures_all_samples/ElectronData_6_12_0.560_36.000_Barreau_1983ht.pdf, results/steps/figures_all_samples/ElectronData_6_12_0.560_60.000_Barreau_1983ht.pdf, results/steps/figures_all_samples/ElectronData_6_12_0.961_37.500_Sealock_1989nx.pdf, results/steps/figures_all_samples/ElectronData_6_12_1.299_37.500_Sealock_1989nx.pdf, results/steps/figures_all_samples/ElectronData_8_16_0.8800_32.0_Anghinolfi_1996vm.pdf
+
+parameters (declared once; every step gets its values from here):
+    AD = -1   used by param_card
+    AxA0 = -0.7580156   used by param_card
+    AxA1 = 2.3   used by param_card
+    AxA2 = -0.6   used by param_card
+    AxA3 = -3.8   used by param_card
+    AxA4 = 2.3   used by param_card
+    AxA5 = 2.16   used by param_card
+    AxA6 = -0.896   used by param_card
+    AxA7 = -1.58   used by param_card
+    AxA8 = 0.823   used by param_card
+    AxT0 = -0.28   used by param_card
+    AxTcut = 0.1753181   used by param_card
+    C4AHat = 0   used by param_card
+    CA5Norm = 0   used by param_card
+    G2overG1 = 0.3982841   used by param_card
+    GamNGam = 0.0005722   used by param_card
+    GamNPi = 0.1014278   used by param_card
+    Gf = 1.16637e-05   used by param_card
+    KEn1 = 1.7   used by param_card
+    KEn2 = 3.3   used by param_card
+    KEp1 = -0.24   used by param_card
+    KEp2 = 10.98   used by param_card
+    KEp3 = 12.82   used by param_card
+    KEp4 = 21.97   used by param_card
+    KLamSq = 0.7174   used by param_card
+    KMn1 = 2.33   used by param_card
+    KMn2 = 14.72   used by param_card
+    KMn3 = 24.2   used by param_card
+    KMn4 = 84.1   used by param_card
+    KMp1 = 0.12   used by param_card
+    KMp2 = 10.97   used by param_card
+    KMp3 = 18.86   used by param_card
+    KMp4 = 6.55   used by param_card
+    LambdaFF = 1.121   used by param_card, tables_photo, tables_cc, tables_nc, tables_electron
+    MADeltaSq = 1.1025   used by param_card
+    MDelta = 1.209   used by param_card
+    MH = 125   used by param_card
+    MMU = 0.10566   used by param_card, sherpa_photo, sherpa_cc, tables_photo, tables_cc, tables_nc, tables_electron
+    MNucleon = 0.938272   used by param_card, sherpa_photo, sherpa_cc, tables_photo, tables_cc, tables_nc, tables_electron
+    MPi0 = 0.1349768   used by param_card, sherpa_photo, sherpa_cc, tables_photo, tables_cc, tables_nc, tables_electron
+    MPiP = 0.1395704   used by param_card, sherpa_photo, sherpa_cc
+    MRhoCT = 0.7758   used by param_card
+    MTA = 1.777   used by param_card
+    MV2ND = 0.71   used by param_card
+    MZ = 91.1876   used by param_card
+    Me = 0.000511   used by param_card
+    MuN = -1.913043   used by param_card
+    MuP = 2.792847   used by param_card
+    PPNorm = 1   used by param_card
+    Sw2FF = 0.23863   used by param_card
+    WDelta = 0.102   used by param_card
+    WH = 0.00407   used by param_card
+    WPi0 = 0   used by param_card
+    WPiP = 0   used by param_card
+    WW = 2.085   used by param_card
+    WZ = 2.4952   used by param_card
+    W_cut_free_GeV = 1.4   used by sherpa_photo, sherpa_cc, tables_photo, tables_cc, tables_nc, tables_electron, free_nucleon_numbers
+    aEWM1 = 137.036   used by param_card
+    beam_energy_e12C_1299_MeV = 1299   used by generate_e12c_1299
+    beam_energy_e12C_560_MeV = 560   used by generate_e12c_560
+    beam_energy_e12C_961_MeV = 961   used by generate_e12c_961
+    beam_energy_e16O_880_MeV = 880   used by generate_e16o_880
+    bw_GamNGam = 0.00066   used by derived_couplings, ward_identity_photon, tables_photo, tables_cc, tables_nc, tables_electron
+    bw_GamNPi = 0.117   used by derived_couplings, ward_identity_photon, tables_photo, tables_cc, tables_nc, tables_electron
+    bw_MDelta = 1.232   used by derived_couplings, ward_identity_photon, tables_photo, tables_cc, tables_nc, tables_electron
+    cabi = 0.227736   used by param_card
+    check_sigma_floor_frac = 0.01   used by sherpa_integration_convergence, semianalytic_vs_sherpa
+    fPi = 0.093   used by param_card
+    figA_Q2_max_GeV2 = 2.0   used by figures_form_factors
+    g1D = 1   used by param_card
+    ga = 1.2754   used by param_card
+    miniboone_q2_data_scale = 1000000.0   used by nuisance_minerva, nuisance_microboone_cc, nuisance_t2k, nuisance_miniboone, nuisance_microboone_ncpi0, nuisance_e12c_560, nuisance_e12c_961, nuisance_e12c_1299, nuisance_e16o_880
+    n_events_per_experiment = 500000   used by generate_minerva, generate_microboone_cc, generate_t2k, generate_miniboone, generate_microboone_ncpi0, generate_e12c_560, generate_e12c_961, generate_e12c_1299, generate_e16o_880
+    nuclear_ranges = ["MINERvA_CC1pi0_XSec_1DWexp_nu|1.4|1.8|above_W_1p4", "MINERvA_CC1pi0_XSec_1DWexp_nu|1.1|1.4|delta_peak_AGENT_RANGE", "MINERvA_CC1pi0_XSec_1DQ2_nu|0|2|paper_range", "T2K_CC1pip_CH_XSec_1DQ2_nu|0|2|paper_range", "MicroBooNE_NCpi0_XSec_XpPpi0_nu|0.36|0.51|remaining_excess", "MicroBooNE_NCpi0_XSec_XpCosThetaPi0_nu|-1|0|backward_AGENT_RANGE", "MiniBooNE_CC1pip_XSec_1DQ2_nu|0|1.5|paper_range"]   used by nuclear_numbers
+    nucleons_per_CH = 13   used by nuisance_minerva, nuisance_microboone_cc, nuisance_t2k, nuisance_miniboone, nuisance_microboone_ncpi0, nuisance_e12c_560, nuisance_e12c_961, nuisance_e12c_1299, nuisance_e16o_880
+    numbers_lineshape_tail_egamma_GeV = 0.4   used by free_nucleon_numbers
+    numbers_photo_data_bin_GeV = 0.01   used by free_nucleon_numbers
+    numbers_photo_range_GeV = [0.14, 0.6]   used by free_nucleon_numbers
+    numbers_tail_egamma_GeV = 0.5   used by free_nucleon_numbers
+    numbers_unitarity_egamma_GeV = 0.31   used by free_nucleon_numbers
+    photo_nucleon_beam_energy_GeV = 0.938273   used by sherpa_photo, sherpa_cc
+    ref34_hD_G1 = 4.63   used by ref34_coupling_benchmark
+    ref34_hD_G2 = 1.84   used by ref34_coupling_benchmark
+    ref37_C5A0 = 1.14   used by c5a_breit_wigner_vs_ref37
+    ref37_C5A0_unc = 0.07   used by c5a_breit_wigner_vs_ref37
+    rx_NDelta_axial_ff = "Paschos-Lalakulich shape, Eq. (C40), M_A = sqrt(MADeltaSq); C5A(0) = sqrt(2/3) h_D (Eq. C39); C3A = C4A = 0; C6A from PCAC (Eq. C41)"   used by derived_couplings
+    rx_NDelta_vector_ff = "CVC modified dipole, Eq. (C31), M_V^2 = MV2ND"   used by derived_couplings
+    rx_cascade_probability = "Cylinder"   used by generate_minerva, generate_microboone_cc, generate_t2k, generate_miniboone, generate_microboone_ncpi0, generate_e12c_560, generate_e12c_961, generate_e12c_1299, generate_e16o_880
+    rx_contact_axial_ff = "rho dominance evaluated at Q^2 (Eq. C28), m_rho = MRhoCT"   used by derived_couplings
+    rx_delta_propagator = "Rarita-Schwinger propagator with off-shell parameter A = -1, Eq. (33) (UFO parameter AD)"   used by derived_couplings
+    rx_delta_width_scheme = "complex-mass scheme with a constant width at the pole values (Sec. III A). Sherpa reads WDelta from the DECAY block; the semi-analytic code (chieft/model.py) uses GamNPi + GamNGam instead"   used by derived_couplings
+    rx_gammaNDelta_coupling = "Eq. (46) without its Coulomb term (footnote 4); G1, G2 from Gamma(Delta -> N gamma) by Eq. (47) and G2overG1"   used by derived_couplings
+    rx_induced_pseudoscalar = "PCAC and pion-pole dominance, Eq. (C12); not a free parameter"   used by derived_couplings
+    rx_nc_weak_mixing = "Sw2FF enters only the NC form-factor combinations (FZ1p, FZ1pi, FZ2p, FZ2n); every other coupling uses the UFO's own sw2 = 1 - MW^2/MZ^2, with MW derived from MZ, G_F and alpha"   used by derived_couplings
+    rx_nuclear_model = "spectral functions (Achilles QESpectral and RES_Spectral_Func with the Achilles data files), Achilles intranuclear cascade, no two-body currents, Sherpa matrix elements through the SherpaFull backend"   used by derived_couplings
+    rx_nucleon_axial_ff = "z-expansion fit to deuterium data (paper ref. [84]); only the shape F_A(Q2)/F_A(0) is used, normalised to g_A (Eq. C14)"   used by derived_couplings
+    rx_nucleon_vector_ff = "Kelly parametrisation (paper ref. [83]) with the Galster neutron electric form factor, block CHIEFTKELLY"   used by derived_couplings
+    rx_offshell_delta_regulator = "Lambda^4 / (Lambda^4 + (p_Delta^2 - m_Delta^2)^2) on the piNDelta vertex, Eq. (C45), Lambda = LambdaFF"   used by derived_couplings
+    rx_piNDelta_coupling = "gauge-invariant (Pascalutsa) coupling, Eq. (42); h_D from Gamma(Delta -> N pi) by Eq. (43), breakup momentum with the charged-pion mass (UFO kPiDelta)"   used by derived_couplings
+    rx_piNN_vertex = "point-like, Goldberger-Treiman g_piNN = g_A m_N / f_pi (Ohta prescription, Sec. IV)"   used by derived_couplings
+    rx_running_width = "Gamma(W) = Gamma0 (k/k0)^3 (m_Delta/W), k with the neutral-pion mass, zero below threshold (chieft/model.py); semi-analytic code only; applied to Achilles events as a per-event weight by hard-process channel (nuclear/running_width.py)"   used by derived_couplings
+    sherpa_cc_seeds = [1, 2]   used by sherpa_photo, sherpa_cc
+    tol_ff_match_rel = 1e-06   used by achilles_formfactors_match_card
+    tol_param_card_rel = 1e-06   used by param_card_matches_repo
+    tol_ref34_rel = 0.03   used by ref34_coupling_benchmark
+    tol_semianalytic_vs_sherpa_rel = 0.01   used by semianalytic_vs_sherpa
+    tol_sherpa_rel_err = 0.005   used by sherpa_integration_convergence
+    tol_ward_rel = 1e-08   used by ward_identity_photon
+    tol_width_formula_rel = 1e-06   used by width_formula_closure
+    uboone_ncpi0_divisor = 40   used by nuisance_minerva, nuisance_microboone_cc, nuisance_t2k, nuisance_miniboone, nuisance_microboone_ncpi0, nuisance_e12c_560, nuisance_e12c_961, nuisance_e12c_1299, nuisance_e16o_880
+    ufo_expected_form_factors = 35   used by ufo_regeneration
+    ufo_expected_vertices = 190   used by ufo_regeneration
+    vecmeson_inv_alpha = 137.035999   used by tables_photo, tables_cc, tables_nc, tables_electron
+    vm_omega_GFKm = [0.2804, 21.11, -0.17, 0.78257]   used by tables_photo, tables_cc, tables_nc, tables_electron
+    vm_rho0_GFKm = [0.1161, 2.6, 6.3, 0.7685]   used by tables_photo, tables_cc, tables_nc, tables_electron
+    vm_rhoc_GKm = [0.0906, 6.3, 0.7665]   used by tables_photo, tables_cc, tables_nc, tables_electron
+    ward_Q2_points_GeV2 = [0.0, 0.1, 0.5]   used by ward_identity_photon
+    ward_W_points_GeV = [1.1, 1.232, 1.4]   used by ward_identity_photon
+    yme = 0.000511   used by param_card
+    ymm = 0.10566   used by param_card
+    ymtau = 1.777   used by param_card
+
+WARNING: scripts/check_achilles_formfactors.py (step achilles_formfactors_match_card) contains the literal 13, the value of parameter `nucleons_per_CH`, which that step is not given. If the parameter changes, this step will keep the old value: add `nucleons_per_CH` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step sherpa_model_provenance) contains the literal 1.209, the value of parameter `MDelta`, which that step is not given. If the parameter changes, this step will keep the old value: add `MDelta` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step sherpa_model_provenance) contains the literal 0.938272, the value of parameter `MNucleon`, which that step is not given. If the parameter changes, this step will keep the old value: add `MNucleon` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step sherpa_model_provenance) contains the literal 0.1349768, the value of parameter `MPi0`, which that step is not given. If the parameter changes, this step will keep the old value: add `MPi0` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step sherpa_model_provenance) contains the literal 0.1395704, the value of parameter `MPiP`, which that step is not given. If the parameter changes, this step will keep the old value: add `MPiP` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step achilles_model_provenance) contains the literal 1.209, the value of parameter `MDelta`, which that step is not given. If the parameter changes, this step will keep the old value: add `MDelta` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step achilles_model_provenance) contains the literal 0.938272, the value of parameter `MNucleon`, which that step is not given. If the parameter changes, this step will keep the old value: add `MNucleon` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step achilles_model_provenance) contains the literal 0.1349768, the value of parameter `MPi0`, which that step is not given. If the parameter changes, this step will keep the old value: add `MPi0` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/sherpa/FormFactors.C (step achilles_model_provenance) contains the literal 0.1395704, the value of parameter `MPiP`, which that step is not given. If the parameter changes, this step will keep the old value: add `MPiP` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/vecmeson.py (step ward_identity_photon) contains the literal 1.121, the value of parameter `LambdaFF`, which that step is not given. If the parameter changes, this step will keep the old value: add `LambdaFF` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/vecmeson.py (step ward_identity_photon) contains the literal 0.938272, the value of parameter `MNucleon`, which that step is not given. If the parameter changes, this step will keep the old value: add `MNucleon` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/vecmeson.py (step ward_identity_photon) contains the literal 0.1349768, the value of parameter `MPi0`, which that step is not given. If the parameter changes, this step will keep the old value: add `MPi0` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/vecmeson.py (step ward_identity_photon) contains the literal 137.035999, the value of parameter `vecmeson_inv_alpha`, which that step is not given. If the parameter changes, this step will keep the old value: add `vecmeson_inv_alpha` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/weak.py (step ward_identity_photon) contains the literal 0.10566, the value of parameter `MMU`, which that step is not given. If the parameter changes, this step will keep the old value: add `MMU` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/weak.py (step ward_identity_photon) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 0.01, the value of parameter `check_sigma_floor_frac`, which that step is not given. If the parameter changes, this step will keep the old value: add `check_sigma_floor_frac` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 13, the value of parameter `nucleons_per_CH`, which that step is not given. If the parameter changes, this step will keep the old value: add `nucleons_per_CH` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 0.01, the value of parameter `numbers_photo_data_bin_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_photo_data_bin_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 1e-06, the value of parameter `tol_ff_match_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_ff_match_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 1e-06, the value of parameter `tol_param_card_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_param_card_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 0.01, the value of parameter `tol_semianalytic_vs_sherpa_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_semianalytic_vs_sherpa_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 0.005, the value of parameter `tol_sherpa_rel_err`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_sherpa_rel_err` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 1e-06, the value of parameter `tol_width_formula_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_width_formula_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_photo) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 0.01, the value of parameter `check_sigma_floor_frac`, which that step is not given. If the parameter changes, this step will keep the old value: add `check_sigma_floor_frac` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 13, the value of parameter `nucleons_per_CH`, which that step is not given. If the parameter changes, this step will keep the old value: add `nucleons_per_CH` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 0.01, the value of parameter `numbers_photo_data_bin_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_photo_data_bin_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 1e-06, the value of parameter `tol_ff_match_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_ff_match_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 1e-06, the value of parameter `tol_param_card_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_param_card_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 0.01, the value of parameter `tol_semianalytic_vs_sherpa_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_semianalytic_vs_sherpa_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 0.005, the value of parameter `tol_sherpa_rel_err`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_sherpa_rel_err` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 1e-06, the value of parameter `tol_width_formula_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_width_formula_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/sherpa_scan.py (step sherpa_cc) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_photo) contains the literal 0.01, the value of parameter `check_sigma_floor_frac`, which that step is not given. If the parameter changes, this step will keep the old value: add `check_sigma_floor_frac` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_photo) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_photo) contains the literal 0.01, the value of parameter `numbers_photo_data_bin_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_photo_data_bin_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_photo) contains the literal 0.01, the value of parameter `tol_semianalytic_vs_sherpa_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_semianalytic_vs_sherpa_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_photo) contains the literal 0.005, the value of parameter `tol_sherpa_rel_err`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_sherpa_rel_err` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/weak.py (step tables_photo) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_cc) contains the literal 0.01, the value of parameter `check_sigma_floor_frac`, which that step is not given. If the parameter changes, this step will keep the old value: add `check_sigma_floor_frac` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_cc) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_cc) contains the literal 0.01, the value of parameter `numbers_photo_data_bin_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_photo_data_bin_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_cc) contains the literal 0.01, the value of parameter `tol_semianalytic_vs_sherpa_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_semianalytic_vs_sherpa_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_cc) contains the literal 0.005, the value of parameter `tol_sherpa_rel_err`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_sherpa_rel_err` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/weak.py (step tables_cc) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_nc) contains the literal 0.01, the value of parameter `check_sigma_floor_frac`, which that step is not given. If the parameter changes, this step will keep the old value: add `check_sigma_floor_frac` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_nc) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_nc) contains the literal 0.01, the value of parameter `numbers_photo_data_bin_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_photo_data_bin_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_nc) contains the literal 0.01, the value of parameter `tol_semianalytic_vs_sherpa_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_semianalytic_vs_sherpa_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_nc) contains the literal 0.005, the value of parameter `tol_sherpa_rel_err`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_sherpa_rel_err` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/weak.py (step tables_nc) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_electron) contains the literal 0.01, the value of parameter `check_sigma_floor_frac`, which that step is not given. If the parameter changes, this step will keep the old value: add `check_sigma_floor_frac` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_electron) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_electron) contains the literal 0.01, the value of parameter `numbers_photo_data_bin_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_photo_data_bin_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_electron) contains the literal 0.01, the value of parameter `tol_semianalytic_vs_sherpa_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_semianalytic_vs_sherpa_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/tables.py (step tables_electron) contains the literal 0.005, the value of parameter `tol_sherpa_rel_err`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_sherpa_rel_err` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/chieft/weak.py (step tables_electron) contains the literal 0.10566, the value of parameter `ymm`, which that step is not given. If the parameter changes, this step will keep the old value: add `ymm` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/figures.py (step figures_free_nucleon) contains the literal 1.209, the value of parameter `MDelta`, which that step is not given. If the parameter changes, this step will keep the old value: add `MDelta` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/figures.py (step figures_free_nucleon) contains the literal 0.938272, the value of parameter `MNucleon`, which that step is not given. If the parameter changes, this step will keep the old value: add `MNucleon` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/figures.py (step figures_free_nucleon) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/free_nucleon/figures.py (step figures_free_nucleon) contains the literal 0.03, the value of parameter `tol_ref34_rel`, which that step is not given. If the parameter changes, this step will keep the old value: add `tol_ref34_rel` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_minerva) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_microboone_cc) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_t2k) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_miniboone) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_microboone_ncpi0) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_e12c_560) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_e12c_961) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_e12c_1299) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/run_nuclear.py (step nuisance_e16o_880) contains the literal 500000, the value of parameter `n_events_per_experiment`, which that step is not given. If the parameter changes, this step will keep the old value: add `n_events_per_experiment` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/figures.py (step figures_nuclear) contains the literal 0.4, the value of parameter `numbers_lineshape_tail_egamma_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `numbers_lineshape_tail_egamma_GeV` to its `uses:` and read it from SHANNON_PARAMS
+
+WARNING: chieft/paper/nuclear/all_samples.py (step figures_all_samples) contains the literal 1.4, the value of parameter `W_cut_free_GeV`, which that step is not given. If the parameter changes, this step will keep the old value: add `W_cut_free_GeV` to its `uses:` and read it from SHANNON_PARAMS

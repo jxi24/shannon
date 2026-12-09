@@ -1,0 +1,15 @@
+<section id="contract" class="alt">
+<div class="head">
+<p class="eyebrow">Plugin contract v1</p>
+<h2>Six things cross the boundaries, and the core checks each one</h2>
+</div>
+<div class="cards cols-3">
+<div class="card"><h3>Event file</h3><p class="body">The generator declares an event_format; the analysis lists what it accepts. The plan refuses a mismatch.</p></div>
+<div class="card"><h3>Metadata</h3><p class="body">generate() returns JSON; the cross section travels in the file where the format carries it.</p></div>
+<div class="card"><h3>Setup options</h3><p class="body">A generator setup may pass analysis_options, such as a per-nucleon divisor. The core passes them through untouched.</p></div>
+<div class="card"><h3>Predictions and data</h3><p class="body">Two JSON shapes: values with an MC covariance, and values with a covariance and bin edges.</p></div>
+<div class="card"><h3>Image declaration</h3><p class="body">Each image writes /etc/shannon/sources.json. Provenance requires it to match the pinned commits.</p></div>
+<div class="card"><h3>Discovery</h3><p class="body">contract = 1 plus a Python entry point (shannon.generators or shannon.analyses). No central registry.</p></div>
+</div>
+<aside>Open point for this group: setup options. Achilles currently passes NUISANCE-specific conversion facts. Should they live in the NUISANCE plugin instead?</aside>
+</section>

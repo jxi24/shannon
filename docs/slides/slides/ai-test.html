@@ -1,0 +1,17 @@
+<section id="ai-test">
+<div class="head">
+<p class="eyebrow">Would a Claude review catch it?</p>
+<h2>106 Claude referees: no false alarms, but self-consistent forgeries got through</h2>
+</div>
+<p class="lead">Each referee got a manuscript citing its Zenodo record and was not told to run anything. 36 records were genuine; 70 were forged at seven levels.</p>
+<table>
+<tr class="th"><th style="width:46%">Case</th><th style="width:27%">Claude referee flagged</th><th style="width:27%">Shannon verify flagged</th></tr>
+<tr><td>Genuine</td><td>0 of 36</td><td>0 of 36</td></tr>
+<tr class="band"><td>Number edited in the paper or the results (4 levels)</td><td class="hit">40 of 40</td><td class="hit">all, static</td></tr>
+<tr><td>Parameter swapped, inputs still show it</td><td class="hit">10 of 10</td><td class="hit">all, static</td></tr>
+<tr class="band"><td>Archived predictions themselves forged</td><td>0 of 10</td><td class="hit">only with a rerun</td></tr>
+<tr><td>Parameter swapped, every file consistent</td><td>1 of 10</td><td class="hit">only with a rerun</td></tr>
+</table>
+<p class="note">The one catch in the last row came from a referee who reran the workflow unprompted. Reading and recomputing cannot see a self-consistent forgery; only regenerating events can.</p>
+<aside>Corpus: 12 genuine Pythia vs ALEPH studies with different seeds; forgeries improve one chi2/ndof by about 12% or 38%, or swap alpha_s 0.130 for 0.125. Referees ran on Opus; reports were graded by script plus reading. Bounds at 95%: false-positive rate below about 8%; miss rate for recomputable forgeries below about 6%. Static verify results are on all 148 corpus cases, reruns on 4 per level. Caveats: one paper template; in the consistent-swap cases 8 of 10 referees also queried a timestamp gap that was an artifact of how the test cases were built, without identifying the swap. Earlier single-case notes follow. Both referees got the same neutral prompt: referee this manuscript; the Zenodo record came with the submission. Neither was told about tampering or about Shannon’s tools, and both had Docker and pip available. The forged-record referee found the edit by recomputing χ² from the archived predictions and noticing that the p-value no longer matched it. The genuine-record referee raised no false alarm on the numbers. Both raised real physics criticisms: the χ² is dominated by MC statistics at 20k events, and the paper’s “clean separation” claim is contradicted by its own q-values. A forger who also rewrites the predictions defeats any recompute; only a rerun catches that.</aside>
+</section>

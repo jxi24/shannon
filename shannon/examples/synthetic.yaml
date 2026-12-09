@@ -1,0 +1,11 @@
+study: toy_demo
+question: Does shifting the toy distribution worsen agreement with the toy data?
+generator: {plugin: synthetic_generator}
+analysis: {plugin: synthetic_analysis}
+seed: 7
+events: 20000
+reference: nominal
+setups: [toy_a, {name: toy_b, measurements: [toy_b_m0]}]
+variants:
+  - name: nominal
+  - {name: shifted, shift: 0.04, description: shifted by 0.04}
