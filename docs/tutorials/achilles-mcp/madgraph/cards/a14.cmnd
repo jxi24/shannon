@@ -1,0 +1,5 @@
+! Pythia 8: shower and hadronize MadGraph's events with the ATLAS A14 central tune
+! (NNPDF2.3LO).
+Beams:frameType = 4
+Beams:LHEF = results/steps/generate/events.lhe
+Tune:pp = 21

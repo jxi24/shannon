@@ -1,0 +1,78 @@
+# MadGraph -> Pythia -> Rivet as Shannon pipeline steps. One MadGraph sample is showered
+# with two Pythia tunes and compared with ATLAS's 13 TeV Z pT and phi* measurement.
+# See README.md, section 6.6.
+#   docker build -t shannon-madgraph:local docker         # then put its ID below
+#   python3 -m shannon render spec.yaml --out study && cd study && snakemake --cores 3
+study: madgraph_drell_yan
+question: >
+  Showering one leading-order MadGraph Drell-Yan sample with Pythia, which tune, Monash or
+  ATLAS A14, better describes ATLAS's normalised 13 TeV Z pT and phi* distributions in the
+  region the shower alone governs?
+purpose: exploratory
+author: agent
+seed: 2026
+parameters:
+  events: 50000
+  sqrt_s: 13000.0        # GeV
+  mll_min: 60.0          # generation cuts, looser than ATLAS's fiducial
+  mll_max: 120.0         #   66 < mll < 116 GeV, pT(e) > 27 GeV, |eta(e)| < 2.5
+  lepton_pt_min: 20.0    # GeV
+  lepton_eta_max: 2.7
+  pt_shower_max: 29.0    # GeV: upper edge of the bins compared as "shower region",
+                         # fixed before the comparison runs
+environments:
+  madgraph: shannon-madgraph@sha256:928189a33b7d9f89c8d99cf355758bcc17d4cea5ea757a8301a86e2a4b64d643   # setup: docker build (this machine only)
+  pythia: shannon-pythia@sha256:0c514601f1681909c26ff08d0513360fe580bf816c5068ae1d81426078909258
+  rivet: shannon-rivet@sha256:51d5f2c90f9ad036e14c882cf2ba038275fdfd4a2d8edf0e23ac7585315983d4
+inputs:
+  - {path: cards/drell_yan.mg5, origin: agent, description: MadGraph process card}
+  - {path: cards/monash.cmnd, origin: agent, description: Pythia settings, Monash 2013 tune}
+  - {path: cards/a14.cmnd, origin: agent, description: Pythia settings, ATLAS A14 central tune}
+steps:
+  - name: generate
+    kind: generate
+    environment: madgraph
+    run: scripts/madgraph.sh
+    args: ["{events}", "{sqrt_s}", "{mll_min}", "{mll_max}", "{lepton_pt_min}", "{lepton_eta_max}"]
+    inputs: [cards/drell_yan.mg5]
+    outputs: [results/steps/generate/events.lhe, results/steps/generate/xsec.json]
+    scratch: [results/steps/generate/events.lhe]
+  - name: shower_monash
+    kind: generate
+    environment: pythia
+    run: scripts/shower.sh
+    args: ["cards/monash.cmnd", "{events}"]
+    inputs: [cards/monash.cmnd, results/steps/generate/events.lhe]
+    outputs: [results/steps/shower_monash/events.hepmc]
+    scratch: [results/steps/shower_monash/events.hepmc]
+  - name: shower_a14
+    kind: generate
+    environment: pythia
+    run: scripts/shower.sh
+    args: ["cards/a14.cmnd", "{events}"]
+    inputs: [cards/a14.cmnd, results/steps/generate/events.lhe]
+    outputs: [results/steps/shower_a14/events.hepmc]
+    scratch: [results/steps/shower_a14/events.hepmc]
+  - name: analyse_monash
+    kind: select
+    environment: rivet
+    run: scripts/analyse.sh
+    args: ["results/steps/shower_monash/events.hepmc"]
+    inputs: [results/steps/shower_monash/events.hepmc]
+    outputs: [results/steps/analyse_monash/atlas.yoda]
+  - name: analyse_a14
+    kind: select
+    environment: rivet
+    run: scripts/analyse.sh
+    args: ["results/steps/shower_a14/events.hepmc"]
+    inputs: [results/steps/shower_a14/events.hepmc]
+    outputs: [results/steps/analyse_a14/atlas.yoda]
+  - name: compare
+    kind: compare
+    environment: rivet
+    run: scripts/compare.py
+    args: ["{pt_shower_max}", "Monash=results/steps/analyse_monash/atlas.yoda",
+           "A14=results/steps/analyse_a14/atlas.yoda"]
+    inputs: [results/steps/analyse_monash/atlas.yoda, results/steps/analyse_a14/atlas.yoda]
+    outputs: [results/steps/compare/chi2.json, results/steps/compare/zpt.png,
+              results/steps/compare/phistar.png]

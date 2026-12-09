@@ -29,6 +29,7 @@ code that you, and later a referee, run without the agent.
 | `workflow.sh` | The same study with no agent and no MCP: what a person or CI runs |
 | `pdf-fit/` | A toy PDF fit with a closure test, as a pipeline (section 5) |
 | `custom-code/` | Your own C++ code compiled and run in a pinned image, checked by a second method (section 6) |
+| `madgraph/` | MadGraph → Pythia → Rivet as steps: one LO sample, two shower tunes, ATLAS 13 TeV Z p_T (section 6.6) |
 | `example-plugin/` | A minimal plugin for your own tool, a spec that uses it, and an MCP server that carries your tools beside Shannon's (section 7) |
 
 ## 1. Set up (once)
@@ -481,6 +482,110 @@ A literal is caught only when it equals a declared parameter, and very common va
 - **Network.** A step that downloads anything fails, by design. Put data under `inputs:`
   (with `origin: external` and a `source:` such as a HEPData DOI) and software in the
   image.
+
+### 6.6 Worked example: MadGraph, Pythia and Rivet as steps
+
+No MadGraph plugin is needed: a generator you drive from a card is three pipeline steps.
+`madgraph/` generates leading-order Drell–Yan (pp → e⁺e⁻ at 13 TeV) with MadGraph once,
+showers that one sample with Pythia under two tunes, and compares both with ATLAS's
+normalised Z p_T and φ*_η distributions (`ATLAS_2019_I1768911`, electron channel):
+
+> Showering one leading-order MadGraph Drell–Yan sample with Pythia, which tune, Monash or
+> ATLAS A14, better describes ATLAS's normalised 13 TeV Z p_T and φ* in the region the
+> shower alone governs?
+
+```
+generate (madgraph) ──events.lhe──┬─▶ shower_monash (pythia) ─▶ analyse_monash (rivet) ─┐
+  cards/drell_yan.mg5             └─▶ shower_a14    (pythia) ─▶ analyse_a14    (rivet) ─┴▶ compare
+```
+
+**The image.** `madgraph/docker/Dockerfile` installs MadGraph5_aMC@NLO 3.6.7 from its
+GitHub tag, checked against a pinned sha256, on a digest-pinned `python:3.12-slim` with
+`gfortran`. Three things make MadGraph fit Shannon's rules:
+
+- `mg5_configuration.txt` turns off update checks and runs on one core
+  (`auto_update = 0`, `run_mode = 0`): a step has no network, and one core gives the same
+  events for the same seed;
+- the build runs one small process once, so the SM model's files are already written
+  and compiled when a step runs (as your own user, with `HOME=/tmp`);
+- `/etc/shannon/sources.json` records the release and its hash for the provenance.
+
+It builds in about 3 minutes. The Pythia and Rivet steps use the incubator's images, the
+same ones as `shannon/examples/pipeline_pythia_rivet`:
+
+```bash
+docker build --cpuset-cpus 0-3 -t shannon-pythia:local incubator/shannon_pythia/docker
+docker build --cpuset-cpus 0-3 -t shannon-rivet:local  incubator/shannon_rivet/docker
+```
+
+```bash
+docker build --cpuset-cpus 0-3 -t shannon-madgraph:local docs/tutorials/achilles-mcp/madgraph/docker   # from the repo root
+docker image inspect shannon-madgraph:local --format '{{.Id}}'   # put it in spec.yaml
+```
+
+**The cards are inputs; the run settings are parameters.** The agent writes the process
+card (`import model sm`, `generate p p > e+ e-`) and the two Pythia cards, which differ in
+one line (`Tune:pp = 14` or `21`) and read the events with `Beams:frameType = 4`. Beam
+energy, event count and generation cuts are spec parameters, which `scripts/madgraph.sh`
+turns into MadGraph's `set` commands, with `iseed` from `SHANNON_SEED`:
+
+```yaml
+parameters:
+  events: 50000
+  sqrt_s: 13000.0        # GeV
+  mll_min: 60.0          # generation cuts, looser than ATLAS's fiducial
+  mll_max: 120.0         #   66 < mll < 116 GeV, pT(e) > 27 GeV, |eta(e)| < 2.5
+  lepton_pt_min: 20.0    # GeV
+  lepton_eta_max: 2.7
+  pt_shower_max: 29.0    # GeV: the "shower region", fixed before the comparison runs
+steps:
+  - name: generate
+    kind: generate
+    environment: madgraph
+    run: scripts/madgraph.sh
+    args: ["{events}", "{sqrt_s}", "{mll_min}", "{mll_max}", "{lepton_pt_min}", "{lepton_eta_max}"]
+    inputs: [cards/drell_yan.mg5]
+    outputs: [results/steps/generate/events.lhe, results/steps/generate/xsec.json]
+    scratch: [results/steps/generate/events.lhe]
+```
+
+MadGraph's process directory is built in the container's `/tmp` and thrown away; the
+step keeps only the unweighted events and the cross section. The LHE and HepMC files are
+`scratch:`: hashed, read by the next step, not deposited.
+
+**Reproducible.** The LHE file has no time stamps or host names, and a forced rerun of the
+MadGraph step gave a byte-identical file, so `verify --rerun` can compare it. Running
+MadGraph on several cores would change that; keep `run_mode = 0` in the image.
+
+**Results.** 50,000 events, 35 minutes on 3 cores at low priority (the two Pythia showers
+run side by side and take most of it). MadGraph's LO cross section for the generation
+cuts is σ = 674.7 pb. χ²/ndof against the normalised ATLAS data (data ⊕ MC statistical
+uncertainty, diagonal):
+
+| | Monash | A14 |
+|---|---:|---:|
+| Z p_T, shower region (p_T < 29 GeV, 13 bins) | **2.08** | 11.18 |
+| Z p_T, full range (44 bins) | 75.9 | 39.8 |
+| φ*_η, full range (36 bins) | 9.39 | 18.71 |
+
+![Z pT: MadGraph + Pythia with the Monash and A14 tunes against ATLAS 13 TeV](madgraph/zpt.png)
+
+How to read it:
+
+- **In the shower region Monash wins clearly.** A14 overshoots the lowest p_T bins by
+  about 10% and Monash by about 5%. With 50,000 events the MC uncertainty there is about
+  1–2%, so the difference is not noise.
+- **The full-range numbers answer a different question.** Above about 30 GeV both
+  predictions fall short of the data, because a leading-order Z sample has no hard
+  emission: those p_T come from Z+jet matrix elements (merged or NLO samples), not from a
+  shower tune. The full-range χ² therefore measures what LO is missing, and its ranking
+  says nothing about the tunes. That is why `pt_shower_max` is a parameter fixed before
+  the comparison ran, not a cut chosen after looking.
+- **The data are far more precise than the prediction.** The median MC uncertainty is
+  about 16 times ATLAS's (0.2% at low p_T), so these χ² values are dominated by MC
+  statistics everywhere except where the tunes differ by several percent.
+- **Scope.** This is one LO sample and Pythia's default handling of the LHE starting
+  scale; it compares two tunes under those conditions, not the tunes in general.
 
 ## 7. Adding your own tool as a plugin
 

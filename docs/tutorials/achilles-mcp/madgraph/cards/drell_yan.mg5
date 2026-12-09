@@ -1,0 +1,4 @@
+# MadGraph process card: Drell-Yan to electrons at leading order. The step script adds
+# the output directory and the run settings, all from the spec's parameters.
+import model sm
+generate p p > e+ e-
