@@ -342,6 +342,9 @@ def plan(raw_spec, *, source_dirs: Optional[dict] = None,
     if spec.inference:
         lines.append("inference (fixed now, before any result): "
                      + json.dumps(spec.inference, sort_keys=True))
+    if any(v["name"] != spec.reference for v in shown):
+        lines.append("input diffs are rendered with seed 0 so that only the variant's "
+                     "changes show; each job gets its own seed at render time")
     lines.append("")
     for v in shown:
         if v["name"] == spec.reference:

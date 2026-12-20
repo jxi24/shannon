@@ -298,6 +298,20 @@ def test_results_follow_the_code(tmp_path):
         assert rule in out, out[-800:]
 
 
+def test_plan_says_input_diffs_use_seed_0():
+    """The plan renders the input diffs with seed 0; say so, so a spec with another seed
+    (synthetic.yaml has seed 7) does not look wrong."""
+    note = ("input diffs are rendered with seed 0 so that only the variant's changes show; "
+            "each job gets its own seed at render time")
+    lines = render.plan(_raw()).splitlines()
+    assert note in lines
+    first_diff = next(i for i, l in enumerate(lines) if l.startswith("--- inputs of "))
+    assert lines.index(note) < first_diff
+    # nothing to compare: the note is not printed
+    only_ref = _raw(variants=[{"name": "nominal"}])
+    assert note not in render.plan(only_ref)
+
+
 # -- contract v1: roles, formats, versions, conformance -------------------------------
 
 def test_incompatible_event_format_is_refused(tmp_path, monkeypatch):
